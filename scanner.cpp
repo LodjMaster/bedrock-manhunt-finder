@@ -300,7 +300,7 @@ int main(int argc, char** argv) {
     int max_keep = (argc > 3) ? stoi(argv[3]) : 350;
 
     unsigned int num_threads = max(1u, thread::hardware_concurrency());
-    cout << "Starting Real Cubiomes MCBE 26.70+ Scanner on " << num_threads << " threads for " << duration_seconds << "s...\n";
+    cout << "Starting Turbo Cubiomes MCBE 26.70+ Scanner on " << num_threads << " threads for " << duration_seconds << "s...\n";
 
     atomic<uint64_t> total_checked{0};
     atomic<bool> stop_flag{false};
@@ -311,7 +311,7 @@ int main(int argc, char** argv) {
 
     vector<thread> workers;
     for (unsigned int t = 0; t < num_threads; ++t) {
-                workers.emplace_back([&, t]() {
+        workers.emplace_back([&, t]() {
             Generator g;
             setupGenerator(&g, MC_1_21_3, 0);
 
@@ -331,16 +331,6 @@ int main(int argc, char** argv) {
 
                 if (++local_count >= 50000) {
                     total_checked.fetch_add(local_count, memory_order_relaxed);
-                    local_count = 0;
-                    auto elapsed = chrono::duration_cast<chrono::seconds>(chrono::steady_clock::now() - start_time).count();
-                    if (elapsed >= duration_seconds) {
-                        stop_flag.store(true, memory_order_relaxed);
-                    }
-                }
-            }
-            total_checked.fetch_add(local_count, memory_order_relaxed);
-        });
-
                     local_count = 0;
                     auto elapsed = chrono::duration_cast<chrono::seconds>(chrono::steady_clock::now() - start_time).count();
                     if (elapsed >= duration_seconds) {
