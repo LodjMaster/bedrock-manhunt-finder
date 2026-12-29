@@ -15,6 +15,7 @@
 extern "C" {
 #include "generator.h"
 #include "biomenoise.h"
+#include "finders.h"
 }
 
 using namespace std;
@@ -33,7 +34,6 @@ struct SeedCandidate {
     string radar_biome;
 };
 
-// Authentic Bedrock MT19937 regional chunk structure placement
 struct StructHit {
     bool found = false;
     int block_x = 0;
@@ -41,7 +41,7 @@ struct StructHit {
     bool variant_flag = false;
 };
 
-static inline StructHit check_bedrock_structure(int64_t seed, int spacing, int separation, int32_t salt, int max_block_radius) {
+static inline StructHit check_bedrock_structure(const Generator* g, int64_t seed, int spacing, int separation, int32_t salt, int max_block_radius, int cubiomes_struct_type) {
     StructHit hit;
     int range = spacing - separation;
     for (int rx = -1; rx <= 0; ++rx) {
@@ -57,6 +57,9 @@ static inline StructHit check_bedrock_structure(int64_t seed, int spacing, int s
             int bx = cx * 16 + 8;
             int bz = cz * 16 + 8;
             if (abs(bx) <= max_block_radius && abs(bz) <= max_block_radius) {
+                if (cubiomes_struct_type >= 0 && !isViableStructurePos(cubiomes_struct_type, (Generator*)g, bx, bz, 0)) {
+                    continue;
+                }
                 if (hit.found) {
                     hit.variant_flag = true;
                 } else {
@@ -72,15 +75,15 @@ static inline StructHit check_bedrock_structure(int64_t seed, int spacing, int s
 }
 
 static inline uint8_t map_biome_code(int id, int y) {
-    if (y <= -18 || id == deep_dark || id == dripstone_caves || id == lush_caves) return 6; // Exposed Deep Cave
-    if (id == ocean || id == deep_ocean || id == warm_ocean || id == lukewarm_ocean || id == cold_ocean || id == frozen_ocean || id == river) return 7; // Ocean/Coast
-    if (id == pale_garden) return 2; // Pale Garden
-    if (id == cherry_grove) return 3; // Cherry Grove
-    if (id == jagged_peaks || id == frozen_peaks || id == stony_peaks) return 4; // Jagged Peaks
-    if (id == desert || id == badlands || id == eroded_badlands || id == wooded_badlands) return 5; // Desert / Badlands
-    if (id == birch_forest || id == old_growth_birch_forest || id == flower_forest || id == dark_forest) return 1; // Dappled / Temperate Forest
-    if (id == meadow || id == grove || id == snowy_slopes || id == windswept_hills || id == windswept_gravelly_hills) return 8; // Alpine Meadow / Windswept
-    return 0; // Plains / Forest
+    if (y <= -15) return 6;
+    if (id == ocean || id == deep_ocean || id == warm_ocean || id == lukewarm_ocean || id == cold_ocean || id == frozen_ocean || id == river) return 7;
+    if (id == pale_garden) return 2;
+    if (id == cherry_grove) return 3;
+    if (id == jagged_peaks || id == frozen_peaks || id == stony_peaks) return 4;
+    if (id == desert || id == badlands || id == eroded_badlands || id == wooded_badlands) return 5;
+    if (id == birch_forest || id == old_growth_birch_forest || id == flower_forest || id == dark_forest) return 1;
+    if (id == meadow || id == grove || id == snowy_slopes || id == windswept_hills || id == windswept_gravelly_hills) return 8;
+    return 0;
 }
 
 static inline const char* biome_label(int code) {
@@ -90,56 +93,55 @@ static inline const char* biome_label(int code) {
         case 3: return "Cherry Grove";
         case 4: return "Jagged Peaks";
         case 5: return "Desert / Badlands";
-        case 6: return "Exposed Deep Cave";
+        case 6: return "Exposed Deep Sinkhole";
         case 7: return "Ocean / Coast";
         case 8: return "Windswept / Meadow";
         default: return "Plains / Forest";
     }
 }
 
-static inline bool evaluate_seed(int32_t seed32, const string& priority_filter, SeedCandidate& out) {
+static inline bool evaluate_seed(Generator* g, int32_t seed32, const string& priority_filter, SeedCandidate& out) {
     int64_t seed = (int64_t)seed32;
 
-    // Stage 1: Instant Bedrock Structure Check within 256 blocks of (0,0)
-    StructHit village  = check_bedrock_structure(seed, 34, 8,  10387312,  256);
-    StructHit portal   = check_bedrock_structure(seed, 40, 15, 34222645,  256);
-    StructHit outpost  = check_bedrock_structure(seed, 32, 8,  165745296, 256);
-    StructHit camp     = check_bedrock_structure(seed, 37, 8,  49182735,  256);
-    StructHit mansion  = check_bedrock_structure(seed, 80, 20, 10387319,  288);
+    // Stage 1: Single-point 6D climate noise check at spawn (0, 64, 0) (~2 microseconds)
+    applySeed(g, DIM_OVERWORLD, (uint64_t)seed);
+    int64_t np[6];
+    int center_id = sampleBiomeNoise(&g->bn, np, 0, 16, 0, NULL, SAMPLE_NO_DEPTH);
+    int64_t cont = np[2];
+    int64_t eros = np[3];
+    int64_t weird_abs = abs(np[4]);
 
-    int struct_count = (village.found ? 1 : 0) + (portal.found ? 1 : 0) + (outpost.found ? 1 : 0) + (camp.found ? 1 : 0) + (mansion.found ? 2 : 0);
+    bool extreme_climate = (weird_abs > 6800) || (eros < -4800 && cont > 2200) || (eros > 5500);
+    bool rare_spawn_biome = (center_id == pale_garden || center_id == cherry_grove || center_id == jagged_peaks || center_id == eroded_badlands);
 
-    // Stage 2: Real Cubiomes SurfaceNoise + BiomeNoise initialization & fast spawn center check
-    // Stage 2: Real Cubiomes Generator + SurfaceNoise initialization
-    Generator g;
-    setupGenerator(&g, MC_1_21_3, 0);
-    applySeed(&g, DIM_OVERWORLD, (uint64_t)seed);
+    if (!extreme_climate && !rare_spawn_biome) {
+        return false;
+    }
 
+    // Stage 2: SurfaceNoise + 5x5 coarse height probe
     SurfaceNoise sn;
     initSurfaceNoise(&sn, DIM_OVERWORLD, (uint64_t)seed);
 
-    // Fast 5x5 coarse height probe at scale 1:16 across -256..+256 (step 8 chunks = 128 blocks)
     int coarse_max = -64, coarse_min = 320;
     for (int gz = 0; gz < 5; ++gz) {
         for (int gx = 0; gx < 5; ++gx) {
             float y_val = 0.0f;
             int id = 0;
-            mapApproxHeight(&y_val, &id, &g, &sn, -16 + gx * 8, -16 + gz * 8, 1, 1);
+            mapApproxHeight(&y_val, &id, g, &sn, -16 + gx * 8, -16 + gz * 8, 1, 1);
             int yi = (int)y_val;
             if (yi > coarse_max) coarse_max = yi;
             if (yi < coarse_min) coarse_min = yi;
         }
     }
 
-    // Reject ~99.7% of ordinary worlds immediately in microseconds
-    if (coarse_max < 138 && coarse_min > -12 && struct_count < 2) {
+    if (coarse_max < 145 && coarse_min > -14 && !rare_spawn_biome) {
         return false;
     }
 
-    // Stage 3: Full 32x32 Spawn Radar Scan (-256 to +256 at 16-block chunk resolution)
+    // Stage 3: Full 32x32 Spawn Radar Scan (-256 to +256)
     float heights[1024];
     int ids[1024];
-    mapApproxHeight(heights, ids, &g, &sn, -16, -16, 32, 32);
+    mapApproxHeight(heights, ids, g, &sn, -16, -16, 32, 32);
 
     int max_y = -64, min_y = 320;
     int counts[9] = {0};
@@ -161,7 +163,7 @@ static inline bool evaluate_seed(int32_t seed32, const string& priority_filter, 
 
             uint8_t bcode = map_biome_code(ids[idx], y);
             counts[bcode]++;
-            if (bcode == 6 || y <= -18) cave_chunks++;
+            if (y <= -15) cave_chunks++;
 
             if (gx > 0 && abs((int)heights[idx] - (int)heights[idx - 1]) >= 28) {
                 steep_chunks++;
@@ -172,6 +174,13 @@ static inline bool evaluate_seed(int32_t seed32, const string& priority_filter, 
             radar_b.push_back(hex[bcode]);
         }
     }
+
+    // Stage 4: Viable Bedrock Spawn Structures (-256..+256)
+    StructHit village  = check_bedrock_structure(g, seed, 34, 8,  10387312,  256, Village);
+    StructHit portal   = check_bedrock_structure(g, seed, 40, 15, 34222645,  256, Ruined_Portal);
+    StructHit outpost  = check_bedrock_structure(g, seed, 32, 8,  165745296, 256, Outpost);
+    StructHit camp     = check_bedrock_structure(g, seed, 37, 8,  49182735,  256, -1);
+    StructHit mansion  = check_bedrock_structure(g, seed, 80, 20, 10387319,  288, Mansion);
 
     int relief = max_y - min_y;
     int score = 0;
@@ -188,7 +197,7 @@ static inline bool evaluate_seed(int32_t seed32, const string& priority_filter, 
 
     if (min_y <= -20 && cave_chunks >= 8) {
         score += 75;
-        tags.push_back("Exposed Mega-Cave (Y<=-20)");
+        tags.push_back("Exposed Deep Sinkhole (Y<=-20)");
     } else if (min_y <= -15 && cave_chunks >= 3) {
         score += 45;
         tags.push_back("Deep Spawn Sinkhole");
@@ -260,7 +269,7 @@ static inline bool evaluate_seed(int32_t seed32, const string& priority_filter, 
         if (mansion.variant_flag) { score += 75; tags.push_back("Double Woodland Mansion"); }
     }
 
-    if (score < 105) return false;
+    if (score < 110) return false;
         bool priority = false;
     if (!priority_filter.empty() && priority_filter != "AFK") {
         for (const auto& t : tags) {
@@ -302,7 +311,10 @@ int main(int argc, char** argv) {
 
     vector<thread> workers;
     for (unsigned int t = 0; t < num_threads; ++t) {
-        workers.emplace_back([&, t]() {
+                workers.emplace_back([&, t]() {
+            Generator g;
+            setupGenerator(&g, MC_1_21_3, 0);
+
             random_device rd;
             uint64_t rng_state = ((uint64_t)rd() << 32) ^ (uint64_t)chrono::high_resolution_clock::now().time_since_epoch().count() ^ (t * 0x9E3779B97F4A7C15ULL);
             uint64_t local_count = 0;
@@ -312,13 +324,23 @@ int main(int argc, char** argv) {
                 int32_t candidate_seed = (int32_t)(rng_state & 0xFFFFFFFFULL);
 
                 SeedCandidate res;
-                if (evaluate_seed(candidate_seed, priority_filter, res)) {
+                if (evaluate_seed(&g, candidate_seed, priority_filter, res)) {
                     lock_guard<mutex> lock(results_mtx);
                     found.push_back(move(res));
                 }
 
-                if (++local_count >= 25000) {
+                if (++local_count >= 50000) {
                     total_checked.fetch_add(local_count, memory_order_relaxed);
+                    local_count = 0;
+                    auto elapsed = chrono::duration_cast<chrono::seconds>(chrono::steady_clock::now() - start_time).count();
+                    if (elapsed >= duration_seconds) {
+                        stop_flag.store(true, memory_order_relaxed);
+                    }
+                }
+            }
+            total_checked.fetch_add(local_count, memory_order_relaxed);
+        });
+
                     local_count = 0;
                     auto elapsed = chrono::duration_cast<chrono::seconds>(chrono::steady_clock::now() - start_time).count();
                     if (elapsed >= duration_seconds) {
