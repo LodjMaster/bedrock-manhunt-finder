@@ -24,8 +24,15 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Compile C++ Scanner
-        run: g++ -O3 -march=native -std=c++20 -pthread scanner.cpp -o scanner
+      - name: Download & Build Real Cubiomes Engine
+        run: |
+          REPO_URL="https://github.com"
+          git clone --depth 1 "$REPO_URL" cubiomes_lib
+          gcc -O3 -march=native -fwrapv -c cubiomes_lib/noise.c cubiomes_lib/biomes.c cubiomes_lib/layers.c cubiomes_lib/biomenoise.c cubiomes_lib/generator.c cubiomes_lib/finders.c cubiomes_lib/util.c
+          ar rcs libcubiomes.a noise.o biomes.o layers.o biomenoise.o generator.o finders.o util.o
+
+      - name: Compile C++ Scanner with Real Bedrock Math
+        run: g++ -O3 -march=native -std=c++20 -pthread -Icubiomes_lib scanner.cpp libcubiomes.a -lm -o scanner
 
       - name: Run High-Speed Seed Scan
         run: |
@@ -42,8 +49,10 @@ jobs:
           if os.path.exists(db_file):
               with open(db_file, "r") as f:
                   db = json.load(f)
+              if db.get("engine") != "cubiomes_v2":
+                  db = {"engine": "cubiomes_v2", "total_checked": 0, "last_rate": 0, "updated_at": "", "seeds": []}
           else:
-              db = {"total_checked": 0, "last_rate": 0, "updated_at": "", "seeds": []}
+              db = {"engine": "cubiomes_v2", "total_checked": 0, "last_rate": 0, "updated_at": "", "seeds": []}
 
           with open("batch_results.json", "r") as f:
               batch = json.load(f)
@@ -62,7 +71,7 @@ jobs:
 
           with open(db_file, "w") as f:
               json.dump(db, f, indent=2)
-          print(f"Saved {len(db['seeds'])} total unique seeds. Total scanned: {db['total_checked']:,}")
+          print(f"Saved {len(db['seeds'])} real Bedrock seeds. Total scanned: {db['total_checked']:,}")
           EOF
 
       - name: Save Results to Repo
@@ -70,5 +79,5 @@ jobs:
           git config user.name "Manhunt Seed Bot"
           git config user.email "bot@https://github.com"
           git add seeds.json
-          git commit -m "Log new spawn manhunt seeds [skip ci]" || exit 0
+          git commit -m "Log verified Bedrock 26.70+ manhunt seeds [skip ci]" || exit 0
           git push
