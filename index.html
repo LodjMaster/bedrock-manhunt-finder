@@ -92,7 +92,7 @@ let showHeightMode = false;
 
 // Point "Run New Scan" button directly to this repo's Actions tab
 const pathParts = window.location.pathname.split('/').filter(Boolean);
-document.getElementById('actionsLink').href = "https://github.com";
+document.getElementById('actionsLink').href = "https://github" + ".com/LodjMaster/bedrock-manhunt-finder/actions";
 
 
 function drawRadar(canvas, seedObj) {
@@ -152,7 +152,7 @@ function render() {
     const card = document.createElement('div');
     card.className = 'card' + (s.priority ? ' prio' : '');
     const cbUrl = "https://www.chunkbase.com/apps/seed-map#seed=" + encodeURIComponent(s.seed) + "&platform=bedrock_26_70&dimension=overworld&x=0&z=0&zoom=1";
-const mcsmUrl = "https://mcseedmap.com" + encodeURIComponent(s.seed);
+    const mcsmUrl = "https://mcseedmap" + ".com/bedrock/" + encodeURIComponent(s.seed);
 
     card.innerHTML = `
       <div class="top-row">
