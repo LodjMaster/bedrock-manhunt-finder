@@ -110,17 +110,21 @@ static inline bool evaluate_seed(int32_t seed32, const string& priority_filter, 
     int struct_count = (village.found ? 1 : 0) + (portal.found ? 1 : 0) + (outpost.found ? 1 : 0) + (camp.found ? 1 : 0) + (mansion.found ? 2 : 0);
 
     // Stage 2: Real Cubiomes SurfaceNoise + BiomeNoise initialization & fast spawn center check
+    // Stage 2: Real Cubiomes Generator + SurfaceNoise initialization
+    Generator g;
+    setupGenerator(&g, MC_1_21_3, 0);
+    applySeed(&g, DIM_OVERWORLD, (uint64_t)seed);
+
     SurfaceNoise sn;
     initSurfaceNoise(&sn, DIM_OVERWORLD, (uint64_t)seed);
 
-    float h_center[25];
     // Fast 5x5 coarse height probe at scale 1:16 across -256..+256 (step 8 chunks = 128 blocks)
     int coarse_max = -64, coarse_min = 320;
     for (int gz = 0; gz < 5; ++gz) {
         for (int gx = 0; gx < 5; ++gx) {
             float y_val = 0.0f;
             int id = 0;
-            mapApproxHeight(&y_val, &id, &sn, (uint64_t)seed, -16 + gx * 8, -16 + gz * 8, 1, 1);
+            mapApproxHeight(&y_val, &id, &g, &sn, -16 + gx * 8, -16 + gz * 8, 1, 1);
             int yi = (int)y_val;
             if (yi > coarse_max) coarse_max = yi;
             if (yi < coarse_min) coarse_min = yi;
@@ -135,7 +139,7 @@ static inline bool evaluate_seed(int32_t seed32, const string& priority_filter, 
     // Stage 3: Full 32x32 Spawn Radar Scan (-256 to +256 at 16-block chunk resolution)
     float heights[1024];
     int ids[1024];
-    mapApproxHeight(heights, ids, &sn, (uint64_t)seed, -16, -16, 32, 32);
+    mapApproxHeight(heights, ids, &g, &sn, -16, -16, 32, 32);
 
     int max_y = -64, min_y = 320;
     int counts[9] = {0};
