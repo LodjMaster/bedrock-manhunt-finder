@@ -151,7 +151,7 @@ function render() {
   list.slice(0, 120).forEach(s => {
     const card = document.createElement('div');
     card.className = 'card' + (s.priority ? ' prio' : '');
-    const cbUrl = "https://chunkbase.com" + encodeURIComponent(s.seed) + "&platform=bedrock_1_21_60";
+    const cbUrl = "https://chunkbase.com" + encodeURIComponent(s.seed) + "&platform=bedrock_26_70&dimension=overworld&x=0&z=0&zoom=1";
 const mcsmUrl = "https://mcseedmap.com" + encodeURIComponent(s.seed);
 
     card.innerHTML = `
