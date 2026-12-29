@@ -24,7 +24,7 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-            - name: Download & Build Real Cubiomes Engine
+      - name: Download & Build Real Cubiomes Engine
         run: |
           BASE="https://github"
           git clone --depth 1 "${BASE}.com/Cubitect/cubiomes.git" cubiomes_lib
