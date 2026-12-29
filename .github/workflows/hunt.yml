@@ -1,0 +1,74 @@
+name: Overnight Manhunt Seed Hunter
+
+on:
+  schedule:
+    - cron: '0 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      duration_seconds:
+        description: 'Scan duration in seconds (900 = 15 mins)'
+        required: true
+        default: '900'
+      priority_filter:
+        description: 'Priority tag to boost (or AFK for all)'
+        required: true
+        default: 'AFK'
+
+permissions:
+  contents: write
+
+jobs:
+  hunt-seeds:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Compile C++ Scanner
+        run: g++ -O3 -march=native -std=c++20 -pthread scanner.cpp -o scanner
+
+      - name: Run High-Speed Seed Scan
+        run: |
+          DUR="${{ github.event.inputs.duration_seconds || '900' }}"
+          FILT="${{ github.event.inputs.priority_filter || 'AFK' }}"
+          ./scanner "$DUR" "$FILT" 350
+
+      - name: Merge New Candidates into seeds.json
+        run: |
+          python3 - << 'EOF'
+          import json, os, datetime
+
+          db_file = "seeds.json"
+          if os.path.exists(db_file):
+              with open(db_file, "r") as f:
+                  db = json.load(f)
+          else:
+              db = {"total_checked": 0, "last_rate": 0, "updated_at": "", "seeds": []}
+
+          with open("batch_results.json", "r") as f:
+              batch = json.load(f)
+
+          db["total_checked"] += batch["stats"]["checked"]
+          db["last_rate"] = batch["stats"]["seeds_per_sec"]
+          db["updated_at"] = datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")
+
+          existing = {s["seed"]: s for s in db["seeds"]}
+          for s in batch["seeds"]:
+              if s["seed"] not in existing or s["score"] > existing[s["seed"]]["score"]:
+                  existing[s["seed"]] = s
+
+          merged = sorted(existing.values(), key=lambda x: (x.get("priority", False), x["score"]), reverse=True)
+          db["seeds"] = merged[:5000]
+
+          with open(db_file, "w") as f:
+              json.dump(db, f, indent=2)
+          print(f"Saved {len(db['seeds'])} total unique seeds. Total scanned: {db['total_checked']:,}")
+          EOF
+
+      - name: Save Results to Repo
+        run: |
+          git config user.name "Manhunt Seed Bot"
+          git config user.email "bot@https://github.com"
+          git add seeds.json
+          git commit -m "Log new spawn manhunt seeds [skip ci]" || exit 0
+          git push
