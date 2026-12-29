@@ -32,7 +32,7 @@ jobs:
           ar rcs libcubiomes.a *.o
 
       - name: Compile C++ Scanner with Real Bedrock Math
-        run: g++ -O3 -march=native -std=c++20 -pthread -Icubiomes_lib scanner.cpp libcubiomes.a -lm -o scanner
+        run: g++ -O3 -march=native -std=c++17 -pthread -Icubiomes_lib scanner.cpp libcubiomes.a -lm -o scanner
 
       - name: Run High-Speed Seed Scan
         run: |
