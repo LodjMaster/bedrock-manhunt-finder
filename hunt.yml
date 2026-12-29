@@ -24,12 +24,12 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Download & Build Real Cubiomes Engine
+            - name: Download & Build Real Cubiomes Engine
         run: |
-          REPO_URL="https://github.com"
-          git clone --depth 1 "$REPO_URL" cubiomes_lib
-          gcc -O3 -march=native -fwrapv -c cubiomes_lib/noise.c cubiomes_lib/biomes.c cubiomes_lib/layers.c cubiomes_lib/biomenoise.c cubiomes_lib/generator.c cubiomes_lib/finders.c cubiomes_lib/util.c
-          ar rcs libcubiomes.a noise.o biomes.o layers.o biomenoise.o generator.o finders.o util.o
+          BASE="https://github"
+          git clone --depth 1 "${BASE}.com/Cubitect/cubiomes.git" cubiomes_lib
+          gcc -O3 -march=native -fwrapv -c cubiomes_lib/*.c
+          ar rcs libcubiomes.a *.o
 
       - name: Compile C++ Scanner with Real Bedrock Math
         run: g++ -O3 -march=native -std=c++20 -pthread -Icubiomes_lib scanner.cpp libcubiomes.a -lm -o scanner
