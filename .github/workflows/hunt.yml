@@ -70,15 +70,19 @@ jobs:
 
           merged = sorted(existing.values(), key=lambda x: x.get("raw_score", x["score"]), reverse=True)[:5000]
 
+                    # Keep natural scores unless a seed genuinely reaches >= 1,000 raw points
           if merged:
-              top_raw = max(1, merged[0].get("raw_score", merged[0]["score"]))
-              for idx, s in enumerate(merged):
-                  raw = s.get("raw_score", s["score"])
-                  if idx == 0:
-                      s["score"] = 1000
-                  else:
-                      scaled = int(round((raw / top_raw) * 995))
-                      s["score"] = min(999, max(raw, scaled) if top_raw >= 1000 else raw)
+              top_raw = merged[0].get("raw_score", merged[0]["score"])
+              if top_raw >= 1000:
+                  for idx, s in enumerate(merged):
+                      raw = s.get("raw_score", s["score"])
+                      if idx == 0:
+                          s["score"] = 1000
+                      else:
+                          s["score"] = min(999, int(round((raw / top_raw) * 995)))
+              else:
+                  for s in merged:
+                      s["score"] = s.get("raw_score", s["score"])
 
               top_8_idx = max(0, int(len(merged) * 0.08))
               db["best_cutoff"] = max(250, merged[top_8_idx]["score"])
