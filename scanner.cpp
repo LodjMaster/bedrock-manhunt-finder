@@ -41,7 +41,40 @@ struct StructHit {
     bool variant_flag = false;
 };
 
-static inline StructHit check_real_structure(const Generator* g, int struct_type, uint64_t seed, int max_block_radius) {
+// Exact Bedrock Edition 32-bit MT19937 regional structure placement + biome viability check
+static inline StructHit check_bedrock_mt_structure(const Generator* g, int64_t seed, int spacing, int separation, uint32_t salt, int max_block_radius, int cubiomes_biome_check) {
+    StructHit hit;
+    uint32_t range = (uint32_t)(spacing - separation);
+    for (int rx = -1; rx <= 0; ++rx) {
+        for (int rz = -1; rz <= 0; ++rz) {
+            uint64_t s = (uint64_t)seed + (uint64_t)(int64_t)rx * 341873128712ULL + (uint64_t)(int64_t)rz * 132897987541ULL + (uint64_t)salt;
+            mt19937 rng((uint32_t)(s & 0xFFFFFFFFULL));
+            uint32_t r1 = rng();
+            uint32_t r2 = rng();
+            int cx = rx * spacing + (int)(r1 % range);
+            int cz = rz * spacing + (int)(r2 % range);
+            int bx = cx * 16 + 8;
+            int bz = cz * 16 + 8;
+            if (abs(bx) <= max_block_radius && abs(bz) <= max_block_radius) {
+                if (cubiomes_biome_check >= 0 && !isViableStructurePos(cubiomes_biome_check, (Generator*)g, bx, bz, 0)) {
+                    continue;
+                }
+                if (hit.found) {
+                    hit.variant_flag = true;
+                } else {
+                    hit.found = true;
+                    hit.block_x = bx;
+                    hit.block_z = bz;
+                    hit.variant_flag = (rng() % 100) < 28;
+                }
+            }
+        }
+    }
+    return hit;
+}
+
+// Java/Bedrock shared parity structures (Ruined Portal & 37x37 Abandoned Camp / Trail Ruins grid)
+static inline StructHit check_parity_structure(const Generator* g, int struct_type, uint64_t seed, int max_block_radius) {
     StructHit hit;
     for (int rx = -1; rx <= 0; ++rx) {
         for (int rz = -1; rz <= 0; ++rz) {
@@ -64,7 +97,7 @@ static inline StructHit check_real_structure(const Generator* g, int struct_type
 }
 
 static inline uint8_t map_biome_code(int id, int y) {
-    if (y <= -15) return 6;
+    if (y <= -15) return 6; // True Surface Sinkhole (Y <= -15)
     if (id == ocean || id == deep_ocean || id == warm_ocean || id == lukewarm_ocean || id == cold_ocean || id == frozen_ocean || id == river) return 7;
     if (id == pale_garden) return 2;
     if (id == cherry_grove) return 3;
@@ -77,11 +110,11 @@ static inline uint8_t map_biome_code(int id, int y) {
 
 static inline const char* biome_label(int code) {
     switch (code) {
-        case 1: return "Dappled / Birch Forest";
+        case 1: return "Birch / Dark Forest";
         case 2: return "Pale Garden";
         case 3: return "Cherry Grove";
         case 4: return "Jagged Peaks";
-        case 5: return "Desert / Badlands";
+        case 5: return "Badlands / Desert";
         case 6: return "Exposed Deep Sinkhole";
         case 7: return "Ocean / Coast";
         case 8: return "Windswept / Meadow";
@@ -92,7 +125,7 @@ static inline const char* biome_label(int code) {
 static inline bool evaluate_seed(Generator* g, int32_t seed32, const string& priority_filter, SeedCandidate& out) {
     int64_t seed = (int64_t)seed32;
 
-    // Stage 1: Single-point 6D climate noise check at spawn (0, 64, 0) (~2 microseconds)
+    // Stage 1: Single-point 6D climate noise check at spawn (0, 64, 0)
     applySeed(g, DIM_OVERWORLD, (uint64_t)seed);
     int64_t np[6];
     int center_id = sampleBiomeNoise(&g->bn, np, 0, 16, 0, NULL, SAMPLE_NO_DEPTH);
@@ -164,13 +197,12 @@ static inline bool evaluate_seed(Generator* g, int32_t seed32, const string& pri
         }
     }
 
-    // Stage 4: Viable Bedrock Spawn Structures (-256..+256)
-        // Stage 4: Verified Spawn Structures (-256..+256)
-    StructHit village  = check_real_structure(g, Village,       (uint64_t)seed, 256);
-    StructHit portal   = check_real_structure(g, Ruined_Portal, (uint64_t)seed, 256);
-    StructHit outpost  = check_real_structure(g, Outpost,       (uint64_t)seed, 256);
-    StructHit camp     = check_real_structure(g, Trail_Ruins,   (uint64_t)seed, 256); // 37x37 wooded grid parity with Abandoned Camp
-    StructHit mansion  = check_real_structure(g, Mansion,       (uint64_t)seed, 288);
+    // Stage 4: Bedrock MT19937 & Shared Parity Spawn Structures (-256..+256)
+    StructHit village  = check_bedrock_mt_structure(g, seed, 34, 8,  10387312U,  256, Village);
+    StructHit outpost  = check_bedrock_mt_structure(g, seed, 32, 8,  165745296U, 256, Outpost);
+    StructHit mansion  = check_bedrock_mt_structure(g, seed, 80, 20, 10387319U,  288, Mansion);
+    StructHit portal   = check_parity_structure(g, Ruined_Portal, (uint64_t)seed, 256);
+    StructHit camp     = check_parity_structure(g, Trail_Ruins,   (uint64_t)seed, 256);
 
     int relief = max_y - min_y;
     int score = 0;
@@ -200,8 +232,8 @@ static inline bool evaluate_seed(Generator* g, int32_t seed32, const string& pri
 
     if (counts[1] >= 180) {
         score += 35;
-        tags.push_back("Huge Dappled / Birch Forest");
-        if (max_y >= 150) { score += 50; tags.push_back("High-Altitude Dappled Forest (Y=150+)"); }
+        tags.push_back("Huge Birch / Dark Forest");
+        if (max_y >= 150) { score += 50; tags.push_back("High-Altitude Forest (Y=150+)"); }
     }
     if (counts[2] >= 160) {
         score += 50;
@@ -215,7 +247,7 @@ static inline bool evaluate_seed(Generator* g, int32_t seed32, const string& pri
     }
     if (counts[5] >= 200 && max_y >= 210) {
         score += 65;
-        tags.push_back("Desert / Badlands Obelisk (Y=220+)");
+        tags.push_back("Badlands / Desert Obelisk (Y=220+)");
     }
     if (counts[7] >= 140) {
         tags.push_back("Ocean Near Spawn");
@@ -258,7 +290,6 @@ static inline bool evaluate_seed(Generator* g, int32_t seed32, const string& pri
         tags.push_back("Spawn Woodland Mansion");
         if (mansion.variant_flag) { score += 75; tags.push_back("Double Woodland Mansion"); }
     }
-
     if (score < 110) return false;
         bool priority = false;
     if (!priority_filter.empty() && priority_filter != "AFK") {
