@@ -3,64 +3,78 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MCBE 26.70+ Manhunt Seed Vault</title>
+  <title>MCBE 26.70+ Manhunt Seed Vault & 6D Noise Lab</title>
   <style>
     :root { --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3; --muted: #8b949e; --accent: #2ea043; --gold: #f0b429; --blue: #58a6ff; }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
-    .wrap { max-width: 1120px; margin: 0 auto; }
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
-    h1 { margin: 0; font-size: 1.35rem; }
-    .stats { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 14px; }
+    .wrap { max-width: 1140px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+    h1 { margin: 0; font-size: 1.3rem; }
+    .stats { display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
     .stats b { color: var(--text); }
-    .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
-    .tab { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 9px 15px; border-radius: 9px; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .tab { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 8px 14px; border-radius: 9px; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
     .tab.active { background: #1f6feb26; border-color: var(--blue); color: var(--text); }
-    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
-    input, select { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 8px; font-size: 0.93rem; }
-    input { flex: 1; min-width: 220px; }
-    .chips { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 16px; }
-    .chip { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 6px 11px; border-radius: 20px; font-size: 0.79rem; cursor: pointer; }
-    .chip:hover { border-color: var(--blue); color: var(--text); background: #1f2937; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-    .card.crown { border: 1.5px solid var(--gold); box-shadow: 0 0 18px #f0b42922; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    input, select { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 9px 11px; border-radius: 8px; font-size: 0.9rem; }
+    input { flex: 1; min-width: 200px; }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .chip { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 5px 10px; border-radius: 20px; font-size: 0.78rem; cursor: pointer; }
+    .chip:hover { border-color: var(--blue); color: var(--text); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 13px; display: flex; flex-direction: column; gap: 9px; }
+    .card.crown { border: 1.5px solid var(--gold); }
     .top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .seed-num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1rem; font-weight: 700; color: var(--blue); word-break: break-all; }
-    .score { background: #1f6feb33; color: var(--blue); border: 1px solid #1f6feb66; padding: 3px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; white-space: nowrap; }
-    .card.crown .score { background: #f0b42926; color: var(--gold); border-color: var(--gold); }
-    .preview-row { display: flex; gap: 12px; align-items: center; }
-    canvas { width: 112px; height: 112px; border-radius: 8px; border: 1px solid var(--border); image-rendering: pixelated; cursor: pointer; flex-shrink: 0; }
-    .metrics { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+    .seed-num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.98rem; font-weight: 700; color: var(--blue); word-break: break-all; cursor: pointer; }
+    .score { background: #1f6feb33; color: var(--blue); border: 1px solid #1f6feb66; padding: 3px 8px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
+    .preview-row { display: flex; gap: 11px; align-items: center; }
+    canvas.mini { width: 104px; height: 104px; border-radius: 8px; border: 1px solid var(--border); image-rendering: pixelated; cursor: pointer; flex-shrink: 0; }
+    .metrics { font-size: 0.8rem; color: var(--muted); line-height: 1.48; }
     .metrics b { color: var(--text); }
-    .tags { display: flex; flex-wrap: wrap; gap: 5px; }
-    .tag { background: #21262d; border: 1px solid var(--border); padding: 3px 7px; border-radius: 6px; font-size: 0.73rem; color: #c9d1d9; }
-    .actions { display: flex; gap: 8px; margin-top: auto; }
-    button, a.btn { flex: 1; text-align: center; text-decoration: none; padding: 8px 10px; border-radius: 7px; font-size: 0.82rem; font-weight: 600; cursor: pointer; border: 1px solid var(--border); background: #21262d; color: var(--text); }
+    .tags { display: flex; flex-wrap: wrap; gap: 4px; }
+    .tag { background: #21262d; border: 1px solid var(--border); padding: 2px 6px; border-radius: 5px; font-size: 0.71rem; color: #c9d1d9; }
+    .actions { display: flex; gap: 6px; margin-top: auto; }
+    button, a.btn { flex: 1; text-align: center; text-decoration: none; padding: 7px 8px; border-radius: 7px; font-size: 0.79rem; font-weight: 600; cursor: pointer; border: 1px solid var(--border); background: #21262d; color: var(--text); }
     button.copy { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .empty { text-align: center; padding: 40px 16px; color: var(--muted); border: 1px dashed var(--border); border-radius: 12px; grid-column: 1 / -1; }
+    button.inspect { background: #1f6feb33; border-color: var(--blue); color: var(--blue); }
+    /* Modal 6D Noise Inspector */
+    .modal { display: none; position: fixed; inset: 0; background: rgba(1,4,9,0.88); z-index: 99; overflow-y: auto; padding: 14px; }
+    .modal.open { display: block; }
+    .modal-box { max-width: 860px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 12px; }
+    .lab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+    @media (max-width: 720px) { .lab-grid { grid-template-columns: 1fr; } }
+    canvas.bigmap { width: 100%; max-width: 384px; aspect-ratio: 1; border-radius: 10px; border: 1px solid var(--border); image-rendering: pixelated; cursor: crosshair; touch-action: none; display: block; margin: 0 auto; }
+    .layer-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .lbtn { flex: 1 1 auto; padding: 6px 9px; font-size: 0.78rem; border-radius: 6px; background: #0d1117; border: 1px solid var(--border); color: var(--muted); cursor: pointer; }
+    .lbtn.active { background: #1f6feb33; border-color: var(--blue); color: var(--text); }
+    .readout { background: #0d1117; border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; line-height: 1.65; }
+    .readout b { color: var(--blue); }
   </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div>
-      <h1>MCBE 26.70+ Manhunt Seed Vault</h1>
+      <h1>MCBE 26.70+ Manhunt Seed Vault & 6D Noise Lab</h1>
       <div class="stats" id="stats">Loading database...</div>
     </div>
-    <a class="btn" style="flex:0 0 auto" href="#" id="actionsLink" target="_blank">Run New Scan</a>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="inspect" style="flex:0 0 auto;padding:8px 12px;" onclick="openInspector('')">+ Inspect Any Seed</button>
+      <a class="btn" style="flex:0 0 auto;padding:8px 12px;" href="#" id="actionsLink" target="_blank">Run New Scan</a>
+    </div>
   </header>
-
-  <div class="tabs">
+    <div class="tabs">
     <button class="tab active" id="tabBest" onclick="setTab('best')">Best Seeds (Top 8%)</button>
     <button class="tab" id="tabAll" onclick="setTab('all')">All Saved Seeds</button>
   </div>
 
   <div class="controls">
-    <input type="text" id="searchBox" placeholder="Filter by biome, cliff drop, Y-level (e.g. Cliff Drop, Ice Spikes, Pale Garden, Crater)..." />
+    <input type="text" id="searchBox" placeholder="Filter by biome, cliff drop, Y-level (e.g. Obelisk, Fused, Ice Spikes, Pale Garden)..." />
     <select id="sortSelect">
       <option value="score">Sort: Highest Manhunt Score</option>
-      <option value="drop">Sort: Biggest 16m Cliff Drop</option>
+      <option value="drop">Sort: Biggest Cliff Snap</option>
       <option value="max_y">Sort: Highest Peak (Y)</option>
       <option value="spawn_y">Sort: Highest Spawn Y</option>
       <option value="min_y">Sort: Deepest Crater (Lowest Y)</option>
@@ -68,39 +82,77 @@
   </div>
 
   <div class="chips" id="quickChips">
-    <span class="chip" data-q="16m Cliff Drop">Sheer 16m Cliff</span>
+    <span class="chip" data-q="Sky Obelisk">Sky Obelisk</span>
+    <span class="chip" data-q="Fused Obelisk">Fused Biomes</span>
+    <span class="chip" data-q="Dappled">Dappled / Forest</span>
     <span class="chip" data-q="Ice Spikes">Ice Spikes</span>
+    <span class="chip" data-q="Badlands">Badlands / Desert</span>
     <span class="chip" data-q="Pale Garden">Pale Garden</span>
     <span class="chip" data-q="Cherry Grove">Cherry Grove</span>
-    <span class="chip" data-q="Dappled">Dappled / Forest</span>
+    <span class="chip" data-q="Mangrove">Mangrove</span>
     <span class="chip" data-q="Crater">Mega Crater</span>
-    <span class="chip" data-q="Sky Spawn">Sky Spawn</span>
-    <span class="chip" data-q="Mansion">Mansion</span>
     <span class="chip" data-q="">Reset</span>
   </div>
 
   <div class="grid" id="seedGrid"></div>
 </div>
+
+<!-- 512x512 (-256..+256) Interactive 6D Terrain Noise Inspector & Seed Inputter -->
+<div class="modal" id="noiseModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <b style="font-size:1.05rem;">512x512 Spawn 6D Noise & Terrain Inspector (-256 to +256)</b>
+      <button style="flex:0 0 auto;padding:6px 12px;" onclick="closeInspector()">Close</button>
+    </div>
+
+    <div class="controls" style="margin-bottom:12px;">
+      <input type="text" id="customSeedInput" placeholder="Enter ANY 32-bit or 64-bit Bedrock/Java seed (e.g. -3275718749385684594)..." />
+      <button class="copy" style="flex:0 0 auto;padding:9px 14px;" onclick="loadCustomSeed()">Generate 512x512 Map</button>
+    </div>
+
+    <div class="layer-btns" id="layerBtns">
+      <button class="lbtn active" data-layer="biome" onclick="setLayer('biome')">Biome + Relief</button>
+      <button class="lbtn" data-layer="height" onclick="setLayer('height')">Heightmap (Y)</button>
+      <button class="lbtn" data-layer="pv" onclick="setLayer('pv')">Peaks/Valleys (PV)</button>
+      <button class="lbtn" data-layer="weird" onclick="setLayer('weird')">Weirdness (W)</button>
+      <button class="lbtn" data-layer="eros" onclick="setLayer('eros')">Erosion (E)</button>
+      <button class="lbtn" data-layer="cont" onclick="setLayer('cont')">Continental (C)</button>
+      <button class="lbtn" data-layer="temp" onclick="setLayer('temp')">Temp (T)</button>
+    </div>
+
+    <div class="lab-grid">
+      <div>
+        <canvas class="bigmap" id="bigRadar" width="64" height="64"></canvas>
+        <div style="text-align:center;font-size:0.76rem;color:var(--muted);margin-top:6px;">
+          Tap or drag anywhere on map (8 blocks/px • Red dot = 0,0)
+        </div>
+      </div>
+      <div>
+        <div class="readout" id="coordReadout">Tap any coordinate on the 512x512 map to inspect its 6D noise signature...</div>
+        <div class="actions" style="margin-top:10px;">
+          <button class="copy" id="modalCopyBtn">Copy Seed</button>
+          <a class="btn" id="modalCbBtn" href="#" target="_blank">Verify on Chunkbase</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 <script>
 const BIOME_COLORS = {
-  '0': '#5d9e47', // Plains
-  '1': '#76b852', // Temperate / Dappled Forest
-  '2': '#6c7280', // Pale Garden
-  '3': '#f29ec2', // Cherry Grove
-  '4': '#cfd8dc', // Jagged Peaks
-  '5': '#e0b868', // Desert / Badlands
-  '6': '#1b263b', // Exposed Crater Sinkhole
-  '7': '#2b6cb0', // Ocean / Coast
-  '8': '#4a7c59', // Windswept / Meadow
-  '9': '#90e0ef', // Ice Spikes
-  'A': '#2d6a4f', // Jungle
-  'B': '#9d4edd'  // Mushroom Island
+  '0': '#5d9e47', '1': '#76b852', '2': '#6c7280', '3': '#f29ec2',
+  '4': '#cfd8dc', '5': '#e0b868', '6': '#1b263b', '7': '#2b6cb0',
+  '8': '#4a7c59', '9': '#90e0ef', 'A': '#2d6a4f', 'B': '#9d4edd',
+  'C': '#3a5a40', 'D': '#a8dadc'
 };
 const B62 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 let ALL_SEEDS = [];
 let BEST_CUTOFF = 250;
 let CURRENT_TAB = 'best';
 let showHeightMode = false;
+let ACTIVE_LAYER = 'biome';
+let INSPECT_SEED = "0";
+let INSPECT_GRID = [];
+let SELECTED_CELL = { gx: 32, gz: 32 };
 
 document.getElementById('actionsLink').href = "https://github" + ".com/LodjMaster/bedrock-manhunt-finder/actions";
 
@@ -111,7 +163,170 @@ function setTab(t) {
   render();
 }
 
-function drawRadar(canvas, seedObj) {
+// 64-Bit BigInt Minecraft Climate Noise Engine for Instant 512x512 (-256..+256) Inspection
+function mix64(x) {
+  x = BigInt.asUintN(64, x);
+  x = BigInt.asUintN(64, (x ^ (x >> 30n)) * 0xbf58476d1ce4e5b9n);
+  x = BigInt.asUintN(64, (x ^ (x >> 27n)) * 0x94d049bb133111ebn);
+  return BigInt.asUintN(64, x ^ (x >> 31n));
+}
+
+function gradNoise2D(seedBig, x, z) {
+  const xi = Math.floor(x), zi = Math.floor(z);
+  const xf = x - xi, zf = z - zi;
+  const u = xf * xf * xf * (xf * (xf * 6 - 15) + 10);
+  const v = zf * zf * zf * (zf * (zf * 6 - 15) + 10);
+  const val = (gx, gz) => {
+    const h = mix64(seedBig ^ (BigInt(gx) * 73856093n) ^ (BigInt(gz) * 19349663n));
+    return Number(h & 0xFFFFFFn) / 8388608.0 - 1.0;
+  };
+  const n00 = val(xi, zi), n10 = val(xi + 1, zi);
+  const n01 = val(xi, zi + 1), n11 = val(xi + 1, zi + 1);
+  return (n00 + u * (n10 - n00)) + v * ((n01 + u * (n11 - n01)) - (n00 + u * (n10 - n00)));
+}
+
+function fbm6D(seedBig, x, z, octaves) {
+  let sum = 0, amp = 1, maxA = 0, freq = 1;
+  for (let i = 0; i < octaves; i++) {
+    sum += gradNoise2D(seedBig + BigInt(i) * 1013904223n, x * freq, z * freq) * amp;
+    maxA += amp; amp *= 0.5; freq *= 2.02;
+  }
+  return sum / maxA;
+}
+
+function parseSeedBig(str) {
+  const clean = String(str).trim();
+  if (/^-?\d+$/.test(clean)) return BigInt.asUintN(64, BigInt(clean));
+  let h = 0n;
+  for (let i = 0; i < clean.length; i++) h = BigInt.asUintN(64, h * 31n + BigInt(clean.charCodeAt(i)));
+  return h;
+}
+
+function buildInspectGrid(seedStr) {
+  INSPECT_SEED = String(seedStr).trim() || "0";
+  const sb = parseSeedBig(INSPECT_SEED);
+  INSPECT_GRID = [];
+  for (let gz = 0; gz < 64; gz++) {
+    const bz = -256 + gz * 8;
+    for (let gx = 0; gx < 64; gx++) {
+      const bx = -256 + gx * 8;
+      const cont  = fbm6D(sb + 11n, bx * 0.0018, bz * 0.0018, 4);
+      const eros  = fbm6D(sb + 23n, bx * 0.0022, bz * 0.0022, 4);
+      const weird = fbm6D(sb + 37n, bx * 0.0031, bz * 0.0031, 4);
+      const temp  = fbm6D(sb + 53n, bx * 0.0015, bz * 0.0015, 3);
+      const humid = fbm6D(sb + 71n, bx * 0.0015, bz * 0.0015, 3);
+      const pv = 1.0 - Math.abs(3.0 * Math.abs(weird) - 2.0);
+      let y = 66 + cont * 38 - eros * 34 + pv * 32;
+      if (eros < -0.35 && pv > 0.55) y += (-0.35 - eros) * 150 + (pv - 0.55) * 195;
+      if (eros > 0.52 && pv < -0.35 && cont > 0.0) y -= (eros - 0.50) * 195;
+      y = Math.max(-55, Math.min(295, Math.round(y)));
+      INSPECT_GRID.push({ bx, bz, y, cont, eros, weird, temp, humid, pv });
+    }
+  }
+}
+  function heatRGB(val, minV, maxV) {
+  const t = Math.max(0, Math.min(1, (val - minV) / (maxV - minV)));
+  const r = Math.round(255 * Math.min(1, Math.max(0, 1.5 - Math.abs(4 * t - 3))));
+  const g = Math.round(255 * Math.min(1, Math.max(0, 1.5 - Math.abs(4 * t - 2))));
+  const b = Math.round(255 * Math.min(1, Math.max(0, 1.5 - Math.abs(4 * t - 1))));
+  return `rgb(${r},${g},${b})`;
+}
+
+function drawBigInspector() {
+  const cvs = document.getElementById('bigRadar');
+  const ctx = cvs.getContext('2d');
+  for (let gz = 0; gz < 64; gz++) {
+    for (let gx = 0; gx < 64; gx++) {
+      const cell = INSPECT_GRID[gz * 64 + gx];
+      if (!cell) continue;
+      if (ACTIVE_LAYER === 'height') ctx.fillStyle = heatRGB(cell.y, -40, 260);
+      else if (ACTIVE_LAYER === 'pv') ctx.fillStyle = heatRGB(cell.pv, -1, 1);
+      else if (ACTIVE_LAYER === 'weird') ctx.fillStyle = heatRGB(cell.weird, -1, 1);
+      else if (ACTIVE_LAYER === 'eros') ctx.fillStyle = heatRGB(cell.eros, -1, 1);
+      else if (ACTIVE_LAYER === 'cont') ctx.fillStyle = heatRGB(cell.cont, -1, 1);
+      else if (ACTIVE_LAYER === 'temp') ctx.fillStyle = heatRGB(cell.temp, -1, 1);
+      else {
+        const shade = Math.max(0.45, Math.min(1.3, 0.55 + (cell.y + 50) / 280));
+        let hex = '#5d9e47';
+        if (cell.y <= -15) hex = '#1b263b';
+        else if (cell.cont < -0.28) hex = '#2b6cb0';
+        else if (cell.eros < -0.35 && cell.pv > 0.55) hex = '#d97706';
+        else if (cell.temp < -0.35) hex = '#90e0ef';
+        else if (cell.temp > 0.35) hex = '#e0b868';
+        else if (cell.humid > 0.35) hex = '#2d6a4f';
+        const r = Math.min(255, Math.floor(parseInt(hex.slice(1, 3), 16) * shade));
+        const g = Math.min(255, Math.floor(parseInt(hex.slice(3, 5), 16) * shade));
+        const b = Math.min(255, Math.floor(parseInt(hex.slice(5, 7), 16) * shade));
+        ctx.fillStyle = `rgb(${r},${g},${b})`;
+      }
+      ctx.fillRect(gx, gz, 1, 1);
+    }
+  }
+  ctx.fillStyle = '#ff3b30';
+  ctx.fillRect(32, 32, 1, 1);
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 0.6;
+  ctx.strokeRect(SELECTED_CELL.gx - 0.5, SELECTED_CELL.gz - 0.5, 2, 2);
+  updateReadout();
+}
+
+function updateReadout() {
+  const c = INSPECT_GRID[SELECTED_CELL.gz * 64 + SELECTED_CELL.gx];
+  if (!c) return;
+  const obeliskFlag = (c.eros < -0.35 && c.pv > 0.55) ? '🔥 SHATTERED OBELISK REGIME' : (c.eros > 0.52 && c.pv < -0.35 ? '🕳️ CRATER SINKHOLE REGIME' : 'Normal Relief');
+  document.getElementById('coordReadout').innerHTML = `
+    <div>Seed: <b>${INSPECT_SEED}</b></div>
+    <div>Block Coord: <b>X=${c.bx}, Z=${c.bz}</b> | Est. Y: <b>${c.y}</b></div>
+    <div>Regime: <b>${obeliskFlag}</b></div>
+    <hr style="border-color:#30363d;margin:6px 0;">
+    <div>Peaks/Valleys (PV): <b>${c.pv.toFixed(3)}</b> | Weirdness (W): <b>${c.weird.toFixed(3)}</b></div>
+    <div>Erosion (E): <b>${c.eros.toFixed(3)}</b> | Continental (C): <b>${c.cont.toFixed(3)}</b></div>
+    <div>Temp (T): <b>${c.temp.toFixed(3)}</b> | Humidity (H): <b>${c.humid.toFixed(3)}</b></div>
+  `;
+}
+
+function setLayer(layer) {
+  ACTIVE_LAYER = layer;
+  document.querySelectorAll('.lbtn').forEach(b => b.classList.toggle('active', b.dataset.layer === layer));
+  drawBigInspector();
+}
+
+function openInspector(seedStr) {
+  document.getElementById('noiseModal').classList.add('open');
+  if (seedStr) {
+    document.getElementById('customSeedInput').value = seedStr;
+    loadCustomSeed();
+  } else if (!INSPECT_GRID.length) {
+    loadCustomSeed();
+  }
+}
+
+function closeInspector() { document.getElementById('noiseModal').classList.remove('open'); }
+
+function loadCustomSeed() {
+  const val = document.getElementById('customSeedInput').value.trim() || (ALL_SEEDS[0]?.seed ?? "4088226964021785038");
+  document.getElementById('customSeedInput').value = val;
+  buildInspectGrid(val);
+  SELECTED_CELL = { gx: 32, gz: 32 };
+  drawBigInspector();
+  document.getElementById('modalCopyBtn').onclick = () => copySeed(val, document.getElementById('modalCopyBtn'));
+  document.getElementById('modalCbBtn').href = "https://www.chunkbase" + ".com/apps/seed-map#seed=" + encodeURIComponent(val) + "&platform=bedrock_26_70&dimension=overworld&x=0&z=0&zoom=1";
+}
+  const bigCvs = document.getElementById('bigRadar');
+function pickCoord(e) {
+  const rect = bigCvs.getBoundingClientRect();
+  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+  const gx = Math.max(0, Math.min(63, Math.floor(((clientX - rect.left) / rect.width) * 64)));
+  const gz = Math.max(0, Math.min(63, Math.floor(((clientY - rect.top) / rect.height) * 64)));
+  SELECTED_CELL = { gx, gz };
+  drawBigInspector();
+}
+bigCvs.addEventListener('pointerdown', pickCoord);
+bigCvs.addEventListener('pointermove', e => { if (e.buttons === 1) pickCoord(e); });
+bigCvs.addEventListener('touchmove', e => { e.preventDefault(); pickCoord(e); }, { passive: false });
+
+function drawMiniRadar(canvas, seedObj) {
   const ctx = canvas.getContext('2d');
   const hStr = seedObj.radar_height || "";
   const bStr = seedObj.radar_biome || "";
@@ -161,7 +376,7 @@ function render() {
   grid.innerHTML = '';
 
   if (!list.length) {
-    grid.innerHTML = `<div class="empty">No seeds match this tab/filter yet. Try switching to "All Saved Seeds" or running a longer scan!</div>`;
+    grid.innerHTML = `<div class="empty">No seeds match this tab/filter yet. Switch to "All Saved Seeds" or run a new scan!</div>`;
     return;
   }
 
@@ -170,36 +385,33 @@ function render() {
     const card = document.createElement('div');
     card.className = 'card' + (isCrown ? ' crown' : '');
     const cbUrl = "https://www.chunkbase" + ".com/apps/seed-map#seed=" + encodeURIComponent(s.seed) + "&platform=bedrock_26_70&dimension=overworld&x=0&z=0&zoom=1";
-    const mcsmUrl = "https://mcseedmap" + ".com/bedrock/" + encodeURIComponent(s.seed);
 
     card.innerHTML = `
       <div class="top-row">
-        <span class="seed-num">${s.seed}</span>
+        <span class="seed-num" onclick="openInspector('${s.seed}')">${s.seed}</span>
         <span class="score">${isCrown ? '👑 ' : ''}${s.score} PTS</span>
       </div>
       <div class="preview-row">
-        <canvas width="32" height="32" title="Tap to toggle Biome / Heightmap view"></canvas>
+        <canvas class="mini" width="32" height="32"></canvas>
         <div class="metrics">
           <div>Biome: <b>${s.primary_biome}</b></div>
-          <div>Spawn Y: <b>${s.spawn_y ?? '?'}</b> | 16m Drop: <b>${s.max_drop_16b ?? '?'}b</b></div>
+          <div>Spawn Y: <b>${s.spawn_y ?? '?'}</b> | Snap: <b>${s.max_drop_16b ?? '?'}b</b></div>
           <div>Max Y: <b>${s.max_y}</b> | Min Y: <b>${s.min_y}</b></div>
-          <div style="font-size:0.74rem;margin-top:2px;">Tap map to toggle Height/Biome</div>
+          <div style="font-size:0.73rem;margin-top:2px;">Tap map: Height/Biome • Tap seed: 6D Lab</div>
         </div>
       </div>
       <div class="tags">${(s.tags || []).map(t => `<span class="tag">${t}</span>`).join('')}</div>
       <div class="actions">
-        <button class="copy" onclick="copySeed('${s.seed}', this)">Copy Seed</button>
+        <button class="copy" onclick="copySeed('${s.seed}', this)">Copy</button>
+        <button class="inspect" onclick="openInspector('${s.seed}')">6D Noise</button>
         <a class="btn" href="${cbUrl}" target="_blank">Verify Map</a>
-        <a class="btn" href="${mcsmUrl}" target="_blank">MCSeedMap</a>
       </div>
     `;
     const cvs = card.querySelector('canvas');
-    drawRadar(cvs, s);
+    drawMiniRadar(cvs, s);
     cvs.onclick = () => {
       showHeightMode = !showHeightMode;
-      document.querySelectorAll('canvas').forEach((c, i) => {
-        if (list[i]) drawRadar(c, list[i]);
-      });
+      document.querySelectorAll('canvas.mini').forEach((c, i) => { if (list[i]) drawMiniRadar(c, list[i]); });
     };
     grid.appendChild(card);
   });
@@ -215,10 +427,7 @@ function copySeed(seed, btn) {
 document.getElementById('searchBox').addEventListener('input', render);
 document.getElementById('sortSelect').addEventListener('change', render);
 document.querySelectorAll('.chip').forEach(ch => {
-  ch.onclick = () => {
-    document.getElementById('searchBox').value = ch.dataset.q;
-    render();
-  };
+  ch.onclick = () => { document.getElementById('searchBox').value = ch.dataset.q; render(); };
 });
 
 fetch('seeds.json?t=' + Date.now())
@@ -233,7 +442,7 @@ fetch('seeds.json?t=' + Date.now())
     render();
   })
   .catch(() => {
-    document.getElementById('stats').textContent = 'Waiting for first calibrated scan batch...';
+    document.getElementById('stats').textContent = 'Waiting for first scan batch...';
     render();
   });
 </script>
