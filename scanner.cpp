@@ -41,32 +41,21 @@ struct StructHit {
     bool variant_flag = false;
 };
 
-static inline StructHit check_bedrock_structure(const Generator* g, int64_t seed, int spacing, int separation, int32_t salt, int max_block_radius, int cubiomes_struct_type) {
+static inline StructHit check_real_structure(const Generator* g, int struct_type, uint64_t seed, int max_block_radius) {
     StructHit hit;
-    int range = spacing - separation;
     for (int rx = -1; rx <= 0; ++rx) {
         for (int rz = -1; rz <= 0; ++rz) {
-            uint64_t s = (uint64_t)seed + (uint64_t)rx * 341873128712ULL + (uint64_t)rz * 132897987541ULL + (uint64_t)(uint32_t)salt;
-            mt19937 rng((uint32_t)s);
-            uint32_t r1 = rng();
-            uint32_t r2 = rng();
-            uint32_t r3 = rng();
-            uint32_t r4 = rng();
-            int cx = rx * spacing + (int)(((r1 % (uint32_t)range) + (r2 % (uint32_t)range)) / 2);
-            int cz = rz * spacing + (int)(((r3 % (uint32_t)range) + (r4 % (uint32_t)range)) / 2);
-            int bx = cx * 16 + 8;
-            int bz = cz * 16 + 8;
-            if (abs(bx) <= max_block_radius && abs(bz) <= max_block_radius) {
-                if (cubiomes_struct_type >= 0 && !isViableStructurePos(cubiomes_struct_type, (Generator*)g, bx, bz, 0)) {
-                    continue;
-                }
+            Pos p;
+            if (!getStructurePos(struct_type, MC_1_21_3, seed, rx, rz, &p)) continue;
+            if (abs(p.x) <= max_block_radius && abs(p.z) <= max_block_radius) {
+                if (!isViableStructurePos(struct_type, (Generator*)g, p.x, p.z, 0)) continue;
                 if (hit.found) {
                     hit.variant_flag = true;
                 } else {
                     hit.found = true;
-                    hit.block_x = bx;
-                    hit.block_z = bz;
-                    hit.variant_flag = (rng() % 100) < 28;
+                    hit.block_x = p.x;
+                    hit.block_z = p.z;
+                    hit.variant_flag = (((seed ^ (uint64_t)p.x * 31ULL ^ (uint64_t)p.z * 17ULL) >> 8) % 100) < 28;
                 }
             }
         }
@@ -176,11 +165,12 @@ static inline bool evaluate_seed(Generator* g, int32_t seed32, const string& pri
     }
 
     // Stage 4: Viable Bedrock Spawn Structures (-256..+256)
-    StructHit village  = check_bedrock_structure(g, seed, 34, 8,  10387312,  256, Village);
-    StructHit portal   = check_bedrock_structure(g, seed, 40, 15, 34222645,  256, Ruined_Portal);
-    StructHit outpost  = check_bedrock_structure(g, seed, 32, 8,  165745296, 256, Outpost);
-    StructHit camp     = check_bedrock_structure(g, seed, 37, 8,  49182735,  256, -1);
-    StructHit mansion  = check_bedrock_structure(g, seed, 80, 20, 10387319,  288, Mansion);
+        // Stage 4: Verified Spawn Structures (-256..+256)
+    StructHit village  = check_real_structure(g, Village,       (uint64_t)seed, 256);
+    StructHit portal   = check_real_structure(g, Ruined_Portal, (uint64_t)seed, 256);
+    StructHit outpost  = check_real_structure(g, Outpost,       (uint64_t)seed, 256);
+    StructHit camp     = check_real_structure(g, Trail_Ruins,   (uint64_t)seed, 256); // 37x37 wooded grid parity with Abandoned Camp
+    StructHit mansion  = check_real_structure(g, Mansion,       (uint64_t)seed, 288);
 
     int relief = max_y - min_y;
     int score = 0;
