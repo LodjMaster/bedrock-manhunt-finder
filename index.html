@@ -3,97 +3,113 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MCBE 26.73+ Manhunt Seed Vault</title>
+  <title>MCBE 26.70+ Manhunt Seed Vault</title>
   <style>
-    :root { --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3; --muted: #8b949e; --accent: #2ea043; --gold: #d29922; --blue: #58a6ff; }
+    :root { --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3; --muted: #8b949e; --accent: #2ea043; --gold: #f0b429; --blue: #58a6ff; }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
-    .wrap { max-width: 1100px; margin: 0 auto; }
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
-    h1 { margin: 0; font-size: 1.4rem; }
-    .stats { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.85rem; color: var(--muted); }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
+    h1 { margin: 0; font-size: 1.35rem; }
+    .stats { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
     .stats b { color: var(--text); }
-    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-    input, select { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 8px; font-size: 0.95rem; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .tab { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 9px 15px; border-radius: 9px; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+    .tab.active { background: #1f6feb26; border-color: var(--blue); color: var(--text); }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    input, select { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 8px; font-size: 0.93rem; }
     input { flex: 1; min-width: 220px; }
-    .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-    .chip { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 6px 11px; border-radius: 20px; font-size: 0.8rem; cursor: pointer; }
-    .chip.active, .chip:hover { border-color: var(--blue); color: var(--text); background: #1f2937; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+    .chips { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 16px; }
+    .chip { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 6px 11px; border-radius: 20px; font-size: 0.79rem; cursor: pointer; }
+    .chip:hover { border-color: var(--blue); color: var(--text); background: #1f2937; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-    .card.prio { border-color: var(--gold); }
+    .card.crown { border: 1.5px solid var(--gold); box-shadow: 0 0 18px #f0b42922; }
     .top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .seed-num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1rem; font-weight: 700; color: var(--blue); word-break: break-all; }
-    .score { background: #1f6feb33; color: var(--blue); border: 1px solid #1f6feb66  ; padding: 3px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; white-space: nowrap; }
+    .score { background: #1f6feb33; color: var(--blue); border: 1px solid #1f6feb66; padding: 3px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; white-space: nowrap; }
+    .card.crown .score { background: #f0b42926; color: var(--gold); border-color: var(--gold); }
     .preview-row { display: flex; gap: 12px; align-items: center; }
     canvas { width: 112px; height: 112px; border-radius: 8px; border: 1px solid var(--border); image-rendering: pixelated; cursor: pointer; flex-shrink: 0; }
-    .metrics { font-size: 0.83rem; color: var(--muted); line-height: 1.5; }
+    .metrics { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
     .metrics b { color: var(--text); }
     .tags { display: flex; flex-wrap: wrap; gap: 5px; }
-    .tag { background: #21262d; border: 1px solid var(--border); padding: 3px 7px; border-radius: 6px; font-size: 0.74rem; color: #c9d1d9; }
-    .structs { font-size: 0.78rem; color: var(--muted); background: #0d1117; padding: 7px 9px; border-radius: 6px; }
+    .tag { background: #21262d; border: 1px solid var(--border); padding: 3px 7px; border-radius: 6px; font-size: 0.73rem; color: #c9d1d9; }
     .actions { display: flex; gap: 8px; margin-top: auto; }
     button, a.btn { flex: 1; text-align: center; text-decoration: none; padding: 8px 10px; border-radius: 7px; font-size: 0.82rem; font-weight: 600; cursor: pointer; border: 1px solid var(--border); background: #21262d; color: var(--text); }
     button.copy { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .empty { text-align: center; padding: 40px 16px; color: var(--muted); border: 1px dashed var(--border); border-radius: 12px; }
+    .empty { text-align: center; padding: 40px 16px; color: var(--muted); border: 1px dashed var(--border); border-radius: 12px; grid-column: 1 / -1; }
   </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div>
-      <h1>MCBE 26.73+ Manhunt Seed Vault</h1>
+      <h1>MCBE 26.70+ Manhunt Seed Vault</h1>
       <div class="stats" id="stats">Loading database...</div>
     </div>
-    <a class="btn" style="flex:0 0 auto" href="https://github.com" id="actionsLink" target="_blank">Run New Scan</a>
+    <a class="btn" style="flex:0 0 auto" href="#" id="actionsLink" target="_blank">Run New Scan</a>
   </header>
 
+  <div class="tabs">
+    <button class="tab active" id="tabBest" onclick="setTab('best')">Best Seeds (Top 8%)</button>
+    <button class="tab" id="tabAll" onclick="setTab('all')">All Saved Seeds</button>
+  </div>
+
   <div class="controls">
-    <input type="text" id="searchBox" placeholder="Search tags, biomes, Y-levels (e.g. Dappled Forest, Y=220+, Camp, Mega-Cave)..." />
+    <input type="text" id="searchBox" placeholder="Filter by biome, cliff drop, Y-level (e.g. Cliff Drop, Ice Spikes, Pale Garden, Crater)..." />
     <select id="sortSelect">
       <option value="score">Sort: Highest Manhunt Score</option>
+      <option value="drop">Sort: Biggest 16m Cliff Drop</option>
       <option value="max_y">Sort: Highest Peak (Y)</option>
-      <option value="min_y">Sort: Deepest Cave (Lowest Y)</option>
-      <option value="relief">Sort: Most Extreme Relief</option>
+      <option value="spawn_y">Sort: Highest Spawn Y</option>
+      <option value="min_y">Sort: Deepest Crater (Lowest Y)</option>
     </select>
   </div>
 
   <div class="chips" id="quickChips">
-    <span class="chip" data-q="Dappled Forest">Dappled Forest</span>
+    <span class="chip" data-q="16m Cliff Drop">Sheer 16m Cliff</span>
+    <span class="chip" data-q="Ice Spikes">Ice Spikes</span>
     <span class="chip" data-q="Pale Garden">Pale Garden</span>
     <span class="chip" data-q="Cherry Grove">Cherry Grove</span>
-    <span class="chip" data-q="Abandoned Camp">Abandoned Camp</span>
-    <span class="chip" data-q="Y=220+">Y=220+ Spire</span>
-    <span class="chip" data-q="Y=250+">Y=250+ Obelisk</span>
-    <span class="chip" data-q="Mega-Cave">Exposed Mega-Cave</span>
-    <span class="chip" data-q="Mansion">Woodland Mansion</span>
-    <span class="chip" data-q="Village">Spawn Village</span>
-    <span class="chip" data-q="">Reset Filters</span>
+    <span class="chip" data-q="Dappled">Dappled / Forest</span>
+    <span class="chip" data-q="Crater">Mega Crater</span>
+    <span class="chip" data-q="Sky Spawn">Sky Spawn</span>
+    <span class="chip" data-q="Mansion">Mansion</span>
+    <span class="chip" data-q="">Reset</span>
   </div>
 
   <div class="grid" id="seedGrid"></div>
 </div>
-
 <script>
 const BIOME_COLORS = {
   '0': '#5d9e47', // Plains
-  '1': '#76b852', // Dappled Forest
+  '1': '#76b852', // Temperate / Dappled Forest
   '2': '#6c7280', // Pale Garden
   '3': '#f29ec2', // Cherry Grove
   '4': '#cfd8dc', // Jagged Peaks
   '5': '#e0b868', // Desert / Badlands
-  '6': '#1b263b', // Exposed Deep Cave
+  '6': '#1b263b', // Exposed Crater Sinkhole
   '7': '#2b6cb0', // Ocean / Coast
-  '8': '#4a7c59'  // Alpine Meadow
+  '8': '#4a7c59', // Windswept / Meadow
+  '9': '#90e0ef', // Ice Spikes
+  'A': '#2d6a4f', // Jungle
+  'B': '#9d4edd'  // Mushroom Island
 };
 const B62 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 let ALL_SEEDS = [];
+let BEST_CUTOFF = 250;
+let CURRENT_TAB = 'best';
 let showHeightMode = false;
 
-// Point "Run New Scan" button directly to this repo's Actions tab
-const pathParts = window.location.pathname.split('/').filter(Boolean);
 document.getElementById('actionsLink').href = "https://github" + ".com/LodjMaster/bedrock-manhunt-finder/actions";
 
+function setTab(t) {
+  CURRENT_TAB = t;
+  document.getElementById('tabBest').classList.toggle('active', t === 'best');
+  document.getElementById('tabAll').classList.toggle('active', t === 'all');
+  render();
+}
 
 function drawRadar(canvas, seedObj) {
   const ctx = canvas.getContext('2d');
@@ -117,7 +133,6 @@ function drawRadar(canvas, seedObj) {
       ctx.fillRect(gx, gz, 1, 1);
     }
   }
-  // Spawn center crosshair (0,0)
   ctx.fillStyle = '#ff3b30';
   ctx.fillRect(15, 15, 2, 2);
 }
@@ -128,48 +143,50 @@ function render() {
   const terms = q.split(/[,]+/).map(s => s.trim()).filter(Boolean);
 
   let list = ALL_SEEDS.filter(s => {
+    if (CURRENT_TAB === 'best' && s.score < BEST_CUTOFF) return false;
     if (!terms.length) return true;
     const blob = [s.seed, s.primary_biome, ...(s.tags || []), ...(s.structures || [])].join(' ').toLowerCase();
     return terms.every(t => blob.includes(t));
   });
 
   list.sort((a, b) => {
+    if (sortBy === 'drop') return (b.max_drop_16b || 0) - (a.max_drop_16b || 0);
     if (sortBy === 'max_y') return b.max_y - a.max_y;
+    if (sortBy === 'spawn_y') return (b.spawn_y || 64) - (a.spawn_y || 64);
     if (sortBy === 'min_y') return a.min_y - b.min_y;
-    if (sortBy === 'relief') return b.relief - a.relief;
-    return (b.priority - a.priority) || (b.score - a.score);
+    return b.score - a.score;
   });
 
   const grid = document.getElementById('seedGrid');
   grid.innerHTML = '';
 
   if (!list.length) {
-    grid.innerHTML = `<div class="empty">No matching seeds logged yet. Run the GitHub Action scanner or clear your search filters!</div>`;
+    grid.innerHTML = `<div class="empty">No seeds match this tab/filter yet. Try switching to "All Saved Seeds" or running a longer scan!</div>`;
     return;
   }
 
   list.slice(0, 120).forEach(s => {
+    const isCrown = s.score === 1000;
     const card = document.createElement('div');
-    card.className = 'card' + (s.priority ? ' prio' : '');
-    const cbUrl = "https://www.chunkbase.com/apps/seed-map#seed=" + encodeURIComponent(s.seed) + "&platform=bedrock_26_70&dimension=overworld&x=0&z=0&zoom=1";
+    card.className = 'card' + (isCrown ? ' crown' : '');
+    const cbUrl = "https://www.chunkbase" + ".com/apps/seed-map#seed=" + encodeURIComponent(s.seed) + "&platform=bedrock_26_70&dimension=overworld&x=0&z=0&zoom=1";
     const mcsmUrl = "https://mcseedmap" + ".com/bedrock/" + encodeURIComponent(s.seed);
 
     card.innerHTML = `
       <div class="top-row">
         <span class="seed-num">${s.seed}</span>
-        <span class="score">${s.priority ? '★ ' : ''}${s.score} PTS</span>
+        <span class="score">${isCrown ? '👑 ' : ''}${s.score} PTS</span>
       </div>
       <div class="preview-row">
         <canvas width="32" height="32" title="Tap to toggle Biome / Heightmap view"></canvas>
         <div class="metrics">
           <div>Biome: <b>${s.primary_biome}</b></div>
+          <div>Spawn Y: <b>${s.spawn_y ?? '?'}</b> | 16m Drop: <b>${s.max_drop_16b ?? '?'}b</b></div>
           <div>Max Y: <b>${s.max_y}</b> | Min Y: <b>${s.min_y}</b></div>
-          <div>Relief: <b>${s.relief} blocks</b></div>
-          <div style="font-size:0.75rem;margin-top:3px;">Tap map to toggle Height/Biome</div>
+          <div style="font-size:0.74rem;margin-top:2px;">Tap map to toggle Height/Biome</div>
         </div>
       </div>
       <div class="tags">${(s.tags || []).map(t => `<span class="tag">${t}</span>`).join('')}</div>
-      <div class="structs">${(s.structures && s.structures.length) ? s.structures.join(' • ') : 'Pure Terrain / Biome Spawn'}</div>
       <div class="actions">
         <button class="copy" onclick="copySeed('${s.seed}', this)">Copy Seed</button>
         <a class="btn" href="${cbUrl}" target="_blank">Verify Map</a>
@@ -208,11 +225,15 @@ fetch('seeds.json?t=' + Date.now())
   .then(r => r.json())
   .then(data => {
     ALL_SEEDS = data.seeds || [];
+    BEST_CUTOFF = data.best_cutoff || 250;
+    const bestCount = ALL_SEEDS.filter(s => s.score >= BEST_CUTOFF).length;
+    document.getElementById('tabBest').textContent = `Best Seeds (${BEST_CUTOFF}+ PTS • ${bestCount})`;
+    document.getElementById('tabAll').textContent = `All Saved (${ALL_SEEDS.length})`;
     document.getElementById('stats').innerHTML = `<span>Saved: <b>${ALL_SEEDS.length.toLocaleString()}</b></span> <span>Scanned: <b>${(data.total_checked || 0).toLocaleString()}</b></span> <span>Speed: <b>${(data.last_rate || 0).toLocaleString()} seeds/s</b></span> <span>Updated: <b>${data.updated_at || 'Just now'}</b></span>`;
     render();
   })
   .catch(() => {
-    document.getElementById('stats').textContent = 'Waiting for first scan batch (run the GitHub Action first)...';
+    document.getElementById('stats').textContent = 'Waiting for first calibrated scan batch...';
     render();
   });
 </script>
