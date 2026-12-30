@@ -137,9 +137,10 @@
     </div>
   </div>
 </div>
+<script src="cubiomes_web.js"></script>
 <script>
 const BIOME_COLORS = {
-  '0': '#5d9e47', '1': '#76b852', '2': '#6c7280', '3': '#f29ec2',
+  '0': '#5d9e47', '1': '#d97706', '2': '#6c7280', '3': '#f29ec2',
   '4': '#cfd8dc', '5': '#e0b868', '6': '#1b263b', '7': '#2b6cb0',
   '8': '#4a7c59', '9': '#90e0ef', 'A': '#2d6a4f', 'B': '#9d4edd',
   'C': '#3a5a40', 'D': '#a8dadc'
@@ -153,6 +154,18 @@ let ACTIVE_LAYER = 'biome';
 let INSPECT_SEED = "0";
 let INSPECT_GRID = [];
 let SELECTED_CELL = { gx: 32, gz: 32 };
+let WASM_API = null;
+
+CubiomesModule().then(mod => {
+  WASM_API = {
+    setSeed: mod.cwrap('set_web_seed', null, ['number', 'number']),
+    getBiome: mod.cwrap('get_web_biome', 'number', ['number', 'number', 'number']),
+    getClimate: mod.cwrap('get_web_climate', 'number', ['number', 'number', 'number'])
+  };
+  if (document.getElementById('noiseModal').classList.contains('open')) {
+    loadCustomSeed();
+  }
+});
 
 document.getElementById('actionsLink').href = "https://github" + ".com/LodjMaster/bedrock-manhunt-finder/actions";
 
@@ -163,64 +176,51 @@ function setTab(t) {
   render();
 }
 
-// 64-Bit BigInt Minecraft Climate Noise Engine for Instant 512x512 (-256..+256) Inspection
-function mix64(x) {
-  x = BigInt.asUintN(64, x);
-  x = BigInt.asUintN(64, (x ^ (x >> 30n)) * 0xbf58476d1ce4e5b9n);
-  x = BigInt.asUintN(64, (x ^ (x >> 27n)) * 0x94d049bb133111ebn);
-  return BigInt.asUintN(64, x ^ (x >> 31n));
-}
-
-function gradNoise2D(seedBig, x, z) {
-  const xi = Math.floor(x), zi = Math.floor(z);
-  const xf = x - xi, zf = z - zi;
-  const u = xf * xf * xf * (xf * (xf * 6 - 15) + 10);
-  const v = zf * zf * zf * (zf * (zf * 6 - 15) + 10);
-  const val = (gx, gz) => {
-    const h = mix64(seedBig ^ (BigInt(gx) * 73856093n) ^ (BigInt(gz) * 19349663n));
-    return Number(h & 0xFFFFFFn) / 8388608.0 - 1.0;
-  };
-  const n00 = val(xi, zi), n10 = val(xi + 1, zi);
-  const n01 = val(xi, zi + 1), n11 = val(xi + 1, zi + 1);
-  return (n00 + u * (n10 - n00)) + v * ((n01 + u * (n11 - n01)) - (n00 + u * (n10 - n00)));
-}
-
-function fbm6D(seedBig, x, z, octaves) {
-  let sum = 0, amp = 1, maxA = 0, freq = 1;
-  for (let i = 0; i < octaves; i++) {
-    sum += gradNoise2D(seedBig + BigInt(i) * 1013904223n, x * freq, z * freq) * amp;
-    maxA += amp; amp *= 0.5; freq *= 2.02;
-  }
-  return sum / maxA;
-}
-
-function parseSeedBig(str) {
+function parseSeed64Parts(str) {
   const clean = String(str).trim();
-  if (/^-?\d+$/.test(clean)) return BigInt.asUintN(64, BigInt(clean));
-  let h = 0n;
-  for (let i = 0; i < clean.length; i++) h = BigInt.asUintN(64, h * 31n + BigInt(clean.charCodeAt(i)));
-  return h;
+  let big = 0n;
+  if (/^-?\d+$/.test(clean)) {
+    big = BigInt.asUintN(64, BigInt(clean));
+  } else {
+    for (let i = 0; i < clean.length; i++) big = BigInt.asUintN(64, big * 31n + BigInt(clean.charCodeAt(i)));
+  }
+  const low = Number(big & 0xFFFFFFFFn) | 0;
+  const high = Number((big >> 32n) & 0xFFFFFFFFn) | 0;
+  return { low, high };
 }
 
 function buildInspectGrid(seedStr) {
-  INSPECT_SEED = String(seedStr).trim() || "0";
-  const sb = parseSeedBig(INSPECT_SEED);
+  INSPECT_SEED = String(seedStr).trim() || "4088226964021785038";
+  if (!WASM_API) {
+    document.getElementById('coordReadout').innerHTML = "<b>Loading real Cubiomes WASM engine...</b> (Run the GitHub Action once if cubiomes_web.js hasn't been generated yet.)";
+    return;
+  }
+  const { low, high } = parseSeed64Parts(INSPECT_SEED);
+  WASM_API.setSeed(low, high);
+
+  // cubiomes NP indices: 0=Temp, 1=Humid, 2=Cont, 3=Eros, 4=Weird
   INSPECT_GRID = [];
   for (let gz = 0; gz < 64; gz++) {
     const bz = -256 + gz * 8;
     for (let gx = 0; gx < 64; gx++) {
       const bx = -256 + gx * 8;
-      const cont  = fbm6D(sb + 11n, bx * 0.0018, bz * 0.0018, 4);
-      const eros  = fbm6D(sb + 23n, bx * 0.0022, bz * 0.0022, 4);
-      const weird = fbm6D(sb + 37n, bx * 0.0031, bz * 0.0031, 4);
-      const temp  = fbm6D(sb + 53n, bx * 0.0015, bz * 0.0015, 3);
-      const humid = fbm6D(sb + 71n, bx * 0.0015, bz * 0.0015, 3);
+      const temp  = WASM_API.getClimate(0, bx, bz);
+      const humid = WASM_API.getClimate(1, bx, bz);
+      const cont  = WASM_API.getClimate(2, bx, bz);
+      const eros  = WASM_API.getClimate(3, bx, bz);
+      const weird = WASM_API.getClimate(4, bx, bz);
+      const bid   = WASM_API.getBiome(bx, 64, bz);
       const pv = 1.0 - Math.abs(3.0 * Math.abs(weird) - 2.0);
-      let y = 66 + cont * 38 - eros * 34 + pv * 32;
-      if (eros < -0.35 && pv > 0.55) y += (-0.35 - eros) * 150 + (pv - 0.55) * 195;
-      if (eros > 0.52 && pv < -0.35 && cont > 0.0) y -= (eros - 0.50) * 195;
+
+      let y = 66 + cont * 36 - eros * 32 + pv * 30;
+      if (eros < -0.35 && pv > 0.55) {
+        y += (-0.35 - eros) * 145 + (pv - 0.55) * 190;
+      }
+      if (eros > 0.52 && pv < -0.35 && cont > 0.0) {
+        y -= (eros - 0.50) * 195;
+      }
       y = Math.max(-55, Math.min(295, Math.round(y)));
-      INSPECT_GRID.push({ bx, bz, y, cont, eros, weird, temp, humid, pv });
+      INSPECT_GRID.push({ bx, bz, y, cont, eros, weird, temp, humid, pv, bid });
     }
   }
 }
