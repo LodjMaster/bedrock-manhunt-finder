@@ -1,0 +1,728 @@
+{
+  "engine": "cubiomes_3d_v7",
+  "total_checked": 1593536,
+  "last_rate": 26376,
+  "best_cutoff": 250,
+  "updated_at": "2026-12-30 19:58 UTC",
+  "seeds": [
+    {
+      "seed": "-1172289347",
+      "raw_score": 222,
+      "score": 222,
+      "priority": false,
+      "max_y": 253,
+      "min_y": 219,
+      "spawn_y": 243,
+      "max_drop_16b": 0,
+      "pillar_sides": 0,
+      "relief": 34,
+      "primary_biome": "Plains / Forest",
+      "tags": [
+        "Standard Y=240+ Mountain",
+        "Sky Spawn (Y>=185)",
+        "Nearby Ruined Portal"
+      ],
+      "structures": [
+        "Ruined Portal"
+      ],
+      "radar_height": "xxxxxxxxxxxwwwvvvvuuuuutttttttttxxxxxxxxxxxwwwwvvvuuuuuuuuuuuuttxxxxxxxxxxxxwwwvvvvuuuuuuuuuuuuuxxxxxxxxxxxxwwwvvvvuuuuuuuuuuuuuxyyyyyyxxxxxwwwwvvvuuuuuuuuuuuuuyyyyyyyxxxxxwwwwvvvvvuuuuuuuuuuuyyyyyyyxxxxxwwwvvvvvvvuuuuuuuuuuyyyyyyyxxxxwwwwvvvvvvvvvuuuuuuuuyyyyyyyxxxxwwwvvvvvvvvvvuuuuuuuuyyyyyyxxxxxwwwvvvvvvvvvvvuuuuuuuyyyyyxxxxxxwwwwvvvwvvvvvvvuuuuuuyyyyyxxxxxxwwwwwwwwvvvvvvvuuuuuuyyyyxxxxxxxwwwwwwwwwvvvvvvvuuuuuyyyyxxxxxxxxwwwwwwwwvvvvvvvuuuuuyyyyyxxxxxxxxwwwwwwwvvvvvvvvuuuuyyyyyyxxxxxxxwwwwwwwvvvvvvvuuuuuyyyyyyyxxxxxxxwwwwwwwvvvvvvuuuutyyyyyyyxxxxxxxxwwwwwwvvvvvuuuuutyyyyyyyxxxxxxxxwwwwwwvvvvvuuuuutyyyyyyyyxxxxxxxxwwwwwwvvvvuuuuutyyyyyyyyyxxxxxxxxwwwwwvvvvuuuuutyyyyyyyyxxxxxxxxxwwwwwvvvvuuuuutyyyyxxyxxxxxxxxxxxwwwwwvvvuuuuuuyyyxxxxxxxxxxxxxxwwwwwvvvvuuuuuuyyxxxxxxxxxxxxxxxwwwwvvvvuuuuuuuyyxxxxxxxxxxxxxwwwwwvvvvvuuuuuutyyxxxxxxxxwwwwwwwwwvvvvvuuuuuuutyyxxxxxxxwwwwwwwwwwvvvvuuuuuutttyyyxxxxxwwwwwwwwwwvvvvuuuuuuutttyyyxxxxxwwwwwwwwwwvvvuuuuuuutttsyyyxxxxxwwwwwwwwwvvvuuuuuutttttsyyyxxxxxwwwwwwwwwvvvvuuuuuttttss",
+      "radar_biome": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seed": "-308361407",
+      "raw_score": 222,
+      "score": 222,
+      "priority": false,
+      "max_y": 262,
+      "min_y": 189,
+      "spawn_y": 236,
+      "max_drop_16b": 0,
+      "pillar_sides": 0,
+      "relief": 73,
+      "primary_biome": "Plains / Forest",
+      "tags": [
+        "Standard Y=240+ Mountain",
+        "Sky Spawn (Y>=185)",
+        "Nearby Ruined Portal"
+      ],
+      "structures": [
+        "Ruined Portal"
+      ],
+      "radar_height": "yyxxwvuuuuuuutttssssrrqqqppoooonyyyxwwvuuuuuuutttsssrrqqqppoooonyyyxxwvvuuuuuutttsssrrqqqppoooonyyyxxwvvvuuuuuttttssrrrqqpppoooozyyxxwwvvvuuutttttssrrrqqpppoooozzyyxxwwvvvuuttttttsssrrqqpppooozzyyyxwwvvvuutttttttsssrqqqpppoozzzyyxwwwvvvuutttttttssrqqqqpppozzzyyxxwwwvvuutuuuuuttssrqqqqppozzzyyxxxwwwvvuuuuuuuttssrqqqqpppzzzzyyxxxwwvvuuuuuuuutssrqqqqpppzzzzyyxxxwwwvvuuvuuuttssrqqqqqqpzzzzzyxxxxwwvvvvvvuuttssrrqqqqqqyzzzzyyxxxwwvvvvvuuuttssrrrqqqqqyzzzzyyxxxwwwvvvvuuutsssrrrrrrrryzzzzyyxxxwwwvvvvuuuttsssssrrrrryzzzzyyyxxwwwwvvvuuttttssssssssryyzzzyyyxxwwwwvvvuuttttttsssssrrxyzzzzyyxxxwwwvvvuuuttttttssssrrxyzzzzyyxxxwwvvvvuuuuuutttssssrrxyyzzzyyxxxwwvvvvvuuuuuuttssssrrxxyzzzzyyxwwwwvvvvuuuuuuttssssrrwxyyzzzyyxwwwwvvvvvvuuvuttssssrrwxyyzzzyyxwwwwwwwvvvuvvuttssssrrwxxyzzzyyxxxwwwwwvvvuvvuuttssssswxxyzzzyyxxxwxxwwwvvvvvuuuttsssswxxyzzzyyxxwwxxxwwvvvvvuuuttttttwxxyzzzyyxxxxxxxxwvvuuuuuuuuuttswxxyzzzyyxxxxxxxxwvvuuuuuuuuuutswwxxyyyyyxxxxxxxxxwwvvvuuuuuutrrvwwxxyyyyxxxxxxxxxxwwvvvuuuutsqpvvvwwxxxxwwwwwwvvwwwwwvvvvutsqpo",
+      "radar_biome": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seed": "1037846647",
+      "raw_score": 222,
+      "score": 222,
+      "priority": false,
+      "max_y": 247,
+      "min_y": 181,
+      "spawn_y": 244,
+      "max_drop_16b": 0,
+      "pillar_sides": 0,
+      "relief": 66,
+      "primary_biome": "Plains / Forest",
+      "tags": [
+        "Standard Y=240+ Mountain",
+        "Sky Spawn (Y>=185)",
+        "Nearby Ruined Portal"
+      ],
+      "structures": [
+        "Ruined Portal"
+      ],
+      "radar_height": "mnoppqqrsstuvwxvutrrqqpoonmmmlkkmnoopqqrrstuvvwvutsrqqpponnmmlllmnnoppqqrstuuvwvvtsrrqqponnmmmllmnnopppqrstuuvwwvutsrqqpoonmmmmmmnnooppqrsuuvvwwvutsrrqpponnmmmmmnnooppqrtuuvvwwwvutsrqpoonnnmmmmnnoopqrstuvvwwwwvutsrqpoonnnmmmmmnooppqstuuvvwwwwvusrqqpooonnmmmmnooppqstuuuvwwxwvutsrqppooonmmlmnopppqstuuuvwwwwvutsrqppooonnnlmnoppqrstuuvvvwwwwutsrqqppooonnlmnoppqrstuuvvwwwwvutsrrqqpppooommnoppqrsttuvvwwxwvutsrrqqqqppoomnnopqqrsttuuvvwxwuutssrrrrqqpponnnopqrrstttuuvwxvutssssrrsrrqppnnopqqrsstttuuvwwvutsssssssrrqqpnoppqrssttttuuvwwvutssssssssrrqqoopqrrsstttuuvvwwvutssssssssrrqqopqqrsssttuuuvwwwvutssssssssrrqqpqqrrstttuuuvvwwwvuuttsssssssrrqqqqrssttuuvvvwwwwvvuttsssssssrrqqqqrsstuuvvvwwwwwwvuuttsssssssrrqqqrsstuuvvwwwxwwwvuuttttttssssrqqqrsttuvvvwwwwwwvvuuutttttsssrrqqqrstuuvvvwwwwwvvvvuutttttsssrrqqrsttuuvvvwwwwwvvvvuuuttttssssrqrrstuuuvvvvvwxwwvvvuuuttttssssrqrsttuuuuuvvvwwwwwvvuuutttttssssrsttttuuuuuuvvwwxwwvvuuttttttsssrsttttttuuuuvvvwwwwwvvuuutttttssrstttttttuuuvvvwwwwwwvvuuutttttsqrssstttttuuvvvwwwxwwwvvuuuuutts",
+      "radar_biome": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seed": "-2011912551",
+      "raw_score": 222,
+      "score": 222,
+      "priority": false,
+      "max_y": 256,
+      "min_y": 184,
+      "spawn_y": 238,
+      "max_drop_16b": 0,
+      "pillar_sides": 0,
+      "relief": 72,
+      "primary_biome": "Plains / Forest",
+      "tags": [
+        "Standard Y=240+ Mountain",
+        "Sky Spawn (Y>=185)",
+        "Nearby Ruined Portal"
+      ],
+      "structures": [
+        "Ruined Portal"
+      ],
+      "radar_height": "yyyyzzyyyyyyyyyyyyyyyxxxwwwwvvvuyyyyyyyyyyyyyyyyyyyyyxxxwwwwvvvuyyyyyyyyyyyyyyyyyyyyyyxxxwwwvvvuyyyyyyyyyyyxxxxxyyyyyyxxxwwwvvuuyyyyyyyyyxxxxxxxxyyyyyyxxwwwvvuuyyyyyyyyxxxxxxxxxyyyyyyxxxwwvvuuyyyyyyyyxxxxxxxxxxyyyyyyxxwwvvuuyyyyyyxxxxxxxxxxxxyyyyyxxwwvvuuuyyyxxxxxxxxxxxxxxxyyyyxxxwwvvuuuyxxxxxxwwwwwwwwwxxxxxxxxwwwvvuutxxxxxxwwwwwwwwwwwwxxxxxwwwwvvuutxxxxwwwwwwwvvvvvwwxxxwwwwvvvuuttwwwwwwvvvvvvvvvvvwwwwwwvvvvuuutswwwwwvvvvvvvvvvvvvwwwvvvvuuuutsswwwvvvvvvvvvvvuvvvvvvvuuuuuttssrvvvvvvvvvvvvvvvvvvvvvuuuuuttssrqvvvvvvvvwvvvvvvvvvvvuuuuuttsrrqpvvuvvvvvwwvvvvvvvvvuuuutttsrrqppuuuvvvvwwwwvvvuuuuuuuuttsssrqqpouuuvvvvvvvvvuuuuuuuuuttssrrrqppouuuvvvvvvvvuuuuuuuuuutsrrrrqqpoouuuuuuuuvuuuuuuuuuuttssrrqqqqpootuuuuuuuuuuuttttttttssrrqqqqppontttttttttttttttttssssrrrqqqpponnttttttttttttttssssrrrrrqqqpponnnssssssssssssssssrrrqqqqqqpponnnnrssssssssssssrrrrqqqqqppppoonnnnrrrrrrrrrrrrrrqqqqppooooooonnnnnqqrrrrrrrqqqqqqqppoonnnnnnnnnnnnqqqqqqqqqqqqqpppponnmmmnnnnnmnnopppppppqqppppoooonmmlmmmmmmmmnnoooppopppppooonnnnmmmllmmllmmmmno",
+      "radar_biome": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seed": "-864953320",
+      "raw_score": 222,
+      "score": 222,
+      "priority": false,
+      "max_y": 257,
+      "min_y": 147,
+      "spawn_y": 240,
+      "max_drop_16b": 0,
+      "pillar_sides": 0,
+      "relief": 110,
+      "primary_biome": "Plains / Forest",
+      "tags": [
+        "Standard Y=240+ Mountain",
+        "Sky Spawn (Y>=185)",
+        "Nearby Ruined Portal"
+      ],
+      "structures": [
+        "Ruined Portal"
+      ],
+      "radar_height": "efghijkkllmnopqrsuvvwxxxyyyyzzzzeffghjkllmmopqrstuwwxxyyyyyyzyyyeefghjkllmnoqrstuvwxyyyyyyyyzyyyeffgijklmmnpqrsuvwxxyyyyxxyyyyxxefghijllmnopqstuvwxyyyxxxxxyyyxxfghijklmmnopqrtuvwxyyyxxxxxxyyxxghijkklmnnopqrtuvwxyyyxxxxxxyyxwhijjklmmnnopqrstuvxxyyyxxxwxyxxwijjkllmmnnoppqstuvwxyyyxxwwxxxxwjjklmmmnoooppqrsuvwxyxxxxwwxxxxwjkklmmnoopppqqrstuvwyxxxwwwwxwwwjklmnnooppqqqrstuvwxyxxxwwwwwwwvkllmnoopqqqrrstuvvwxyxxxwwwwwwwvklmnoooppqqrstuuvwwxyxxwwwwwwwvvlmnnoooppqrrstuvwwxxyxxwwwwwwvvumnoopppppqqrstuvvwxxyxxwwwwvvvuunoppppppppqrstuvvwxxxxwwwwvvvvuuoopppppppqqrstuvvwxxxxwwwwvvvuuuppppppqppqqrstuuvwwxxxwwwvvuuuutppppqqqqqqrsttuuvwwxxwwwwvvuuuttopppqqqqrrsstuuuvwwxxwwwvvuuuuttoppqqqrrrsttuuuvvwxxwwvvvvuuuuttpppqqrrsstuuvvvvwxxxwvvvuuuuutttpppqqrsstuuvvvwwwxxxwvvuuuuuuuttpppqqrsstuvvwwwxxxxwwvvuuuuuuuutppqqrrsttuvvwwxxxxxwwvvuuuuuuuutppqqrrsttuvwxxxxxxwwvvuuuuuuuuutpqqqrrsttuvwxxxwwwwvvvuuuuttttttpqqqrsstuuvwxwwwwwwvvuuuuuttttttpqqqrsstuuvwwwwwwwvvvuuuuttttttspqqqrrstuuvwwwwwwwvvuuuttttttttspqqqrsttuvwwwwwwvvvvuuttttttttss",
+      "radar_biome": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seed": "-367005542",
+      "raw_score": 222,
+      "score": 222,
+      "priority": false,
+      "max_y": 250,
+      "min_y": 179,
+      "spawn_y": 235,
+      "max_drop_16b": 0,
+      "pillar_sides": 0,
+      "relief": 71,
+      "primary_biome": "Plains / Forest",
+      "tags": [
+        "Standard Y=240+ Mountain",
+        "Sky Spawn (Y>=185)",
+        "Nearby Ruined Portal"
+      ],
+      "structures": [
+        "Ruined Portal"
+      ],
+      "radar_height": "llmmnnnnooooooppqqrrssttuuvwwwwvllmmnnnoooooopppqqrrssstuvwwwwvvllmmnnoooopppppqqqrrrsstuvwwwwvvkllmmnooppppppppqqrrrrstuvwwwvvvkllmmnoppppppppppqqqrrstuvxwwvvvkklmmnopppppppppqqqrrsstuvxwwvvvkkllmnopppppppppqqqrrstuvwwwwwvvkklmmnoopppppppqqqrrstuvwwwwwvvvkklmmnnoppppppqqqrrstuuvxwwwwvvvklmmmnooppppppqqqrsttuvwwwwwvvvvlmmmmnooppqqqqqqqrstuvwwwwwwvvvvmmmnnnoopppqqqqqrstuuvwwwwwwvvvvmnnnnnoopppqqqqrsstuuvwwwwwwvvvvmnnnnnoopppqqrrsttuvvwwwwwwwvvvvmnnnnnooppqqqrsttuvvwwxxwwwwvvvvmmnnnnooppqqqrttuvvwxxxxwwwwvvvvmmmnnoooopqqqstuuvwwxxxxwwwwwvvvmnnnnooppqqrrsuuvwwxxxxwwwwwvvvvnnnnooppqqrrstuvwxxxxxwwwwwwvvvvnooooppqqrrstuvwxxxxwwwwwwwwvvvvooooppqqrrsttuwwxxxwwwwwwwwvvvvvpppppqqqrsstuvwwxxxwwwwwwwwwvvvupqqqqqqrrstuuvwwxxxwwwwwwwwwvvvuqqqqqqqrstuuuvwwxxxwwwwvvvvvvvvurrrqqqrsstuuvvvwxxxwwwvvvvvvvvvurrrrqrrstuvvvwwxxxxwwwvvvvuuuuuurrrrrrstuvwwwwwxxxxwwvvvuuuuuuuurrrrrrstuvwwwxxxxxxwwwvvvuuuuuuurrrrrsstuvvwwxxxxxxwwwvvvvvvuuuuqqrrrsstuuvwwxxxxxwwwwvvvvvvvuuupqqrrsstuuvwwwxxxwwwwvvvvvvvvuuupqqrssstuuvwwxxxxwwwwvvvvvvvvuuu",
+      "radar_biome": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seed": "806244578",
+      "raw_score": 222,
+      "score": 222,
+      "priority": false,
+      "max_y": 250,
+      "min_y": 180,
+      "spawn_y": 216,
+      "max_drop_16b": 0,
+      "pillar_sides": 0,
+      "relief": 70,
+      "primary_biome": "Plains / Forest",
+      "tags": [
+        "Standard Y=240+ Mountain",
+        "Sky Spawn (Y>=185)",
+        "Nearby Ruined Portal"
+      ],
+      "structures": [
+        "Ruined Portal"
+      ],
+      "radar_height": "tttuuuuuuuuuvvvvwwwwwvvvuuuuuvvvuuuuuuuvvvvvvvvwwwxwwwwvvvvvvwwwuuuvvvvvvvvvvwwwxxxxxxwwvvvwwwxxvvvvvvvvwwwwwwwwxxxxxxxwwwwwxxxxvvvvvwwwwwwwwwwxxxxxxxxxwwxxxxxxwvvwwwwwwwwwxxxxxxxxxxxxxxxxxwwwwwwwwwwwwxxxxxxxxxxxxxxxxxxwwwvvwwwwxxxxxxxxxwwwxwwwwwxwwwvvvvvvwxxxxxxxxxxxwwwwwwwwwwwwvvuuuuuuwwwwxwwwwwwwwvvvwvvvvvvvuutttuuuwwwwwwwwwwwwvvvvvvvvvvuuttssstttwwwwwwwwvvvvvvuvvvvuuuutssrrrsstvvvvvvvvvvvuuuuuuuuuuttssrrrqrssvvvvvvvuuuuuuuuutttttssrrrqqqrrruuuuuuuuutttttttttsssrrrqqqqqqqruuuuuuutttttsssssrrrrqqqqqqqqqqquuutttttttssssrrrqqqqqppppppppqquuuttttttsssrrrqqqpppppppppppppquutttttssssrqqqpppooooooppppppppuutttttsssrrqqqppoooooooooooooppuuuttttssrrqqpppoooonnoooooooooouuuttttssrqqqpppoooonnnoooonnooouutttttssrqqqpppooonnnnnonnnnnnnuutttttssrqqqppoooonnnnnnnnnnnnnuutttttssrqqpppoooonnnnnnnnmmmmmuuttttsssrqppoooonnnnnnnnnmmmmmmuuttttssrrqpooonnnnnnnnnnnmmmmmluutttsssrrqpoonnnnnnnnnnnnmmmmlluttttsssrrqpoonnnnnnnnnnnmmmmllltttttsssrrqpoonnnnooonnnnmmmmllktttttsssrqqpoonnnnoooonnmmmmlllktttttssrrqqponnnnnnoonnnmmmmllkk",
+      "radar_biome": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seed": "842889402",
+      "raw_score": 222,
+      "score": 222,
+      "priority": false,
+      "max_y": 241,
+      "min_y": 155,
+      "spawn_y": 209,
+      "max_drop_16b": 0,
+      "pillar_sides": 0,
+      "relief": 86,
+      "primary_biome": "Plains / Forest",
+      "tags": [
+        "Standard Y=240+ Mountain",
+        "Sky Spawn (Y>=185)",
+        "Nearby Ruined Portal"
+      ],
+      "structures": [
+        "Ruined Portal"
+      ],
+      "radar_height": "rrqqqqqppoonnnnmmmlkjiiiihhhgggfrrrrrqqqppooonnmmllkjjiiiihhhhggrrrrrrrqppooonnmmlkkjjiiiiihhhhgssssrrrqqppponnmmlkkjjjjjiiiiihhsssssrrqqqppoonmmllkkkkkjjjjjiihssssssrrqqppoonnmmllkkkkkjjjjjiitttssssrqqqpooonnmmmllllkkkjjjiitttttssrqqqpoooonnmmmmlllkkkkjjittttttsrqqqppoooonnnmmmmllkkkjjiuuutttsrrqqppooooonnnnnmmlllkjjiuuuuttssrqqppooooooooonnmmmlkkjiuuuutttssrqqppooooooooonnmmlkkjiuuuuttttsrqqpppppooooooonnmmlkjiuuuuuuuttsrqqpppppoooooonnmmlkjivuuuuuuttsrrqqqqqppooooonnmmlkjjvvuuuuuttssrrqqqqpoooooonnmmlkjjvvvuuuutttssrrqqqpooooonnnmmlkjjvvvuuuuuttsssrrqqppoooonnnmmlkkjwvvvuuuutttsssrrqqppoonnnmmmlkkkvvvvuuuuttttsssrrqqpoonnnmmmllkkvvvvuuuutttttsssrqqpooonnmmmllkkvvvvuuuttssssssrrrqppooonnmmlllkuuvuuuttsssssrrrrrqqppooonmmmllluuuuuttssrrrrrrrrrqqppooonmmmmllttutttssrrrrrrrrrrqqppooonnnnmmmttutttssrrqqqqqrrrqqppooonnnnmmmttttttsrrqqqqqqqqqqqppooonnnnnnnstttsssrqqppppppqqqppoooonnnnnmmsssssrrqpppoooopppppooooonnnnmmmsssssrqqpooonnnoopppoooonnnmmmmmrsssrqqpoonnnnmnnoooooonnnmmmmllrrrrrqpoonnnnmmnnnooonnnmmmmmlll",
+      "radar_biome": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seed": "1118353021",
+      "raw_score": 222,
+      "score": 222,
+      "priority": false,
+      "max_y": 243,
+      "min_y": 170,
+      "spawn_y": 226,
+      "max_drop_16b": 0,
+      "pillar_sides": 0,
+      "relief": 73,
+      "primary_biome": "Plains / Forest",
+      "tags": [
+        "Standard Y=240+ Mountain",
+        "Sky Spawn (Y>=185)",
+        "Nearby Ruined Portal"
+      ],
+      "structures": [
+        "Ruined Portal"
+      ],
+      "radar_height": "vvwwwwvvvvvvvvvvvvvvvvvvvvvuuuuuvvwwvwwvvvvvvvvvvvvvvvvvvvuuuuuuvvvvvwwwwwwwwwwwvvvvvvvvuuuuuuuuvvvvvvwwwwwwwwwwvvvvvvvuuuutttttuuuuvvvvwwwwwwwwvvvvvuuuuttttsstuuuuvvvvvvwwwwwwvvvvvuuuttssssssuuuuuvvvvvwwwwwvvvvvuuuttsssssssuuuuuvvvvvwwwwwvvvvvuuuttsssssssuuuuuvvvvvwwwwwvvvvvvuuttsrssstsuuuuuvvvvvwvvvvvvvvvuuuttsssssssuuuuuvvvvvwvvvvvvvvvuuuttsssssssuuuuuvvvvvwvvvvvvvvuuuuttsssssssuuuuuuvvvvvvvvuuuuuuuuutttsssssruuuuuuvvvvvvvuuuuuuuuuuuttsssssruuuuuuvvvvvvvuuuttttuuuuttssrrrrtuuuuuvvvvvvvuuuttttttttttssrrrrtuuuuuvvvvvvvuutttssstttttssrrrqtuuuuuvvvvvvuuuttsssssssssssrrrqtuuuuuvvvvvuuuttssssrsssssrrrrqqttuuuuvvvvvvuuttssssrrrrrrrrqqqqttuuuuvvvvvvuutttsssrrrrrrqqqqppttuuuuvvvvvuuutttsssrrqqqqqqqppptuuuuuuvvvvuuutttssrrqqqqqqpppoouuuuuuuuvuuuuttsssrrqqppppoooooouuuuuuuuuuuttsssrrrqppoooonoooonttttuuuuuuutssrrqqqppooonnnnnnnntttttuuuuutssrqqppppoonnnnnnnnnnssssttuuuttssrqppoonnnnnnnnmmmmmssssstttuttssrqponnmmmmmmmmmlmmmrrrssstttttssrqponmmmmmlllllllllrrrrsssstttssrqpnnmmllllkkkkkkkkrrrrrrrssssssrqponmmlllkkkjjjjjj",
+      "radar_biome": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seed": "2072253036",
+      "raw_score": 222,
+      "score": 222,
+      "priority": false,
+      "max_y": 249,
+      "min_y": 205,
+      "spawn_y": 215,
+      "max_drop_16b": 0,
+      "pillar_sides": 0,
+      "relief": 44,
+      "primary_biome": "Plains / Forest",
+      "tags": [
+        "Standard Y=240+ Mountain",
+        "Sky Spawn (Y>=185)",
+        "Nearby Ruined Portal"
+      ],
+      "structures": [
+        "Ruined Portal"
+      ],
+      "radar_height": "rrrssttuuvwwwwwwwwwwvvvvvvvvuuutrrssstuuuvwwwwwwwwwvvvvvvvvuuuutrsssstuuvvwwwwwwwvvvuuuuuuuuuuutrsssttuvvvwwwwwwvvuuuuuuuuuuuuutsstttuvvwwwwwwwvvuuuttuuttttttttstttuuvwwwwwwwvvuuttttttttttttttstuuuvwwxxxxwwvuuttsssttsttttttttuuvvwwwxwwwwvuuttsssssssssstsssuuvvwwxxxwwvvuuttsssrrssssssssssuvvwwwwwwwvvuuutssssrrrrrrrsssrrvwwwxwwwwvvuuttsssssrrrrrrrrrrrrwwwwwvvvvuuutttssssrrrrrqrrrrrrrxwwvvvuuuuutttsssssrrrqqqqqqrrrrwwvvvuuuuttttssssrrrrqqqqqqqqqqqwvvuuuutttttssrrrrrrqqqqpqqqqqqqvvvuuuuttttsssrrrrrrqqqppppqqqqqvvvuuuutttssssrrrrrqqqppppppqqqqvvvuuutttssssrrrqqqqqqpppppppqqqvvvuuutttsssrrrrqqqqqqppppppppppvvvuuutttsrrrrrqqqqqqpppppppppppvvvuuuttssrrrrqqqqppppppppppppppvvuuuuutssrrrqqqqqppppppppppppppvvuuuuutssrrrqqqqqppppppppppppppvvuuuuutssrrrqqqqqqqppppppppppppvuuuuuuttsrrrqqqqqqqqpppppppppppvvuuuuuttssrrrqqqqqqqqpppppqqpppvvvuuuuuttssrrqqqqqqqqqqqqqqqqppvvvvvvuuttssrrqqqqqqqqqqqqqqqqqpwwvvvvvuutssrrqqqqqqqqqqqqqqqqqpxwwwvvvuttssrrqqqqqqqqqqqqqqqqqpxxxwwvvuttsrrqqqqqqqqqqqqqqqqqqqxxxwwvvuttsrrrqqqqqqqqqqqqqqqqqq",
+      "radar_biome": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seed": "-1695259540",
+      "raw_score": 222,
+      "score": 222,
+      "priority": false,
+      "max_y": 260,
+      "min_y": 216,
+      "spawn_y": 255,
+      "max_drop_16b": 0,
+      "pillar_sides": 0,
+      "relief": 44,
+      "primary_biome": "Plains / Forest",
+      "tags": [
+        "Standard Y=240+ Mountain",
+        "Sky Spawn (Y>=185)",
+        "Nearby Ruined Portal"
+      ],
+      "structures": [
+        "Ruined Portal"
+      ],
+      "radar_height": "yyyzzzzzzyyyyxxxxxxwwwwwwwwvvvvvyyyyzzzzzzyyyyxxxxxwwwwwwwwvvvvvyyyyyzzzzzzyyyxxxxxxwwwwwwwwvvvvyyyyyyzzzzzyyyyxxxxxxwwwwwwwvvvvyyyyyyzzzzzzyyyxxxxxxxwwwwwwvvwwyyyyyyyzzzzzzyyyxxxxxxwwwwvvvwwwyyyyyyyzzzzzzzyyyyxxxxwwwwvvwwwwxxxxyyyyyzzzzzyyyyyxxxxwwwvvvwwwxxxxxyyyyyzzzzzyyyyyxxxwwwvvvvwvxxxxxxyyyyzzzzzzzzyyyxxwwwwvvvvvwwxxxxxxyyyzzzzzzzzyyxxxwwwvvvvvwwwwxxxxyyyyzzzzzzzzyyxxwwwvvvvvwwwwxxxxxyyyyzzzzzzzyyxxwwwvvvvvvvwwwwxxxyyyyzzzzzzzzyyxxwwwvvvvvvvwwwwxxxyyyyzzyzzzzzyyxwwwwwvvvvvvvwwwxxyyyyyyyyzzzzyyxxwwwwwwuvvvvvwwxxyyyyyyyyyzzzyyxxxwwwwwuuuuuvvwwxxyyyyyyyyzzzzyyxxxwwwwuuuuuvvwwwxxyyyyyyyzzzzyyyxxwwvvuuuuuuvvwwxxxxyyyyyyzzzyyyxxwwvvuttuuuuvwwwxxxxxyyyyyzzyyyxxwwvvuttuuuuvvwwwxxxxxyyyyzzzyyxxwwwvtttuuuuvvwwwwxxxxyyyyzzzyyyxxwwwtttuuuuvvwwwwwxxxxyyyyzzyyyxxwwwtttuuuuvvwwwwwwxxxyyyyzzzyyxxwwwtttuuuuvvvwwwwxxxxyyyyzyyyyxxxwwtttuuuuvvvwwxxxxxyyyyyyyyyyxxxwwttuuuuuvvvwwxxxxxyyyyyyyyyyxxxwwttuuuuuuvvwwxxxxxyyyyyyyyyxxxxxwstttuuuuuvvwxxxxxxyyyyyyyyxxxxxwssttttuuuvvwwxxxxxxyyyyyyxxxxxxxrssttttuuuvwwwxxxxxxyyyyyxxxxxxx",
+      "radar_biome": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seed": "-847690354",
+      "raw_score": 222,
+      "score": 222,
+      "priority": false,
+      "max_y": 242,
+      "min_y": 147,
+      "spawn_y": 215,
+      "max_drop_16b": 0,
+      "pillar_sides": 0,
+      "relief": 95,
+      "primary_biome": "Plains / Forest",
+      "tags": [
+        "Standard Y=240+ Mountain",
+        "Sky Spawn (Y>=185)",
+        "Nearby Ruined Portal"
+      ],
+      "structures": [
+        "Ruined Portal"
+      ],
+      "radar_height": "eeffgghijklmnopqrsuuuvvvwwwvvuuuefffgghiijklmopqrsuuuuvvwwwvvuuufffgghhiijjlmopqrsuuuuvvwwwvvuuuffgghhiiijklmopqrstuuuvvwwwvvuuuggghhiiijkkmnopqrstuuuvvwwwvvvuugghhiijjjklmnoqqrstuuuvvwwwvvvuughhiijjkkllmnpqrsstuuuvvwwwvvvvuhhiijkkllmmnopqrssttuuuvvvwvvvvuiiijkklmmnnopqrrsstttuuvvvvvwvvujjjkllmnnoopqqrssssttuuuvvvvwvvukkllmmnnoopqqrrsssssttuuvvvvwvvulllmmnnooppqqrrsssssttuuuvvvwvvvmmmnnooooppqrrrsssssttuuuvvvvvvvmmmnooooopqqrrsssssstttuuuvvvvvvmmmnooooppqqrrsssssssttuuuvvvvwvmmmnooopppqqqrrrrrrssttuuuvvvvvvmmmnnoppppqqqqrrrrrrsstuuuvvvvvvlmmnnooppppqqqqqqqqrssttuuuuuuvvlmmnnooopppppppppqqrssttuuuuuuuulmmnnooppppppppppqqrrstttuuuuuuvmmnnoooppppppppppqqrrssttuuuuuuvmmnnnooopppppppqqqrrsstttuuuuuvvmmnnnoooppppppqqqrrssstttuuuuuvvmmnnnooooppppqqqrrsssttttuuuuuuvmnnnnnoooppppqqrrssssttttuuuuuuumnnnnnoooopppqqrssssttttttuuuuuunnnnnnoooooppqqrsstttttttttuuuuunnnnnooooopppqqrstttttttttttttuunnnnoooooppppqrsttttttttttttttttnnnnoopppppqqqrsstttttttttttttttnnnooopppppqqrrssttttttsssssssttnnnoooppqqqqrrssstttttssssssssss",
+      "radar_biome": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seed": "-1969674031",
+      "raw_score": 222,
+      "score": 222,
+      "priority": false,
+      "max_y": 261,
+      "min_y": 205,
+      "spawn_y": 247,
+      "max_drop_16b": 0,
+      "pillar_sides": 0,
+      "relief": 56,
+      "primary_biome": "Plains / Forest",
+      "tags": [
+        "Standard Y=240+ Mountain",
+        "Sky Spawn (Y>=185)",
+        "Nearby Ruined Portal"
+      ],
+      "structures": [
+        "Ruined Portal"
+      ],
+      "radar_height": "uvvvvvuuuuvvuuuuuuuuuuuuuuuuuuttvvvvvvvvvvvvvvuuuuuuuuuuuuuuuuutvvvvvvvvvvvvvvvvuuuuuuuuuuuuuuuuvvvvvvvvvvvvvvvvvuuuvuuuuuuuuuuuwwvvwvvvvvvvvvvvvvvvvvvuuuuuuuutwwvvvvvwwwwwvvvvvvvvvvvvuuuuuuuuwwvvvwwwwwwwwvvvvvvvvvvvvuuuuuuuwwvvvwwwwwwwwwwvvvvvvvvvvvuuuuuuwwvvvwwwxwwwwwwwwvvvvvvvvvuuuuuuwwwwwwwwxxwwwwwwwwvvvvvvvvvuuuuuwwwwwwxxxxxwwwwwwwwvvvvvvvvvvuuuxwwwwxxxxxxxxwwwwwwwvvvvvvvvvuuuxxwxxxxxxxxxxxwwwwwwwvvvvvvvvvvuxxxxxxyyyyyxxxxwwwwwwvvvvvvvuuuuyyxyyyyyyyyyyxxxwwwwwvvvvvvuuuuuyyyyyyyyyyyyyxxxxwwwwvvvvvvuuuuuyyyyzzzzzyyyyxxxxxwwwvvvvvuuuuuuzzzzzzzzzyyyyyxxxxwwwvvvvvuuutttzzzzzzzzzzyyyyxxxxwwwvvvvuuuttttzzzzzzzzzyyyyxxxxwwwwvvvvuuuttstzzzzzzzzyyyyxxxxxwwwwvvvvuuttssszzzzzzzzyyyyxxxxwwwwwvvvuuutttsszzzzzzzzzyyyxxxxwwwwwvvvuuutttsszzzzzzzzzyyyxxxxwwwwvvvuuutttssszzzzzzzzzyyyyxxxwwwwvvuuutttsssszzzzzzzzzyyyxxxxxwwvvuuuuttssssszzzzzzzzzyyyxxxxxwwvvuuuttssrrrrzzzzzzzzyyyxxxxxxwwvvuuuutsrrrrrzzzzzzzzyyxxxxxxwwwvvuuuutsrrrrrzzzzzzzyxxxxwwwwwwvvuuutttsrqqqqzzzzzyyyxxwwwwwwwwvvuutttssrqqqqzzzzzyyxxwwwwwwvvvuuuuuttssrqqqq",
+      "radar_biome": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seed": "690655323",
+      "raw_score": 210,
+      "score": 210,
+      "priority": false,
+      "max_y": 242,
+      "min_y": 163,
+      "spawn_y": 229,
+      "max_drop_16b": 0,
+      "pillar_sides": 0,
+      "relief": 79,
+      "primary_biome": "Plains / Forest",
+      "tags": [
+        "Standard Y=240+ Mountain",
+        "Sky Spawn (Y>=185)"
+      ],
+      "structures": [],
+      "radar_height": "wvvuuuttsrrqpponnmllllkkkkkjiiihwvvuuttssrrqqppoonmmmllllkkkjiiiwvvuutsssrrrrqppoonnmmlllllkjjiiwwvvuttsssrrrrqqponnmmlllllkkjjivwwvuttsssrrrrrqqponmmmmmmllkjjjvvwvuuttsssrrrrrqqonmmmmmmmlkkkkvvwvvuttsssrrssrrqpommmmmmmllkkkuvvvvuuttsssssssrqponnmmmmmlkkkkuuvvvvuutssssssssrqponnnnmmlkkkkuuuvvvvuuttttttssrrqoonnnmmlkkkjuuuuuvvuuuuutttttsrqppoonmmlkkjjtttuuuvuuuuuuuuuutsrqpooonmllkjjttttuuuuuuuuuuuuuutrqqpoonmmlkjjttttuuuuuutttuuuuttsrqpponnmlkjjssttttttttttttttuttsrrqpoonmlkkjsssttttsssssstttuttsrrqpponmllkkssssssssrrsssstttttsrrqppoonmlkkrsssssrrrrrrsssttttsrrqqpoonmllkrrrrrrrrrrrrrssstttsrrqqponnmlllrrrrrrrrqrrrrssstttsrrqpponmmlllrrrrrqqqqrrrrrssssssrqqpoonmmmmlqqqqqqqqqqrrrrsstssrrqqpoonmmmmlqqqqqqqqqqrrrrsstssrrqqpoonmmmmlqqqqqqqqqqrrrssstssrqqqpponnmmllqqqqqqqqqqqrrssstssrqqqpponnmmllpppppqqqqqqrrssssssrqqqppoonnmmlpppppppqqqqrrssssssrqqqppoonnmmlppppppppqqqqrrrrsssrqqqqppooonmmpppppppppqqqqqrrrssrrqqqppoooonmpppppppppqqqqqqqqrsrrrqqppoooonmpppppppppppqqqqqqrrrrrrqqpoooonnpppppppppppppppqqqrrrrrqqppoonnm",
+      "radar_biome": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seed": "1324185959",
+      "raw_score": 210,
+      "score": 210,
+      "priority": false,
+      "max_y": 262,
+      "min_y": 211,
+      "spawn_y": 240,
+      "max_drop_16b": 0,
+      "pillar_sides": 0,
+      "relief": 51,
+      "primary_biome": "Plains / Forest",
+      "tags": [
+        "Standard Y=240+ Mountain",
+        "Sky Spawn (Y>=185)"
+      ],
+      "structures": [],
+      "radar_height": "uuvvvvvvvvvwwwwwxxxyzzzzzzzzzzzzuuvvvvvvvvwwwwwwxxxyyzzzzzzzzzzzuuvvuvvvvvwwwwwwxxxyyzzzzzzzzzzzuuuuvvvvvvwwwwwwxxxyyzzzzzzzzzzzuuuuvvvvvvwwwwwwxxxyyyzzzzzzzzzzuuuvvvvvvwwwwwwwwxxxyyzzzzzzzzzzuvvvvvvvvwwwwwwwwxxxyyyzzzzzzzzzvvvvvvvvvvwwwwwwwxxxyyyyzzzzzzzzvvvvvvvvvvwwwwwwxxxxxyyyzzzzzzzzuvvvvvvvvvwwwwwwwxxxxxyyyzzzzzzzuuuvvvvvvvwwwwwwwwxxxxyyyyyzzzzzuuuuuuuvvvvwwwwwwwwxxxxyyyyzzzzzuuuuuuuuvvvvwwwwwwwwwxxxyyyzzzzzuuuuuuuuuvvvvwwwwwwwwwxxxyyyzzzzuuuuuuuuuuvvvvvwwwwwwwwxxyyyzzzzttuuuuuuuuuuvvvvwwwwwwwxxxyyyyzzttttuuuuuuuuuuvvvvvwwwwwxxyyyyyzttttttuuuuuuuuvvvvvvvwwwwxxxxyyysssttttuuuuuuuvvvvvvvvwwwxxxxxyyssssttttuuuuuuuvvvvvvvvwwwxxxxxysssssttttuuuuuuvvvvvvvvwwwwwxxxyssrssstttuuuuuuuvvvvvvvvvwwwwxxysrrssstttuuuuuuuvvvvvvvvvvwwwxxxrrrrssttttuuuuuuuuuvvvvvvvvwwwxxrrrrssstttuuuuuuuuuuuuuuuvvwwwwxrrrrrssstttttuuuuuuuuuuuuvvvwwwwrrrrrsssstttttuuuuuuuuuuuuvvwvvvrrrrrrssssttttttttuuuttuuuvvvvvvrrrrrrrssssttttttttttttttuuuvuuurrrrrrrrsssssttttttttttttuuuuuuurrrrrrrrrssssssssssssstttuuuuuutqqqrrrrrrrrrssssssrrrsstttuttttt",
+      "radar_biome": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seed": "-2070095752",
+      "raw_score": 210,
+      "score": 210,
+      "priority": false,
+      "max_y": 254,
+      "min_y": 195,
+      "spawn_y": 238,
+      "max_drop_16b": 0,
+      "pillar_sides": 0,
+      "relief": 59,
+      "primary_biome": "Plains / Forest",
+      "tags": [
+        "Standard Y=240+ Mountain",
+        "Sky Spawn (Y>=185)"
+      ],
+      "structures": [],
+      "radar_height": "wwwwxxyxxxwwwvvvvvuuuttssssrrqqpwwwwxxxxyxxwwwwvvvuuttsssrrrrqqpwwwxxxxyyxxxwwwvvvuuttssrrrrqqqpwwwxxxxyyxxxwwwvvuuutssrrrrqqpppwwwxxxxyyxxxxwwvvuuttsrrrqqqppoowwwxxxxyyxxxxwwvvuuttsrrrqqppooowwxxxxxyyyxxxwwvvuuttsrrqqppooooxxxxxxxyyyxxxwwvvvuuttsrrqqppoooxxxxxxxyyyyxxxwwvvuuutssrqqppoooxxxxxxyyyyyxxxwwvvvuuttsrqqppoooxxxxxxyyyyyxxxwwwvvuuttsrrqqpoooxxxxxyyyyyyyxxwwwvvvuutssrqqpponxxxyyyyyyyyyxxwwwwvvuuttsrqqqponxxxxyyyyyyyxxxwwwwvvuuttsrrqqpooxxxxyyyyyyyxxwwwwwvvuuttsrrqqppoxxxxyyyyyyxxxwwwvvvvuuttssrrrqpowxxxyyyyyxxxwwwvvvvvuutttssrrqqpwxxxyyyyyxxxwwvvvvvuuuutttssrrqpwwxxyyyyyxxxwwvvuuuuuuuuuttssrrqwwxxyyyyyxxwwwvvuuuuuuuuuuttssrqwwxxyyyyxxxwwwvvuuuuuvvvuutttsrqwwxxxyyyyxxwwwvvvuuuvvvvuuuttsrqwwxxxyyyyxxwwwvvvvuvvvvvuuuttsrqvwwxxxyyyxxxwwwvvvvvvvvvuutttsrqvwwwxxxyyyyxxxwwvvvvvvvuuuttssrqvvwwxxxxyyyyyxxwwwvvvvuuutttssrqvvwwwxxxxyyyyyxxxwwvvuuutttsssrqvvvwwwxxxxyyyyxxxwwvvuuuttssssrrvvvwwwxxxxxxyyyxxxwwvuutttsssssruvvwwwwwwxxxxxyyyxxwvvuuttssssssuvvvwwwwwwwxxxyyyyxwvvuuttssssssuuvvvvwvvvvwwxxxxxxxwvvuutttssss",
+      "radar_biome": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seed": "-274938189",
+      "raw_score": 210,
+      "score": 210,
+      "priority": false,
+      "max_y": 246,
+      "min_y": 192,
+      "spawn_y": 223,
+      "max_drop_16b": 0,
+      "pillar_sides": 0,
+      "relief": 54,
+      "primary_biome": "Plains / Forest",
+      "tags": [
+        "Standard Y=240+ Mountain",
+        "Sky Spawn (Y>=185)"
+      ],
+      "structures": [],
+      "radar_height": "uvvvvvvvvvvvuuuuuuvvvvvvvvvwwwwwuuvvvvvvvvvvuuuuuuvvvvvvvvvwwwwwuuvvvvuvvvvvuuuuuuvvvvvvvvvvwwwwtuvuuuuuuuuuuuuuuuvvvvvvvvvwwwwwtuuuuuuuuuuuuuuuuvvvvvvvvvvwwwwwsttuuuuuuuuuuuuuuuvvvvvvvvvvwwwwrsttttuuuuuuuuuuuuvvvvvvvvvvwwwwrsstttttuuuuuuuuuuvvvvvvvvvvvwwwrrssttttttuuuuuuuuvvvvvvvvvvvvvvqrrssssttttuuuuuuuuuvvvvvvvvvvvvqrrssssssttttuuuuuuuuuvvvvvvvvvvrrrrssssstttttuuuuuuuuvvvvvvvvvvrrrrrssssssttttuuuuuuuuvvvvvvvvurrrrrrsssssssttttttuuuuuvvvvvvuuqqqrrrrrssssssstttttuuuuvvvvvuuuqqqqrrrrrrrrrsssstttuuuuvvvvvuuuqqqqqrrrrrrrrrssssttuuuuuvvvvuuupqqqqqqrrrqrrrrssssttuuuuuuuuuuupqqqqqqqqqqqqrrrrsssttuuuuuuuuuuqqqqqqqqqqqqqqrrrrrsstttuuuuuuuuqqqqqqqqqqqqqqqqqqqrsstttttttuuuqqqqqqqqqppppqqqqqqqrsssttttttttqqqqqqqqpppppppppppqqrssssstttttqpppppppppppppppppppqqrrrsssssssppppppppppppppoooooppqqqrrrssssspoooppppppppppooooopppqqqqrrrrrroooooooopppppooonooopppppqqqqrrroonooooooooooooonnnooopppppqqqqqnnnnnnnooooooooonnnnooopppppqqqqnnnnnnnnooooooonnnnnnoooopppppppnnnnnnnnnnnoooonnnnnnoooooopppppnnnnnmmnnnnoooonnnnnnooooooopooo",
+      "radar_biome": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seed": "1089634568",
+      "raw_score": 210,
+      "score": 210,
+      "priority": false,
+      "max_y": 246,
+      "min_y": 178,
+      "spawn_y": 214,
+      "max_drop_16b": 0,
+      "pillar_sides": 0,
+      "relief": 68,
+      "primary_biome": "Plains / Forest",
+      "tags": [
+        "Standard Y=240+ Mountain",
+        "Sky Spawn (Y>=185)"
+      ],
+      "structures": [],
+      "radar_height": "vutsrqqqqqpooonnnnnmmllkkkkkkkkkuuusrrrrrqppoooonnnnmmmlkkkkkkkkuuutsssssrqppoooooooonmllkkkkkkkuuuutttssrrqppooooooonmmllkkllkkuuuuuuuttsrqqppppppoonnmlllllllltuuuuutttssrqqpqqqppponnmmmlllllttuutttttssrrqqqqqqqpponnmmmmmmmtttttttttsssrrrrrqqqqppoonnnmmmmtttttttttsssssrrrrqqqqqppoonnnmmtttttttssssssrrrrrqqqqqpppoonnnmttttttssssssrrrrrqqqqqpppppoonnmtttttsssssssrrrrqqqqqppppppooonmsssssssssssrrrrrqqqqppppppppoonnsssssssssssrrrrrqqqppppppppooonnssssssssssssrrrqqqpppppooooooonnsstttttsssssrrrrqqqppppooooooonnsttttttttssssrrrqqqppppooooooonnttttttttttssssrrrqqqppppoooooonntuuuuttttttssssrrrqqppppoooooonnuuuuutttttttsssssrqqqppppooooonnvuuuuttttttttttssrrqqppppoooonnnvvvuuutttttttttsssrqqqppppooonnnvvvuuuttttttttttssrrqqqqppooonnnwvvuuuttttttttttsssrrqqqpppoonnnwvvvuuutttttttttsssrrrqqqppoonnmwwvvuuuuttttttttsssrrrrqqppoonnmxwwvuuuuutttttttsssrrrrqqqponnnmwwwvvvuuuuttttttssrrrrrqqpponnnmwwwwvvvvuuuuttttssrrqqqqqpponnnmwwwwwvvvuuuuuttssrqqqqqpppoonnnmvwwwwwvvvuuuuttsrqqpppppoonnnnnmvvvvvvvvvuuutssrqppoooooonnnmmmm",
+      "radar_biome": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seed": "1306448362",
+      "raw_score": 210,
+      "score": 210,
+      "priority": false,
+      "max_y": 257,
+      "min_y": 195,
+      "spawn_y": 248,
+      "max_drop_16b": 0,
+      "pillar_sides": 0,
+      "relief": 62,
+      "primary_biome": "Plains / Forest",
+      "tags": [
+        "Standard Y=240+ Mountain",
+        "Sky Spawn (Y>=185)"
+      ],
+      "structures": [],
+      "radar_height": "nnnnooppqqrrrrssssssssssttttttssnnoooppqqqrrssssssttttttttutttttnooppqqqqrrsssssstttuuuuuuuuuuttooppqqrrrrsssttttttuuuuuuuuuuuuuoppqqrsssssttttttuuuuuuuuuvvvuuuppqqrrsstttttuuuuuuuuuuuuvvvvvuuqqqrrssttuuuuuuuuuuuuuvvvvvvvvvvqqrrssttuuuuuuuuuuuuuuvvvvvvwvvvrrrsssttuuuuuuuuuuuuuvvvvvvwwwwvrrsssttuuuuuuvvvvvvvvvvvvvwwwwwvrsstttuuuuvvvvvvvvvvvvvvvwwwwwwwsstttuuuuuvvvvvwwwvvvvvvvwwwwwwwsttuuuuuuvvvvwwwwwwwvvwwwwwwwwwwttuuuuuvvvvvwwwwxwwwwwwwwwwwwwwwttuuuuvvvvvwwwxxxxxxwwwwwwxwwwwxttuuuuvvvvvwwwxxxxxxxxxxxxxxxxxxtuuuuuvvvvvwwwxxxxxxxxxxxxxxxxxxtuuuuuuvvvvvwwwxxxxxxxxyyyyyxxxxuuuuuuuuuvvvvwwwxxxxxxyyyyyyyyyyttuuuuuuuuuvvvwwwxxxxxxyyyyyyyyytttuuuuuuuuvvvwwwwxxxxxxyyyyyzzytttuuuuuuuuuvvvwwwwxxxxxyyyyyzzztttuuuuuuuuuuvvwwwwwxxxxyyyyyzzztttuuuuuuuuuuvvvvwwwxxxxxyyyyzzztttuuuuuuuuuuuvvvvwwwwwxxyyyyzzzttttuuuuuuuuuuuvvvwwwwwxxyyyyyzztttttuuutuuuuuuuvvwwwwwxxxyyyyzzttttttttttttuuuuvvvwwwwwxxxyyyzztttttttttttttuuuuvvwwwwwwxxxyyyzssstttttssttttuuuvvvwwwwwwxxxyyysssstssssssstttuuuvvvvvwwwwxxxyyssssssssssssssttuuuvvvvvvwwwxxxy",
+      "radar_biome": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seed": "1889818478",
+      "raw_score": 210,
+      "score": 210,
+      "priority": false,
+      "max_y": 249,
+      "min_y": 214,
+      "spawn_y": 235,
+      "max_drop_16b": 0,
+      "pillar_sides": 0,
+      "relief": 35,
+      "primary_biome": "Plains / Forest",
+      "tags": [
+        "Standard Y=240+ Mountain",
+        "Sky Spawn (Y>=185)"
+      ],
+      "structures": [],
+      "radar_height": "vuuuuuuuuuuuuvvvvwwwwxxwwwwwwwvvuuuuuuuuuuuuvvvvvwwwwwxxwwwwwwvvuuuuuuuuuuuvvvvvvvwwwwxxwwwwwwwvuuuuuuuuuuuvvvvvvvvwwwxxxwwwwwwwuuuuuuuuuuuuvvvvvvvwwwwxxwwwwwwwuuuuuuuuuuuuuvvvvvvvwwwwxwwwwwwwuuuuuuuuuuuuuuvvvvvvvwwwxxwwwwwwuuuuuuuuuuuuuuvvvvvvvwwwwxxwwwwwuuuuuuuuuuuuuuuvvvvvvvvwwxxxwwwwuuuuuuuuuuuuuuuuuvvvvvvwwwxxwwwwuuuuuuuuuuuuuuuuuuuuvvvvwwwxxwwwuuuuuuuuuuuuuuuuuuuuuvvvwwwxxwwwuutuuuuuuuuuuuuuuuuuuvvvvwwxxxwwttttttuuuuuuuuuuuuuuuvvvvwwxxxwwtttttttttuuuuuuuuuuuvvvvwwwwxxwwttttttttttuuuuuuuuuvvvvvwwwxxxwwstttttttttuuuuuuuuvvvvvwwwxxxxwwssttttttttuuuuuuuuvvvvvwwxxxxwwwssttttttttuuuuuuuuvvvvvwxxxwwwwwssssttttttuuuuuuuvvvvvwwxxxxwwwwsssssttttuuuuuuuvvvvvwwwxxxxwwwwssssssttttuuuuuuvvvvvvwwxxxwwwwwssssssttttuuuuuvvvvvvvwwxxxwwwwwssssssstttuuuuuuvvvvvvwwxxxwwwwwssssssssttttuuuuuvvvvvwwxxxwwwwwsssssssssttttuuuuvvvvvwwxxxxwwwxssrssssssstttuuuuvvvvwwwxxxxxxxxsrrsssssssstttuuuvvvvvwwwxxxxxxxsrrssssssssstttuuuvvvvvwwwxxxxxxrrrrssrrrrrsstttuuuuuvvvwwwxxxxxrrrrrrrrrrrrsssttuuuuuvvvwwwwwwwrrrrrrrrrrrrrssttttuuuuvvwwwwwww",
+      "radar_biome": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seed": "-794304718",
+      "raw_score": 210,
+      "score": 210,
+      "priority": false,
+      "max_y": 240,
+      "min_y": 191,
+      "spawn_y": 208,
+      "max_drop_16b": 0,
+      "pillar_sides": 0,
+      "relief": 49,
+      "primary_biome": "Plains / Forest",
+      "tags": [
+        "Standard Y=240+ Mountain",
+        "Sky Spawn (Y>=185)"
+      ],
+      "structures": [],
+      "radar_height": "qqqqqqqrrrrrrrrrrrsssstttuuuuvvvqqqqqqqqrrrrrrrrrrrrssstttuuuuuvqqqqqqqqqqrrrrrrrrrrrssssttttuuupqqqqqqqqqqqqqqqrrrrrrssssstttuupqqqqqqqqqqqqqqqqqqrrrrrrssstttuppqqqqqqqqqqqqqqqqqrrrrrrsssstttppqqqqqqqqqqqqqqqqqqrrrrrrrsssstppqqqqqqqqqqqqqqqqqqrrrrrrrrssssppqqqqqqqqpqqqqqqqqqqrrrrrrrrrsspppqqqqqqpppqqqqqqqqqqqqqqrrrrrsppppqqqqqpppqqqqqqqqqqqqqqqqrrrrppppppqppppppqqqqqqqqqqqqqqqqrrrpppppppppppppqqqqqqqqqqqqqqqqrrrpppppppppppppqqqqqqqqqqqqqqqqrrrppppppppppppppqqqqqqqqqqqqqqqrrsppppppppppppppppqqqqqqqqqqqqqrrspppppppppppppppppppppqqqqqqqqrrrpppppppppppppppppppppppppqqqqrrrpppppppppppppppppppppppppppqqrrroppppppppppppppppppppppppppqqrrroooopooooooopppppppppppppppqqqrrooooooooooooooooppppppopppppqqrrooooooooooooooooooppooooopppqqrrooooooooooooooooooooooooopppqqrrooooooooooooooooooooooooooppqqqrnnnnnnnooooooooooooooooooopppqqrnnnnnnnnoooooooooooooopooooppqqqnnnnnnnnnnonnnnoooooooooooopppqqnnnnnnnnnnnnnnnnooooooooooopppqqnnnnnnnnnnnnnnnnnnnooooooooopppqmmnnnnnnnnnnnnnnnnnnnnnooooooppqmmmmmmnnmnnnnnmnnnnnnnnnoooooppp",
+      "radar_biome": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seed": "639521160",
+      "raw_score": 210,
+      "score": 210,
+      "priority": false,
+      "max_y": 257,
+      "min_y": 219,
+      "spawn_y": 250,
+      "max_drop_16b": 0,
+      "pillar_sides": 0,
+      "relief": 38,
+      "primary_biome": "Plains / Forest",
+      "tags": [
+        "Standard Y=240+ Mountain",
+        "Sky Spawn (Y>=185)"
+      ],
+      "structures": [],
+      "radar_height": "sttuuvvvvwwwxxxxxxyyyyyyyyzzzzzzsttuuvvvvwwwxxxxxyyyyyyyyyyzzzzzsttuuuvvvwwwxxxxxyyyyyyyyyyyzzzzsttuuuuvvvwwxxxxxyyyyyyyyyyyyzzzsttuuuuuvvwwwxxxxyyyyyyyyyyyyzzzssttuuuuuvvwwwxxxxyyyyyyyyyyyyzzssttuuuuuvvvwwxxxxxyyyyyyyyyyyyyssttuuuuuvvvwwxxxxxxyyyyyyyyyyyyrsttuuuuuvvvwwwxxxxxyyyyyyyyyyyyssttuuuuvvvvwwxxxxxxyyyyyyyyyyyysstttuuuvvvwwwxxxxxxyyyyyyyyyyyystttuuuvvvwwwwxxxxxxyyyyyyyyyyyytttuuuvvvwwwwxxxxxxyyyyyyyyyyyyyttuuuuvvvwwwwxxxxxxyyyyyyyyyyyyyuuuuuvvvwwwwwxxxxxyyyyyyyyyyyyyyuuuuvvvvwwwwxxxxxyyyyyyyyyyyyyyyvvvvvvvvwwwwxxxxxyyyyyyyyyyyyyyyvvvvvvvwwwwxxxxxyyyyyyyyyyyyyyyyvvvvvvwwwwxxxxxyyyyyyyyyyyyyyyyywwwwvwwwwwxxxxxyyyyyyyyyyyyyyyyywwwwwwwwwwxxxxyyyyyyyyyyyyyyyyyywwwwwwwwxxxxxxyyyyyyyyyyyyyyyyyywwwwwwxxxxxxxyyyyyyyyyyyyyyyyyyywwwwwxxxxxyyyyyyyyyyyyyyyyyyyyyywwwwxxxxxyyyyyyyyyyyyyyyyyyyyyyywwwwxxxxyyyyyyyyyyyyyyyyyyyyyyyywwwxxxyyyyyyyyyyyyyyyyyzzzyyyyyywwxxxxyyyyyyyyyyyyyyyyyyyzzyyyyywwxxxyyyyyyyyyyyyyyyyyyyyyzyyyyywxxxxyyyyyyyyyyyyyyyyyyyyyzzyyyyxxyyyyyyyyyyyyyyyyyyyyyyyyzzyyyyxxyxxxxyyyyyxxyyyyyyyyyyyyzzyyyy",
+      "radar_biome": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seed": "-966223061",
+      "raw_score": 210,
+      "score": 210,
+      "priority": false,
+      "max_y": 242,
+      "min_y": 179,
+      "spawn_y": 201,
+      "max_drop_16b": 0,
+      "pillar_sides": 0,
+      "relief": 63,
+      "primary_biome": "Plains / Forest",
+      "tags": [
+        "Standard Y=240+ Mountain",
+        "Sky Spawn (Y>=185)"
+      ],
+      "structures": [],
+      "radar_height": "ttuuuuuuuuuuuttttssrrrrqqppoonmmttuuuuuuuuuuutttsssrrrqqppooonmmtttuuuuuuuuuutttsssrrrqqpooonnmmttuuuuuuuuuuutttsssrrqqppoonnnmmttuuuuuuuuuuutttssrrqqqppoonnmmltuuuuuuuuuuuutttssrrqqppooonnmmluuuuvvvvvuuuutttssrrqqppoonnnmlluuuuvuuuvuuuuttsrrrqqpppoonnmmlluuvvvuuuuuuuttssrrqqpppooonnmmllvvvvuuuuuuuttssrqqqppppooonnnmmlvvvvuuuuuuttsrrqqpppoooooooonmmmvvvvuuuuttssrrqqppooooooooooonmmvvvvuutttssrrqqppooooopppoooonnnvvvvuutttssrrqqpoonnnoooppoooonnvvvvuuttssrrqqppoonnnooopppppooovvvuuuttssrrqqpooonnnoooopppppoowvvuuttttsrrqppooooonooooppppppowvvuuttsssrqqppooooooooooopppooowvuuttsssrrqqpooooooooooooooooonvvuttsssrrrqppoooooooooooooooonnvuutsssrrrqqppoooooppppoooooonnmvuuttsssrrqqppooooopppoooonnnnnmvuuttsssrrqqppoooopppooonnnnnnmmvutttsssrrqqppoooooopoonnnnnnnmmvuttssssrrqqpppoooooooonnnmmmmmmuuttssrrrqqppppooooooonnnmmmmmmmuutsssrrqqqpppoppooooonnmmmmmmmmuttsrrrqqqppppppppooonnmmmlmmmmlutssrqqqqpppoppppppoonnmmlllmlllutsrqqqpppoooooopppoonmmllllllllutsrqppppooooooooooonmmlklllllllutsrqppoooooooooooonmmllkllllllk",
+      "radar_biome": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seed": "-1451705469",
+      "raw_score": 210,
+      "score": 210,
+      "priority": false,
+      "max_y": 245,
+      "min_y": 138,
+      "spawn_y": 224,
+      "max_drop_16b": 10,
+      "pillar_sides": 0,
+      "relief": 107,
+      "primary_biome": "Plains / Forest",
+      "tags": [
+        "Standard Y=240+ Mountain",
+        "Sky Spawn (Y>=185)"
+      ],
+      "structures": [],
+      "radar_height": "ddefgghiijjjjjjjkllmnopqrrrrrrrqdeefghhiijjjjjkkllmnopqqrrrrrrqqeeefghhijjjjkkkllmmnopqrrrrrrrqqdeeffghijjkklllmmnnopqrrrrrrrrqqdeeffgiijjkllmmnoooppqrrrrrrrrqqdeeffgiijklmmnoopqqqqrrrrrrrrrqqddeefgiijlmnoopqrrrrrrrrrrrrrrqqddeefgijklmnppqqrrrrrrrrrrrrrqqqcddefgijkmnopqrrrrrrrrrrrrrqqqqqcddeeghikmnpqqrsssrrrrrrrrqqqqqqccddefhikmopqrsstssrrrrqqqqqqqqqccddefgikmopqrrstsssrrrrrrrqqqqqccddefgikmpqqqrsttsssrrrrrrrqqqqcddeefhjlnpqrrrssttsssrrrrrrrqqqddeeeghjmoqqrrrrstttssssrrrrrrqqdeeffhikmoqrrrrssttttssssssrrrrqeeffgijlnpqrssssstttttsssssssrrreffghikmnpqrsssttttttttsssssssrrffgghjkmnpqrsstttttuuttttssssssrfgghijkmnoqqrstttttttttttttttssrfghhijklmopqrsttutttttuuttutttsrghhijkkmnopqrsttuutttuuuuuuuttsrhiijkklmnopqqrstuuuuuuuuuuuutsssijjklmmnoppqqrsttuuuuuvvvvuuttssjklmmnoopppqqrssttuuvvvvvvvuuttsjklmnopppqqqrrsstttuuvvvwvvvuutsklmnoopqqqqrrsssssttuuvvwwwvvuttklmnopqqqrrrssssstttuuvvwwwvvuutllmnopqqrrsssssttttttuvvwwwwvvutlmmnopqrrssstttttttuuvvwwwwwvvuulmnopqrrsstttttttuuuvvwwwwwwwvvummnopqrrsttuuuuuuuvvvwwwwwwwvvvu",
+      "radar_biome": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seed": "1354856639",
+      "raw_score": 210,
+      "score": 210,
+      "priority": false,
+      "max_y": 248,
+      "min_y": 154,
+      "spawn_y": 214,
+      "max_drop_16b": 0,
+      "pillar_sides": 0,
+      "relief": 94,
+      "primary_biome": "Plains / Forest",
+      "tags": [
+        "Standard Y=240+ Mountain",
+        "Sky Spawn (Y>=185)"
+      ],
+      "structures": [],
+      "radar_height": "gggggggggggfffffffffffgggghhhhhigggggggggggggggfffggggggghhhhhiiggggggggggggggggggggggghhhhhiiiigggggggggghhhhhhhhhhhhhhhhiiiiiihhhgggghhhhhiiiiiiiiiiiiiiiiiijjhhhhhhhhiiiijjjjiiiijiiiiijjjjjjiihhhhhiiijjkkjjjjjjjjjjjjkkkjjkiiiiiiiijjkkkkkkkkkkkkkkkkkkkkkkiiiiijjjkkllllllllllllllkllkkkkljjjjjkkkllmmmmmmllllllmlllllkllljjjkkkllmmnnnnmmmmmmmmmmllllllmmkkkllmmmnoooonnnmmmmmnnmmmlllmmmklllmmnoppppoooonnnnnnonmmmmmmnnlmmmnooppqqpppppoonnooonnnmmmmnnmmnnopqqqqqqqqqpppooooooonmmmnnnnnnoppqqqqqqqqqqqppoooooonnnnooonooppqqqqqqqqqqqqqppoooooonoooppooopppqqqqqqqqrrrqqpppppooooopppopppppppqqqrrrrrrrqqqqppoooopppqppppppppqqrrrrrrrrqqqqqpppopppqqppppppppqqrrsssrrqqqrqqqppppqqqqqqqqqqpqqqrrsssrrrqrrrqqqqqqrrrrqqqqqqqqqrrssssrrrrrrrrrqrrrssssrqqqqqqqrrrssssrrrrrsrrrrsssstttrrrrrrqrrrrsssrrrrrsssssssttttttrrrrsrrrrrrsssssssssssstttttuuuurrrrssssssssssssssstttttuuuuuuuuqrrstttttttssstttttttttuuuuvvvvuqrrstuuuuutttttuuuuuuuuuvvvvvvvvrrstuuvvvvuuuuuuvvvvvvuvvvvvvvvvrstuuvwwwwvvvvvvvwwwvvvvvvvwwvvvstuuvvwwwwwwvwwwwwwwwwwwvwwwwvvv",
+      "radar_biome": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seed": "547474701",
+      "raw_score": 210,
+      "score": 210,
+      "priority": false,
+      "max_y": 247,
+      "min_y": 164,
+      "spawn_y": 233,
+      "max_drop_16b": 0,
+      "pillar_sides": 0,
+      "relief": 83,
+      "primary_biome": "Plains / Forest",
+      "tags": [
+        "Standard Y=240+ Mountain",
+        "Sky Spawn (Y>=185)"
+      ],
+      "structures": [],
+      "radar_height": "uuuttssrqqppppooonnmllllllmllkjiuuuttssrrqqqpppooonmmllllmmmllkjuuutttssrrqqqpppoonnmmlmmmmmmlkkuuuttttssrrrqqqppoonmmmmmmmmmmlluuutttttsssrrqqqpoonnnnnnnnnmmmmuuuutttttssrrqqqpooonoooonnnnnnnvuuutuuttssrrqqqppooooooooonnnoovvuuuuutttssrrqqppoooooooooooooovvvuuuuuttssrrqqqppoooooooopppppvvvuuuuuuttssrrrqqppppooooppppppvvvvuuuuuuttsssrrqqqqppoooppppppvvvvvuuuuuuuttsssrrrqqppppppqqqpwvvvvvvvvvvuuuttsssrrqqqpqqqqqqqwwwwvvvvvvvuuuuttttssrrqqqqqqqqpwwwwwwwwwvvvvuuutttttssrrrrrqqqpwwwwwwwwwwvvvvuuuuuuttsssrrrrqqpwwwwwwwwwwwwvvuuuuuuuuttssrrrqqpxxxxxxxwwwwwwvvuuuuuuuuttsrrrqqpxxxxxxxxxwwwwvvvuvvuuuuuttsrrqppxxxxxxxxxxwwwwvvvvvvvvuuutssrqqpxxxxxxxxxxwwwwvvvvvvvvvuuttsrqqpxxxxxxxxxxwwwwvvvvvvvvvuuttsrrqqxxxxxxxxxwwwwwwwvvvvvvvuuttssrqqxxxxxxwwwwwwwwwwvvvvvvvuuuttssrrxxxxxwwwwwwwwwwwwwwvvvvuuutttssrxxxxxwwwwwwwwwwwwwwwvvvvuuutttssxxxxwwwwwwwwwwwwwwwwwvvvuuuuutttxxxxxwwwwwwwwwwwwwwwwvvvuuuuuuttxxxxxwwwwwwwwwwwwwwwwvvvvuuuuuuuxxxxxwwwwwwwwwwwwwwwwvvvvvvuuuuuxxxxxxwwwwwwwwwwwwwwwwvvvvvvvuuuxxxxxxxwwwwwwwwwwwwwwwvvvvvvvuuu",
+      "radar_biome": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seed": "-785955667",
+      "raw_score": 210,
+      "score": 210,
+      "priority": false,
+      "max_y": 240,
+      "min_y": 147,
+      "spawn_y": 221,
+      "max_drop_16b": 0,
+      "pillar_sides": 0,
+      "relief": 93,
+      "primary_biome": "Plains / Forest",
+      "tags": [
+        "Standard Y=240+ Mountain",
+        "Sky Spawn (Y>=185)"
+      ],
+      "structures": [],
+      "radar_height": "eeeefeefffggggghhhiiiiiiiijjjjjjfffffffffgghhhhhhiiiiiijjjkkkkjjgggggggggghhhhhiiiijjjjkkkllkkkkhhhhhhhgghhiiiiiiijjjkklllmmlllkhhiiiihhhhiijjjjjjjjkkllmmnmmmllhhiiiiiihiiijjkkjkkkllmmnnnnmmmliiiiiiiiiiijkkkkkkkllmmnnoonnmmmiiiiiiiiijjkkklllllmmnnnooonnnmmiiiihiiijjkkkklllllmnnoooooonnmmjiiiiijjkkllllllmmmmnnooooooonnnjjjjjjkkklmmmmmmmmmmnnooooooonnnjjjjjklllmmnnmmnnnnnnooopppoooookkkkklmmmnnnonnooooonoopppppoooolllllmmnnnooooopppppopppqqpppppplllllmnnooopppppqqqqppqqqqqpppppmmmmmnnoooppqqqqrrrrrrrrrrqqqqqqnmmnnnoooppqrrrsssssssssssrrqqqqnoooooppppqqrssstttttttttsssrrrroppppppppqqqrstttuuuuuuuuttsssssqqqqqqqqqqqrsstuuuuuvvuuuuttssstrrrrsssrrrrsstuuvvvvvvvvvuuuttttsssstttsssstttuuvuuuvvvvvvvuuuuuttttuuuttttuuuuuuuuuuuvvvvvvvvuvuuuuuuuuuuuuuuuuttttuuuuvvvvvvvvvvvvuvvvvvvuuuttssssttuuuvvvvvvvuuuutuuuuuuttsssrrrrsstttuuuuuuusstssstttttssrrqqqqrrrrsstuuuuttrrrrrrssssssrrqqqqqqqqqrrsssttttqqqqqqrrrrrrqqqqpppqqqqqqqrrrsssqqqqqqqqrrrqqpppoppppppppqqqrrrsqqqpppqqqqqpppoooooppppppppqqqrrqqqppppqqqqpooonnoooooooooppqqrr",
+      "radar_biome": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seed": "479914458",
+      "raw_score": 210,
+      "score": 210,
+      "priority": false,
+      "max_y": 251,
+      "min_y": 176,
+      "spawn_y": 228,
+      "max_drop_16b": 0,
+      "pillar_sides": 0,
+      "relief": 75,
+      "primary_biome": "Plains / Forest",
+      "tags": [
+        "Standard Y=240+ Mountain",
+        "Sky Spawn (Y>=185)"
+      ],
+      "structures": [],
+      "radar_height": "rrrrrrrrrrrqqqqqqqpppooonnnmmlkkrrrrrrrrrrrrqqrqqqppppppoonnmmlkrrrrrssssrrrrrrrqqqppppppponnmllrrrssssssssrrrrrqqqpppqqqpponnmlrrsssssstsssrrrrqqqqqqqqqqpponnmsssssstttttsssrrrqqqqqqqqqqpponnsssssttttttssssrrqqqqqqqqqqqpponssssttttuttttsssrrqqqqqqqqqqpppossssttttuuutttssrrqrrrqqqqqqqppossssttttuuuutttssrrrrrrrrqqqqqpossssttttuuuuuttssrrrrrrrrrrqqqpotttttttuuuuuuuttssrrrrrrrrrqqqpotttttttuuuvuuuuttsssrrrrrrrqqppouuuuuuuuvvvvuuutttsssrrrrrqqqppouuuuuuuvvvvvuuuttttsssrrrrqqqppouuvvuuuvvvvvuuuttttsssrrrqqqqppovvvvvvvvvvvvuuuutttsssrrrqqppppovvvvvvvvvvvuuuuutttsssrrqqpppooowwwvvvvvvvvuuuutttssssrrqqppooonwwwvvvuuuuuuuutttttsssrrqqppoonnwwwvvvuuuuuuuttttttsssrrqqpponnmwwwvvvuuuutttttttttssrrqqppoonnmwwwvvvuuutttttttttttsrrqqpoonnnmwwwwvvvuuuttttttttttssrqqpooonnmwwwwvvvuuutttttttttttsrrqpooonnmwwwwvvvuuuuttttttttttsrrqppooonmwwwwvvvvuuuttttttttttsrrqqppoonnwwwwwwvvvuuutttttttttsrrqqppoonnwwwwwwwvvvuuuutttttttsrrqqppponnxxwwwwwvvvvuuutttttttsrrrqqppoonxxxxxwwwvvvvuuttttttssrrrqqppoonxxxxxwwwvvvvuuttttttsssrrqqppoon",
+      "radar_biome": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seed": "347108300",
+      "raw_score": 210,
+      "score": 210,
+      "priority": false,
+      "max_y": 240,
+      "min_y": 162,
+      "spawn_y": 215,
+      "max_drop_16b": 0,
+      "pillar_sides": 0,
+      "relief": 78,
+      "primary_biome": "Plains / Forest",
+      "tags": [
+        "Standard Y=240+ Mountain",
+        "Sky Spawn (Y>=185)"
+      ],
+      "structures": [],
+      "radar_height": "hhhiiiijjjkkkkkkkkklllmmmmmmmnnnhhiiiijjjkkkllllllllmmmmmmmnnnnnhiiiijjjjkkllllllllmmmmnnnnnnnnniijjjjjkkklllllmmmmmmmnnnnnoooooijjjkkklllllmmmmmmmmnnnnooooooooijjkkkllmmmmmmmmnnnnnnnoooooppppjjkkkllmmnnnmnnnnnnnnnooooopppppjjkkllmmnnnnnnnnooooooooooppppppkkkkllmmnnooooooooooooooopppppppkkkllmnnoopppoooooooooooppppppppllllmmnoppqqqpppppoooopppppppppplmmmmnoppqqqqqqpppppppppppppppppmmmmnoopqqrrrrqqqpppppppqqqpppppmmnnnopqqrrrrrrqqqqqqqqqqqqqqqpqmnnnoppqqrrssrrqqqqqqqqqqqqqqqqqnnooopqqrrsssrrrqqqrrrrrrqqqqqqqnooppqqrrssssrrrrrrrrrrrrrrrqqqqoppppqrrsstsssrrrrrrrrrrrrrqqqqqppqqqqrssttttssrrrrrrrrrrrqqqqqqpqqqrrsstttttttsrrrrrrrrsrqqqpppqqrrrssttuuuuutssrrrrrsssrqqppooqrrssssttuuuuuttssrrssssrrqppoonqrsstttttuuuutttttsssstsrqqponnnqrssttttuuvuuuttttsssssrqqpoonnnrrssstttuuvvvuuuuttssrrqqppoonmmrrssstttuuvvvuutttssrrqqppoonnmmrssstttuuuuuvuttsssrqqpppooonmmmssstttuttuuuuutssrrqqqpppoonnmmmsstttuutttuuuutsrrrqpppppoonnmmltttuuuuuuuuuuutsrqqqppppooonnmmluuuuuuuuuuuuuttrqqpppppooonnnmmlvuuuvvvuuuuuutsrrqpppoooonnnmmll",
+      "radar_biome": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seed": "-1434307985",
+      "raw_score": 210,
+      "score": 210,
+      "priority": false,
+      "max_y": 247,
+      "min_y": 199,
+      "spawn_y": 232,
+      "max_drop_16b": 0,
+      "pillar_sides": 0,
+      "relief": 48,
+      "primary_biome": "Plains / Forest",
+      "tags": [
+        "Standard Y=240+ Mountain",
+        "Sky Spawn (Y>=185)"
+      ],
+      "structures": [],
+      "radar_height": "oooooppqqqrrrqqqqrrrsrrsssssrrrqooopppqqrrrrrrrrrssstsssssssssrrppppqqqqrrssrrrssttttttttttttsssppqqqqrrrssssssttuuuuuuuuuuttttspqqqqrrssstttttuuuvvvvvvvuuuuuttpqqrrrsstttuuuuuvvvwwwwwwvvvuuutpqrrrssttuuuuvvvwwwwwwxxxwwvvvuupqrrssttuuuvvvvwwwwwwwwwwwwwvvvupqrrssttuuvvwwwwxwwwwwvvvwwwwwvuqqrrsstuuvvwwwwwwwvvvvvvvvwwwwwvqqrrsttuuvwwxxxwwvvuuuuuuvvvwwwwqrrsstuuvvwwxwwwvvuuuuuuuuvvvwwwqrsstuuvwwxxxwwvuuuuuuuuuuuvvvvwrrstuuvwwwxwwwvvuuuuuutuuuuuvvvvrsttuvwwxxwwwvvuuuuuuutttuuuuvvvsttuvwwwwwwwvvvuuuuuuuutttuuuvvvttuvvwxwwwwvvvuuuuuuuuuutttuuvvvtuvvwwwwwvvvvuuuuuuuuuuttttuuuvvuvvwxwwwvvvvuuuuuuuuuutttttuuuvvvvwwwwvvvvvuuuuuuttuuuttttttuuuvwwwwwwvvvuuuuuuuttttuttttttttuuuwwwwwvvvvuuuuuutttttttttttttttuuxwwwvvuuuuuuttttsttttttttttttttuwwwvvvuuuuuttttsssssttttttssstttwwvvvvuuuuttsssssssssssstsssssttwwvvvuuuuttsssssssrsssssssssssttwwvvvuuuttssrrrrrrrrrrssssrrssstwwvvvuuttssrrrrrrrrrrrrrrrrrrssswwvvvuutssrrrrrrrrrrrrrrrrrrrrsswwvvvuutssrrrrrrqrrrrrrrrrrrrrsswvvvvuutssrrrrqqqqqqrrrrrrqqqrrswvvvvuuttssrrrrqqqqqqqqqqqqqqrrs",
+      "radar_biome": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seed": "-109309380",
+      "raw_score": 210,
+      "score": 210,
+      "priority": false,
+      "max_y": 241,
+      "min_y": 213,
+      "spawn_y": 236,
+      "max_drop_16b": 0,
+      "pillar_sides": 0,
+      "relief": 28,
+      "primary_biome": "Plains / Forest",
+      "tags": [
+        "Standard Y=240+ Mountain",
+        "Sky Spawn (Y>=185)"
+      ],
+      "structures": [],
+      "radar_height": "rrrrrrssstttuuuuuuuuuuttttttttttrrrrrssssttttuuuuuuuutttttttttttrrrrrssstttttuuuuuuuttttutttttttqrrrsssstttttuuuuuuuuuuuuutuuuuuqrrrssssttttuuuuuuuuuuuuuuuuuuuuqrrrsssttttuuuuuuuuuuuuuuuuuuuuuqrrrsssttttuuuuuuvvvvvuuuuuuuuuuqrrrssstttuuuuuuvvvvuuuuuuuuuuvurrrrssstttuuuuvvvvvuuuuuuuvvvvvvrrrrsstttuuuvvvvvvuuuuuuuuuuuuuurrrrssttuuuvvvvvuuuuuuuuuuuuuuuurrrrssttuuuvvvvvvuuuuuuuuuuuuuuurrrsssttuuuvvvvvvuuuuuuuuuuuuuuurssssttuuuvvvvuuuuuuuuuuuuuuuuuussssttuuuuvvuuuuuuuuuuuuuuuuuuuusssttuuuuvvvuuuuvvvuuuuuutttuuuusstttuuuvvvvuuuvvvvvuuuuuttttuuusttttuuuvvvvvvvvvvvuuuuuuttttttutttttuuuvvvvvvvvvvvuuuuuutttttttsttttuuuvvvvvvvvvvvuuuuuutttttttstttttuuvvvvvvvvvvuuuuuuttttttttssttttuuuuvvvvvvvuuuuuuuttttttttsssttttuuuvvvvvvuuuuuuutttttttttsssstttuuuuvvvvuuuuuuuutttttttttsssssttuuuuvvvvuuuuuuuttttttttttrsstttuuuuuvvvuuuuuuutttttttttttrsttttuuuuuvvvuuuuuuutttttttttttrsttttuuuuuvvvuuuuuuutttttttttttrstttttuuuuvwvuuuuuuutttttttttttrsttttuuuuvvvvuuuuuuuuttttttttuussstttuuuvvvvvuuuuuuuutttttttuuusstttuuuvvvvvvuuuuuuuuutttttuuuu",
+      "radar_biome": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seed": "1643723027",
+      "raw_score": 210,
+      "score": 210,
+      "priority": false,
+      "max_y": 240,
+      "min_y": 189,
+      "spawn_y": 220,
+      "max_drop_16b": 0,
+      "pillar_sides": 0,
+      "relief": 51,
+      "primary_biome": "Plains / Forest",
+      "tags": [
+        "Standard Y=240+ Mountain",
+        "Sky Spawn (Y>=185)"
+      ],
+      "structures": [],
+      "radar_height": "mmmmmnnnooppqqqqqqqqqqqqqqqqqrrrmmmnnnnnoppqqqqqqqqqqqqqqqqqrrrrmmnnnnnooppqqqrrrrrrrrqqqqqrrrrrmmnnnnnooppqqqqqrrrrrrrqqqrrrrrsmmnnnnoopppqqqqqrrrrrrrrrrrrrrssnnnnnoooppppqqqqqqrrrrrrrrrrssssnnnooooppppppppqqqrrrrrrrrssssstoooooopppppppppqqqqrrrssssssssttoooopppppppppppqqqqrrrssssssstttpppppppppppppppqqqqrrssssstttttuqqpppqqqqqpppppqqqqrrssssttttuuuqqqqqqqqqqqppppqqqrrssttttuuuuuurrrrrqqqqqqqpppqqrrssttttuuuuuuvsssrrrrrqqqqqqqqqrrssttuuuuvvvvvsssssrrrrqqqqqqqqrssttuuuuvvvvvvsssssssrrrrrqqrrrsstttuuuvvvvvvvsstttssssssrrrrrsssttuuuvvvvvvvvssttttttttssssssssttuuvvvvvvvvuvstttuttttttttttttttuuvvvvvvvvvuusttuuuuuuuuuuuttuuuuvvvvvvvvuuuuttuuuuuuuuuuuuuuuuvvvvvvvvvuuuuuuuuuvvvvvvvvvvvvvvvvvvvvvuuuuuuuuuvvvvvvvvvvvvvvvvvvvuuuuuuuuuuuvvvvvvvvvvvvvvvvvvvuuuuuuuuutttuvvvvvvvvvvvvvvuuuuuuuuuuuuutttttvvvvvvuvvvvuuuuuuuuuuuuuutttttttvvvvuuuuuuuuuuuuuuuuuuutttttttttvvvvvvvuuuuuuuutttttttttttssstttvvvvvvvuuuuuuuttttttttttttssssssvvuvvvvuuuuutttttttttttttsssssssvuuvvvvuuuuttttttttttttsssssssssuuuuvvuuuuttttttttttssssssssssss",
+      "radar_biome": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seed": "1685005410",
+      "raw_score": 210,
+      "score": 210,
+      "priority": false,
+      "max_y": 245,
+      "min_y": 216,
+      "spawn_y": 233,
+      "max_drop_16b": 0,
+      "pillar_sides": 0,
+      "relief": 29,
+      "primary_biome": "Plains / Forest",
+      "tags": [
+        "Standard Y=240+ Mountain",
+        "Sky Spawn (Y>=185)"
+      ],
+      "structures": [],
+      "radar_height": "rrrrrrsssssssttttttttttsssttttuurrrrrsssssssttttttttttttttttttuussssssssssstttttuuuuuuttttttttuusssssssssstttttuuuuuuuuuutttttuussssssssttttttuuuuuuuuuuuuuutuuussssssstttttttuuuuuuuuuuuuuuuuuusssssssttttttuuuuuuuuuuuuuuuuuuusssssssttttttuuuuuuuuuuuvvvvuuuvssssssstttttuuuuuuuuuuuuvvvvvvvvssssssstttttuuuuuuuuuuuuvvvvvvvvsssssssttttuuuuuuuuuuuuvvvvvvvvwssssssttttttuuuuuuuuuuvvvvvvvvwwsssssstttttttuuuuuuuuvvvvvvvvwwwsssstttttttuuuuuuuuuvvvvvvvvwwwwstttttttuuuuuuuuuuuuvvvvvvvwwwwwtttttttuuuuuuuuuuuuuvvvvvvvwwwwwttttuuuuuuuuuuuuuuuuvvvvvvvvwwwwtttuuuuuuuuuuuuuuuuvvvvvvvvvvvwwttuuuuuuuuuuuuuuuuuvvvvvvvvvvvvvtuuuuuuuuuuuuuuuuuuvvvvvvvvvvvvvtuuuuuuuuuuuuuuuuuuvvvvvvvvvvvvvuuuuuuuuuuuuuuuuuuuuvvvvvvvvvvvvuuuuuuuuuuuuuuuuuuuuuvvvvvvvvvvvuuuuuuuuuuuuuuuuuuuuuuuvvvvvvvvvuuuuuuuuuuuuuuuuuuuuuuuuvvvvvvvvuuuuuuuuuuuuuuuuuuuuuuuuvvvvvvvvuuuuuuuuuuuuuuuuuuuuuuuuuvvvvvvvvvvvuuuuuuuuuuuuvvuuuuuuuuuvvvvvvvvvvvuuuuuuvvvvvvvvuuuuuuuuuvvuvvvvvvvvvvvvvvvvvvvvvvuuuuuuuuvuwvvvvvvvvvvvvvvvvvvvvvvvuuuuuuuuwwwvvvvvvvvvvvvvvvvvvvvvvvuuuuuu",
+      "radar_biome": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "seed": "962928190",
+      "raw_score": 210,
+      "score": 210,
+      "priority": false,
+      "max_y": 242,
+      "min_y": 204,
+      "spawn_y": 223,
+      "max_drop_16b": 0,
+      "pillar_sides": 0,
+      "relief": 38,
+      "primary_biome": "Plains / Forest",
+      "tags": [
+        "Standard Y=240+ Mountain",
+        "Sky Spawn (Y>=185)"
+      ],
+      "structures": [],
+      "radar_height": "vvwwvvvuuutttttssssrrrrrrqqqqpppvvwwvvvuuuttttsssssrrrrrrqqqqpppvvwwvvvuuttttsssssssrrrrrrqqqpppvvwwvvvuutttssssssssssrrrrrqqpppvvwwwvvuutttsssssssssssrrrrqqpppvwwwwvvuutttssssssssssssrrrqqqppwwwwwvuuuttssssssssssssssrrrqqppwwwwvvuuutttssssssssssssrrrrqqppwwwvvuuuutttttssssssssssrrrrqqqpwwwvvvuuutttttssssssssssrrrrqqqpwwwvvvuuuuttttsssssssssrrrrqqqqpwwwvvvuuuutttttssssssssrrrrqqqqpwwwvvvuuuutttttssssssssrrrrqqqqpwwwvvvuuuuuttttsssssssrrrrrqqqqpwwvvvvuuuuuttttssssssrrrrrrqqqqqvvvvvuuuuutttttsssssrrrrrrrqqqqqvvvvvuuuuttttttsssssrrrrrrrqqqqqvvuuuuuuuttttttsssssrrrrrrqqqqqqvuuuuuuutttttttssssssrrrrrqqqqqquuuuuuuutttttttssssssrrrrqqqqqqquuuuuuuutttttttssssssrrrrqqqqqqquuuuuuuutttttsssssssrrrrrqqqqqqqtttuuuutttttssssssssrrrrrqqqqqqqttttttttttttssssssrrrrrrrqqqqqqqttttttttttttsssssrrrrrrrrqqqqqqqttttsssttssssssssrrrrrrrqqqqqqqqttssssssssssssrrrrrrrrrqqqqqqqqqtssssssssssssrrrrrrrrrqqqqqqqqqqssssssssrssrrrrrrrrrqqqqqqqqqqqqssssssrrrrrrrrrrrrqqqqqqqqqqqqqqsssssrrrrrrrrrqqqqqqqqqqqqqqqqqqsssrrrrrqqqqqqqqqqqqqqqqqqqqqqqq",
+      "radar_biome": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ]
+}
