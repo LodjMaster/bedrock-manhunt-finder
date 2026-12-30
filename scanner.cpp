@@ -241,6 +241,48 @@ static inline bool evaluate_seed(Generator* g, int32_t seed32, const string& pri
             }
         }
     }
+        int relief = max_y - min_y;
+    int score = 0;
+    vector<string> tags;
+    vector<string> structs;
+
+    // 1. True Obelisk Perimeter Scoring (>= 65% of all perimeter edges dropping 85b+ within 8-16 blocks)
+    bool is_true_obelisk = (best_obelisk_sheer_ratio >= 65 && best_obelisk_max_drop >= 85);
+    bool is_partial_cliff = (!is_true_obelisk && best_obelisk_sheer_ratio >= 35 && best_obelisk_max_drop >= 75);
+
+    if (is_true_obelisk) {
+        score += 340 + (best_obelisk_sheer_ratio - 65) * 4;
+        tags.push_back("True Sky Obelisk (" + to_string(best_obelisk_sheer_ratio) + "% Sheer Perimeter)");
+        if (zoom_4b_max_drop >= 100) {
+            score += 140;
+            tags.push_back("100b+ Vertical Cliff Wall (4m Verified)");
+        }
+        if (best_obelisk_peak >= 220) { score += 170; tags.push_back("Y=220+ Mega Obelisk"); }
+        else if (best_obelisk_peak >= 180) { score += 120; tags.push_back("Y=180+ Sky Obelisk"); }
+        else if (best_obelisk_peak >= 145) { score += 75; tags.push_back("Y=145+ Obelisk"); }
+    } else if (is_partial_cliff) {
+        score += 110;
+        tags.push_back("Single-Side Sheer Cliff (" + to_string(best_obelisk_sheer_ratio) + "% Drop)");
+        if (max_y >= 200) score += 45;
+    } else if (steep_240_peaks >= 6) {
+        score += 260 + min(220, steep_240_peaks * 18);
+        tags.push_back("Extreme Y=240+ Shattered Mountain Range (" + to_string(steep_240_peaks) + " Peaks)");
+    } else if (max_y >= 240) {
+        score += 95;
+        tags.push_back("Standard Y=240+ Mountain");
+    }
+
+    if (spawn_y >= 185) { score += 115; tags.push_back("Sky Spawn (Y>=185)"); }
+    else if (spawn_y >= 140) { score += 55; tags.push_back("High Spawn (Y>=140)"); }
+
+    // 2. Massive Exposed Crater Sinkholes
+    if (min_y <= -20 && cave_cells >= 28) {
+        score += 230;
+        tags.push_back("Mega Crater Sinkhole (Y<=-20)");
+    } else if (min_y <= -18 && cave_cells >= 12) {
+        score += 130;
+        tags.push_back("Exposed Deep Sinkhole (Y<=-18)");
+    }
         // 4. Rare Biomes + Unusual Altitude Combos (Boosted when paired with True Obelisks)
     int best_b = 0;
     for (int i = 1; i < 12; ++i) {
