@@ -25,6 +25,40 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Download & Build Real Cubiomes Engine
+              - name: Build Real Cubiomes WebAssembly for Website Inspector
+        run: |
+          if [ ! -f "cubiomes_web.js" ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq emscripten
+            cat << 'EOF' > wasm_api.c
+          #include "generator.h"
+          #include "biomenoise.h"
+          #include <emscripten.h>
+
+          static Generator g_web;
+          static int g_init = 0;
+
+          EMSCRIPTEN_KEEPALIVE
+          void set_web_seed(uint64_t seed) {
+              if (!g_init) { setupGenerator(&g_web, MC_1_21_3, 0); g_init = 1; }
+              applySeed(&g_web, DIM_OVERWORLD, seed);
+          }
+
+          EMSCRIPTEN_KEEPALIVE
+          int get_web_biome(int x, int y, int z) {
+              return getBiomeAt(&g_web, 4, x >> 2, y >> 2, z >> 2);
+          }
+
+          EMSCRIPTEN_KEEPALIVE
+          double get_web_climate(int param, int x, int z) {
+              return sampleDoublePerlin(&g_web.bn.climate[param], x >> 2, 0, z >> 2);
+          }
+          EOF
+            emcc -O3 cubiomes_lib/*.c wasm_api.c -Icubiomes_lib \
+              -s EXPORTED_FUNCTIONS='["_set_web_seed","_get_web_biome","_get_web_climate"]' \
+              -s EXPORTED_RUNTIME_METHODS='["ccall","cwrap"]' \
+              -s MODULARIZE=1 -s EXPORT_NAME='CubiomesModule' -o cubiomes_web.js
+            git add cubiomes_web.js cubiomes_web.wasm
+          fi
         run: |
           BASE="https://github"
           git clone --depth 1 "${BASE}.com/Cubitect/cubiomes.git" cubiomes_lib
