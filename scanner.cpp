@@ -75,8 +75,8 @@ static inline bool evaluate_seed(Generator* g, int32_t seed32, const string& pri
     // Stage 1: Ultra-Fast Weirdness + Erosion Noise Check at Spawn (0, 0)
     // Computes only 2 noise parameters instead of full 6D biome climate (~1 microsecond)
     setBiomeSeed(&g->bn, (uint64_t)seed, 0);
-    double weird = sampleDoublePerlin(&g->bn.weirdness, 0, 0, 0);
-    double eros  = sampleDoublePerlin(&g->bn.erosion, 0, 0, 0);
+    double weird = sampleDoublePerlin(&g->bn.climate[NP_WEIRDNESS], 0, 0, 0);
+    double eros  = sampleDoublePerlin(&g->bn.climate[NP_EROSION], 0, 0, 0);
 
     // Isolated sky pillars & mega-craters require strong Peaks/Valleys folding + low/high erosion
     double pv = 1.0 - abs(3.0 * abs(weird) - 2.0);
