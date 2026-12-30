@@ -316,72 +316,78 @@ int main(int argc, char** argv) {
                 int32_t candidate_seed = (int32_t)(rng_state & 0xFFFFFFFFULL);
 
                 SeedCandidate res;
-                if (evaluate_seed(&g, candidate_seed, priority_filter, res)) {
-lock_guard lock(results_mtx);
-found.push_back(move(res));
-}
-if (++local_count >= 50000) {
-total_checked.fetch_add(local_count, memory_order_relaxed);
-local_count = 0;
-auto elapsed = chrono::duration_castchrono::seconds(chrono::steady_clock::now() - start_time).count();
-if (elapsed >= duration_seconds) {
-stop_flag.store(true, memory_order_relaxed);
-}
-}
-}
-total_checked.fetch_add(local_count, memory_order_relaxed);
-});
-}
-for (auto& w : workers) w.join();
-auto elapsed_ms = chrono::duration_castchrono::milliseconds(chrono::steady_clock::now() - start_time).count();
-double secs = max(0.001, elapsed_ms / 1000.0);
-uint64_t checked = total_checked.load();
-double rate = checked / secs;
-sort(found.begin(), found.end(), [](const SeedCandidate& a, const SeedCandidate& b) {
-if (a.priority_match != b.priority_match) return a.priority_match > b.priority_match;
-return a.score > b.score;
-});
-if ((int)found.size() > max_keep) {
-found.resize(max_keep);
-}
-cout << "Checked " << checked << " real seeds in " << fixed << setprecision(1) << secs
-<< "s (" << (uint64_t)rate << " seeds/sec). Saved " << found.size() << " winners.\n";
-ofstream out_file("batch_results.json");
-char q = '"';
-out_file << "{\n";
-out_file << "  " << q << "stats" << q << ": {\n";
-out_file << "    " << q << "checked" << q << ": " << checked << ",\n";
-out_file << "    " << q << "seconds" << q << ": " << fixed << setprecision(2) << secs << ",\n";
-out_file << "    " << q << "seeds_per_sec" << q << ": " << (uint64_t)rate << "\n";
-out_file << "  },\n";
-out_file << "  " << q << "seeds" << q << ": [\n";
-for (size_t i = 0; i < found.size(); ++i) {
-const auto& s = found[i];
-out_file << "    {\n";
-out_file << "      " << q << "seed" << q << ": " << q << s.seed << q << ",\n";
-out_file << "      " << q << "raw_score" << q << ": " << s.score << ",\n";
-out_file << "      " << q << "score" << q << ": " << s.score << ",\n";
-out_file << "      " << q << "priority" << q << ": " << (s.priority_match ? "true" : "false") << ",\n";
-out_file << "      " << q << "max_y" << q << ": " << s.max_y << ",\n";
-out_file << "      " << q << "min_y" << q << ": " << s.min_y << ",\n";
-out_file << "      " << q << "spawn_y" << q << ": " << s.spawn_y << ",\n";
-out_file << "      " << q << "max_drop_16b" << q << ": " << s.max_drop_16b << ",\n";
-out_file << "      " << q << "relief" << q << ": " << s.relief << ",\n";
-out_file << "      " << q << "primary_biome" << q << ": " << q << s.primary_biome << q << ",\n";
-out_file << "      " << q << "tags" << q << ": [";
-for (size_t j = 0; j < s.tags.size(); ++j) {
-out_file << q << s.tags[j] << q << (j + 1 < s.tags.size() ? ", " : "");
-}
-out_file << "],\n";
-out_file << "      " << q << "structures" << q << ": [";
-for (size_t j = 0; j < s.structures.size(); ++j) {
-out_file << q << s.structures[j] << q << (j + 1 < s.structures.size() ? ", " : "");
-}
-out_file << "],\n";
-out_file << "      " << q << "radar_height" << q << ": " << q << s.radar_height << q << ",\n";
-out_file << "      " << q << "radar_biome" << q << ": " << q << s.radar_biome << q << "\n";
-out_file << "    }" << (i + 1 < found.size() ? "," : "") << "\n";
-}
-out_file << "  ]\n}\n";
-return 0;
+                                if (evaluate_seed(&g, candidate_seed, priority_filter, res)) {
+                    lock_guard<mutex> lock(results_mtx);
+                    found.push_back(move(res));
+                }
+
+                if (++local_count >= 50000) {
+                    total_checked.fetch_add(local_count, memory_order_relaxed);
+                    local_count = 0;
+                    auto elapsed = chrono::duration_cast<chrono::seconds>(chrono::steady_clock::now() - start_time).count();
+                    if (elapsed >= duration_seconds) {
+                        stop_flag.store(true, memory_order_relaxed);
+                    }
+                }
+            }
+            total_checked.fetch_add(local_count, memory_order_relaxed);
+        });
+    }
+
+    for (auto& w : workers) w.join();
+
+    auto elapsed_ms = chrono::duration_cast<chrono::milliseconds>(chrono::steady_clock::now() - start_time).count();
+    double secs = max(0.001, elapsed_ms / 1000.0);
+    uint64_t checked = total_checked.load();
+    double rate = checked / secs;
+
+    sort(found.begin(), found.end(), [](const SeedCandidate& a, const SeedCandidate& b) {
+        if (a.priority_match != b.priority_match) return a.priority_match > b.priority_match;
+        return a.score > b.score;
+    });
+    if ((int)found.size() > max_keep) {
+        found.resize(max_keep);
+    }
+
+    cout << "Checked " << checked << " real seeds in " << fixed << setprecision(1) << secs
+         << "s (" << (uint64_t)rate << " seeds/sec). Saved " << found.size() << " winners.\n";
+
+    ofstream out_file("batch_results.json");
+    char q = '"';
+    out_file << "{\n";
+    out_file << "  " << q << "stats" << q << ": {\n";
+    out_file << "    " << q << "checked" << q << ": " << checked << ",\n";
+    out_file << "    " << q << "seconds" << q << ": " << fixed << setprecision(2) << secs << ",\n";
+    out_file << "    " << q << "seeds_per_sec" << q << ": " << (uint64_t)rate << "\n";
+    out_file << "  },\n";
+    out_file << "  " << q << "seeds" << q << ": [\n";
+    for (size_t i = 0; i < found.size(); ++i) {
+        const auto& s = found[i];
+        out_file << "    {\n";
+        out_file << "      " << q << "seed" << q << ": " << q << s.seed << q << ",\n";
+        out_file << "      " << q << "raw_score" << q << ": " << s.score << ",\n";
+        out_file << "      " << q << "score" << q << ": " << s.score << ",\n";
+        out_file << "      " << q << "priority" << q << ": " << (s.priority_match ? "true" : "false") << ",\n";
+        out_file << "      " << q << "max_y" << q << ": " << s.max_y << ",\n";
+        out_file << "      " << q << "min_y" << q << ": " << s.min_y << ",\n";
+        out_file << "      " << q << "spawn_y" << q << ": " << s.spawn_y << ",\n";
+        out_file << "      " << q << "max_drop_16b" << q << ": " << s.max_drop_16b << ",\n";
+        out_file << "      " << q << "relief" << q << ": " << s.relief << ",\n";
+        out_file << "      " << q << "primary_biome" << q << ": " << q << s.primary_biome << q << ",\n";
+        out_file << "      " << q << "tags" << q << ": [";
+        for (size_t j = 0; j < s.tags.size(); ++j) {
+            out_file << q << s.tags[j] << q << (j + 1 < s.tags.size() ? ", " : "");
+        }
+        out_file << "],\n";
+        out_file << "      " << q << "structures" << q << ": [";
+        for (size_t j = 0; j < s.structures.size(); ++j) {
+            out_file << q << s.structures[j] << q << (j + 1 < s.structures.size() ? ", " : "");
+        }
+        out_file << "],\n";
+        out_file << "      " << q << "radar_height" << q << ": " << q << s.radar_height << q << ",\n";
+        out_file << "      " << q << "radar_biome" << q << ": " << q << s.radar_biome << q << "\n";
+        out_file << "    }" << (i + 1 < found.size() ? "," : "") << "\n";
+    }
+    out_file << "  ]\n}\n";
+    return 0;
 }
