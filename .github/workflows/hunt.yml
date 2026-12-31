@@ -31,7 +31,7 @@ jobs:
           gcc -O3 -march=native -fwrapv -c cubiomes_lib/*.c
           ar rcs libcubiomes.a *.o
 
-            - name: Build Real Cubiomes WebAssembly for Website Inspector
+      - name: Build Real Cubiomes WebAssembly for Website Inspector
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq emscripten
           printf '#include "generator.h"\n#include "biomenoise.h"\n#include <emscripten.h>\nstatic Generator g_web; static SurfaceNoise sn_web; static int g_init = 0;\nEMSCRIPTEN_KEEPALIVE void set_web_seed(uint32_t low, uint32_t high) { uint64_t seed = ((uint64_t)high << 32) | (uint64_t)low; if (!g_init) { setupGenerator(&g_web, MC_1_21_3, 0); g_init = 1; } applySeed(&g_web, DIM_OVERWORLD, seed); initSurfaceNoise(&sn_web, DIM_OVERWORLD, seed); }\nEMSCRIPTEN_KEEPALIVE int get_web_biome(int x, int y, int z) { return getBiomeAt(&g_web, 4, x >> 2, y >> 2, z >> 2); }\nEMSCRIPTEN_KEEPALIVE double get_web_climate(int param, int x, int z) { int64_t np[6]; sampleBiomeNoise(&g_web.bn, np, x >> 2, 16, z >> 2, NULL, SAMPLE_NO_DEPTH); return (double)np[param] / 10000.0; }\nEMSCRIPTEN_KEEPALIVE float get_web_height(int cx, int cz) { float y = 64.0f; mapApproxHeight(&y, NULL, &g_web, &sn_web, cx, cz, 1, 1); return y; }\n' > wasm_api.c
@@ -55,10 +55,10 @@ jobs:
           if os.path.exists(db_file):
               with open(db_file, "r") as f:
                   db = json.load(f)
-              if db.get("engine") != "cubiomes_strict_v9":
-                  db = {"engine": "cubiomes_strict_v9", "total_checked": 0, "last_rate": 0, "best_cutoff": 250, "updated_at": "", "seeds": []}
+              if db.get("engine") != "cubiomes_fixed_v10":
+                  db = {"engine": "cubiomes_fixed_v10", "total_checked": 0, "last_rate": 0, "best_cutoff": 250, "updated_at": "", "seeds": []}
           else:
-              db = {"engine": "cubiomes_strict_v9", "total_checked": 0, "last_rate": 0, "best_cutoff": 250, "updated_at": "", "seeds": []}
+              db = {"engine": "cubiomes_fixed_v10", "total_checked": 0, "last_rate": 0, "best_cutoff": 250, "updated_at": "", "seeds": []}
 
           with open("batch_results.json", "r") as f:
               batch = json.load(f)
