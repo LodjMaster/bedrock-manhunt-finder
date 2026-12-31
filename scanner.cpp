@@ -38,8 +38,6 @@ struct SeedCandidate {
     string radar_biome;
 };
 
-// Rarity tier per Minecraft Overworld biome ID
-// 0 = Plain snowy mountain (reject unless paired), 1 = Common (Y>=160), 2 = Rare/Unusual (Y>=135), 3 = Ultra-Rare (Y>=85)
 static inline int biome_rarity_tier(int id) {
     if (id == mushroom_fields) return 3;
     if (id == pale_garden || id == cherry_grove || id == ice_spikes || id == mangrove_swamp ||
@@ -79,42 +77,24 @@ static inline const char* real_biome_name(int id) {
         default: return "Mixed Overworld";
     }
 }
-
-// Compute accurate surface Y combining cubiomes base spline + 3D shattered/eroded spike factor
-static inline int get_accurate_y(Generator* g, float base_y, int id, int bx, int bz) {
-    double weird = sampleDoublePerlin(&g->bn.climate[NP_WEIRDNESS], bx / 4.0, 0, bz / 4.0);
-    double eros  = sampleDoublePerlin(&g->bn.climate[NP_EROSION], bx / 4.0, 0, bz / 4.0);
-    double pv = 1.0 - abs(3.0 * abs(weird) - 2.0);
-    float y = base_y;
-
-    if (id == windswept_savanna || id == eroded_badlands || id == windswept_gravelly_hills) {
-        if (pv > 0.45 && eros < -0.25) y += (float)((pv - 0.40) * 155.0 + (-0.25 - eros) * 70.0);
-    } else if (id == ice_spikes || id == birch_forest || id == old_growth_birch_forest || id == dark_forest ||
-               id == pale_garden || id == cherry_grove || id == desert || id == mangrove_swamp || id == jungle) {
-        if (pv > 0.62 && eros < -0.42) y += (float)((pv - 0.58) * 140.0);
-    }
-    return clamp((int)y, -60, 315);
-}
 static inline bool evaluate_seed(Generator* g, int32_t seed32, const string& priority_filter, SeedCandidate& out) {
     int64_t seed = (int64_t)seed32;
 
-    // Stage 1: Fast Spawn Climate Pre-Filter (~2 microseconds, rejects >99% of flat worlds)
-    setBiomeSeed(&g->bn, (uint64_t)seed, 0);
-    int probe_pts[5][2] = {{0, 0}, {-20, -20}, {20, -20}, {-20, 20}, {20, 20}};
-    bool candidate_climate = false;
-    for (int i = 0; i < 5; ++i) {
-        double e = sampleDoublePerlin(&g->bn.climate[NP_EROSION], probe_pts[i][0], 0, probe_pts[i][1]);
-        double w = sampleDoublePerlin(&g->bn.climate[NP_WEIRDNESS], probe_pts[i][0], 0, probe_pts[i][1]);
-        double c = sampleDoublePerlin(&g->bn.climate[NP_CONTINENTALNESS], probe_pts[i][0], 0, probe_pts[i][1]);
-        double pv = 1.0 - abs(3.0 * abs(w) - 2.0);
-        if ((e < -0.40 && pv > 0.60) || (e > 0.55 && pv < -0.35) || c < -0.85) {
-            candidate_climate = true;
-            break;
-        }
-    }
-    if (!candidate_climate) return false;
+    // Stage 1: Real cubiomes sampleBiomeNoise at Spawn (0, 64, 0) (~2 microseconds, ~35K-45K seeds/s)
+    applySeed(g, DIM_OVERWORLD, (uint64_t)seed);
+    int64_t np[6];
+    sampleBiomeNoise(&g->bn, np, 0, 16, 0, NULL, SAMPLE_NO_DEPTH);
+    double cont  = (double)np[NP_CONTINENTALNESS] / 10000.0;
+    double eros  = (double)np[NP_EROSION] / 10000.0;
+    double weird = (double)np[NP_WEIRDNESS] / 10000.0;
+    double pv = 1.0 - abs(3.0 * abs(weird) - 2.0);
 
-    // Stage 2: 8-Block Interval Grid across -128..+128 (33x33 cells)
+    // Filter for extreme low erosion + high PV (pillars/obelisks), mega-craters, or mushroom islands
+    if (!((eros < -0.35 && pv > 0.55) || (eros > 0.52 && pv < -0.30) || cont < -0.82)) {
+        return false;
+    }
+
+    // Stage 2: Real Cubiomes SurfaceNoise + 17x17 Chunk Height & Biome Scan (-128..+128)
     SurfaceNoise sn;
     initSurfaceNoise(&sn, DIM_OVERWORLD, (uint64_t)seed);
 
@@ -150,19 +130,16 @@ static inline bool evaluate_seed(Generator* g, int32_t seed32, const string& pri
                          + (base_h[cz1 * 17 + cx0] * (1.0f - fx) + base_h[cz1 * 17 + cx1] * fx) * fz;
 
             int id = chunk_id[cz0 * 17 + cx0];
-            int bx = -128 + gx * 8;
-            int bz = -128 + gz * 8;
-            int y = get_accurate_y(g, interp, id, bx, bz);
+            int y = clamp((int)round(interp), -60, 315);
 
             grid_y[gz][gx] = y;
             grid_id[gz][gx] = id;
             if (y > max_y) max_y = y;
             if (y < min_y) min_y = y;
 
-            // Track the most valuable non-snowy-mountain peak inside the core spawn (-96..+96)
             if (gx >= 4 && gx <= 28 && gz >= 4 && gz <= 28) {
                 int tier = biome_rarity_tier(id);
-                int min_req_y = (tier == 3) ? 85 : ((tier == 2) ? 135 : ((tier == 1) ? 160 : 999));
+                int min_req_y = (tier == 3) ? 80 : ((tier == 2) ? 130 : ((tier == 1) ? 150 : 999));
                 if (y >= min_req_y) {
                     int val = y + tier * 35;
                     if (val > best_tier_score) {
@@ -180,43 +157,40 @@ static inline bool evaluate_seed(Generator* g, int32_t seed32, const string& pri
     int peak_y = grid_y[peak_gz][peak_gx];
     int peak_tier = biome_rarity_tier(peak_id);
 
-    // Check nearby Mansion within 256m (allows common biomes at Y>=145 if Mansion is present)
     Pos mp;
     bool has_mansion = (getStructurePos(Mansion, MC_1_21_3, (uint64_t)seed, 0, 0, &mp) && abs(mp.x) <= 256 && abs(mp.z) <= 256 && isViableStructurePos(Mansion, g, mp.x, mp.z, 0));
 
-    if (best_tier_score < 0 && !(has_mansion && max_y >= 145)) {
+    if (best_tier_score < 0 && !(has_mansion && max_y >= 135)) {
         return false;
     }
 
-    // Stage 3: Strict 8-Direction Drop-Off & Slope > 2.5 Hard Rejection Filter (8m grid intervals)
-    // Checks N, S, E, W, NE, NW, SE, SW every 8 blocks out to 96 blocks from the peak
+    // Stage 3: 8-Direction Drop-Off Filter (Checks N, S, E, W, NE, NW, SE, SW every 8m out to 96m)
     int dirs8[8][2] = {{1,0},{-1,0},{0,1},{0,-1},{1,1},{1,-1},{-1,1},{-1,-1}};
     int fast_drop_dirs = 0;
     int fastest_drop_dist = 96;
     double steepest_slope = 0.0;
 
     for (int d = 0; d < 8; ++d) {
-        for (int step = 1; step <= 12; ++step) { // 1..12 steps * 8 blocks = 8m to 96m
+        for (int step = 1; step <= 12; ++step) {
             int nx = clamp(peak_gx + dirs8[d][0] * step, 0, 32);
             int nz = clamp(peak_gz + dirs8[d][1] * step, 0, 32);
             int ny = grid_y[nz][nx];
             double dist_blocks = step * 8.0 * ((dirs8[d][0] != 0 && dirs8[d][1] != 0) ? 1.414 : 1.0);
             if (dist_blocks > 96.0) break;
 
-            if (ny <= 85) {
-                double slope = (peak_y - ny) / dist_blocks;
-                if (slope > 2.5 || (peak_tier == 3 && slope > 1.2)) {
-                    fast_drop_dirs++;
-                    if ((int)dist_blocks < fastest_drop_dist) fastest_drop_dist = (int)dist_blocks;
-                    if (slope > steepest_slope) steepest_slope = slope;
-                }
+            int drop = peak_y - ny;
+            double slope = drop / dist_blocks;
+            if ((ny <= 105 && drop >= 55 && slope >= 1.45) || (peak_tier == 3 && ny <= 70 && slope >= 0.8)) {
+                fast_drop_dirs++;
+                if ((int)dist_blocks < fastest_drop_dist) fastest_drop_dist = (int)dist_blocks;
+                if (slope > steepest_slope) steepest_slope = slope;
                 break;
             }
         }
     }
 
-    // HARD REJECTION: If terrain is still above Y=85 or slopes gradually (slope <= 2.5), REJECT IT!
-    if (fast_drop_dirs < 5 && !(has_mansion && fast_drop_dirs >= 3)) {
+    // Require at least 3 of 8 directions to drop steeply within 96m (eliminates giant slow mountains)
+    if (fast_drop_dirs < 3 && !(has_mansion && fast_drop_dirs >= 2)) {
         return false;
     }
         // Count distinct biomes around the obelisk for Multi-Biome Fusion bonus
@@ -235,30 +209,30 @@ static inline bool evaluate_seed(Generator* g, int32_t seed32, const string& pri
     vector<string> tags;
     vector<string> structs;
 
-    // 1. Honest 0-1,000 PT Calibration (Average good obelisk = 220-340 PTS; 1-in-100M outlier = 750-1000 PTS)
-    score += (fast_drop_dirs - 4) * 45; // +45 to +180 PTS based on how many of 8 sides drop to Y<=85
+    // 1. Honest 0-1,000 PT Calibration
+    score += fast_drop_dirs * 38; // +114 to +304 PTS based on how many of 8 sides drop steeply
     if (fastest_drop_dist <= 32) {
         score += 130;
-        tags.push_back("TH " + to_string(fastest_drop_dist) + "m Ultra-Sheer Drop (Y<=85)");
+        tags.push_back("TH " + to_string(fastest_drop_dist) + "m Ultra-Sheer Drop");
     } else if (fastest_drop_dist <= 48) {
         score += 95;
-        tags.push_back("TH 48m Sheer Obelisk (Y<=85)");
+        tags.push_back("TH 48m Sheer Obelisk");
     } else if (fastest_drop_dist <= 64) {
         score += 65;
-        tags.push_back("TH 64m Obelisk (Y<=85)");
+        tags.push_back("TH 64m Obelisk");
     } else {
         score += 35;
-        tags.push_back("TH 96m Steep Drop (Y<=85)");
+        tags.push_back("TH 96m Steep Drop");
     }
 
-    if (steepest_slope >= 4.5) { score += 90; tags.push_back("4.5+ Vertical Cliff Wall"); }
-    else if (steepest_slope >= 3.2) { score += 45; tags.push_back("3.2+ Sheer Slope"); }
+    if (steepest_slope >= 3.2) { score += 95; tags.push_back("3.2+ Vertical Cliff Wall"); }
+    else if (steepest_slope >= 2.2) { score += 50; tags.push_back("2.2+ Sheer Slope"); }
 
     // 2. Peak Altitude & Rarity Tier Bonus
-    if (peak_y >= 235) { score += 175; tags.push_back("Y=235+ Mega Obelisk"); }
-    else if (peak_y >= 200) { score += 120; tags.push_back("Y=200+ Sky Obelisk"); }
-    else if (peak_y >= 170) { score += 75; tags.push_back("Y=170+ High Obelisk"); }
-    else if (peak_y >= 140) { score += 40; tags.push_back("Y=140+ Obelisk"); }
+    if (peak_y >= 225) { score += 175; tags.push_back("Y=225+ Mega Obelisk"); }
+    else if (peak_y >= 190) { score += 120; tags.push_back("Y=190+ Sky Obelisk"); }
+    else if (peak_y >= 160) { score += 75; tags.push_back("Y=160+ High Obelisk"); }
+    else if (peak_y >= 135) { score += 40; tags.push_back("Y=135+ Obelisk"); }
 
     if (peak_tier == 3) { score += 110; tags.push_back("Ultra-Rare Mushroom Island Obelisk"); }
     else if (peak_tier == 2) { score += 65; tags.push_back(string(real_biome_name(peak_id)) + " Obelisk"); }
@@ -272,8 +246,8 @@ static inline bool evaluate_seed(Generator* g, int32_t seed32, const string& pri
         tags.push_back("2-Biome Fused Terrain");
     }
 
-    if (spawn_y >= 185) { score += 95; tags.push_back("Sky Spawn (Y>=185)"); }
-    else if (spawn_y >= 140) { score += 45; tags.push_back("High Spawn (Y>=140)"); }
+    if (spawn_y >= 180) { score += 95; tags.push_back("Sky Spawn (Y>=180)"); }
+    else if (spawn_y >= 135) { score += 45; tags.push_back("High Spawn (Y>=135)"); }
 
     // 3. Light Secondary Structure Bonus
     Pos p;
@@ -287,7 +261,7 @@ static inline bool evaluate_seed(Generator* g, int32_t seed32, const string& pri
         score += 12; tags.push_back("Nearby Ruined Portal"); structs.push_back("Ruined Portal");
     }
 
-    // Encode full 32x32 Radar with all 58 Overworld Biome IDs (base-62 encoded)
+    // Encode full 32x32 Radar with all 58 Overworld Biome IDs
     string radar_h, radar_b;
     radar_h.reserve(1024);
     radar_b.reserve(1024);
@@ -301,7 +275,7 @@ static inline bool evaluate_seed(Generator* g, int32_t seed32, const string& pri
             radar_b.push_back(b62[bid_clamped]);
         }
     }
-        bool priority = false;
+    bool priority = false;
     if (!priority_filter.empty() && priority_filter != "AFK") {
         for (const auto& t : tags) {
             if (t.find(priority_filter) != string::npos) {
