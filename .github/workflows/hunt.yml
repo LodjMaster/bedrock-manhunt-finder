@@ -31,13 +31,11 @@ jobs:
           gcc -O3 -march=native -fwrapv -c cubiomes_lib/*.c
           ar rcs libcubiomes.a *.o
 
-      - name: Build Real Cubiomes WebAssembly for Website Inspector
+            - name: Build Real Cubiomes WebAssembly for Website Inspector
         run: |
-          if [ ! -f "cubiomes_web.js" ]; then
-            sudo apt-get update -qq && sudo apt-get install -y -qq emscripten
-            printf '#include "generator.h"\n#include "biomenoise.h"\n#include <emscripten.h>\nstatic Generator g_web; static int g_init = 0;\nEMSCRIPTEN_KEEPALIVE void set_web_seed(uint64_t seed) { if (!g_init) { setupGenerator(&g_web, MC_1_21_3, 0); g_init = 1; } applySeed(&g_web, DIM_OVERWORLD, seed); }\nEMSCRIPTEN_KEEPALIVE int get_web_biome(int x, int y, int z) { return getBiomeAt(&g_web, 4, x >> 2, y >> 2, z >> 2); }\nEMSCRIPTEN_KEEPALIVE double get_web_climate(int param, int x, int z) { return sampleDoublePerlin(&g_web.bn.climate[param], x >> 2, 0, z >> 2); }\n' > wasm_api.c
-            emcc -O3 cubiomes_lib/*.c wasm_api.c -Icubiomes_lib -s EXPORTED_FUNCTIONS='["_set_web_seed","_get_web_biome","_get_web_climate"]' -s EXPORTED_RUNTIME_METHODS='["ccall","cwrap"]' -s MODULARIZE=1 -s EXPORT_NAME='CubiomesModule' -o cubiomes_web.js
-          fi
+          sudo apt-get update -qq && sudo apt-get install -y -qq emscripten
+          printf '#include "generator.h"\n#include "biomenoise.h"\n#include <emscripten.h>\nstatic Generator g_web; static SurfaceNoise sn_web; static int g_init = 0;\nEMSCRIPTEN_KEEPALIVE void set_web_seed(uint32_t low, uint32_t high) { uint64_t seed = ((uint64_t)high << 32) | (uint64_t)low; if (!g_init) { setupGenerator(&g_web, MC_1_21_3, 0); g_init = 1; } applySeed(&g_web, DIM_OVERWORLD, seed); initSurfaceNoise(&sn_web, DIM_OVERWORLD, seed); }\nEMSCRIPTEN_KEEPALIVE int get_web_biome(int x, int y, int z) { return getBiomeAt(&g_web, 4, x >> 2, y >> 2, z >> 2); }\nEMSCRIPTEN_KEEPALIVE double get_web_climate(int param, int x, int z) { int64_t np[6]; sampleBiomeNoise(&g_web.bn, np, x >> 2, 16, z >> 2, NULL, SAMPLE_NO_DEPTH); return (double)np[param] / 10000.0; }\nEMSCRIPTEN_KEEPALIVE float get_web_height(int cx, int cz) { float y = 64.0f; mapApproxHeight(&y, NULL, &g_web, &sn_web, cx, cz, 1, 1); return y; }\n' > wasm_api.c
+          emcc -O3 cubiomes_lib/*.c wasm_api.c -Icubiomes_lib -s EXPORTED_FUNCTIONS='["_set_web_seed","_get_web_biome","_get_web_climate","_get_web_height"]' -s EXPORTED_RUNTIME_METHODS='["ccall","cwrap"]' -s MODULARIZE=1 -s EXPORT_NAME='CubiomesModule' -o cubiomes_web.js
 
       - name: Compile C++ Scanner with Real Bedrock Math
         run: g++ -O3 -march=native -std=c++17 -pthread -Icubiomes_lib scanner.cpp libcubiomes.a -lm -o scanner
