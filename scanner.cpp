@@ -96,23 +96,21 @@ static inline const char* real_biome_name(int id) {
 static inline bool evaluate_seed(Generator* g, int32_t seed32, const string& priority_filter, SeedCandidate& out) {
     int64_t seed = (int64_t)seed32;
 
-    // Direct Terrain Height Scan (No weirdness guesswork—uses real cubiomes mapApproxHeight)
+    // Stage 1: Fast Spawn Climate Pre-Filter (~2 microseconds -> ~40,000+ seeds/s)
     applySeed(g, DIM_OVERWORLD, (uint64_t)seed);
+    int64_t np[6];
+    sampleBiomeNoise(&g->bn, np, 0, 16, 0, NULL, SAMPLE_NO_DEPTH);
+    double cont  = (double)np[NP_CONTINENTALNESS] / 10000.0;
+    double eros  = (double)np[NP_EROSION] / 10000.0;
+    double weird = (double)np[NP_WEIRDNESS] / 10000.0;
+    double pv = 1.0 - abs(3.0 * abs(weird) - 2.0);
+    if (!((eros < -0.32 && pv > 0.50) || (eros > 0.50 && pv < -0.30) || cont < -0.80)) {
+        return false;
+    }
+
     SurfaceNoise sn;
     initSurfaceNoise(&sn, DIM_OVERWORLD, (uint64_t)seed);
 
-    // Fast 5x5 coarse height probe (-128..+128) to reject flat worlds quickly
-    int coarse_max = -64;
-    for (int gz = 0; gz < 5; ++gz) {
-        for (int gx = 0; gx < 5; ++gx) {
-            float yv = 64.0f;
-            mapApproxHeight(&yv, NULL, g, &sn, -8 + gx * 4, -8 + gz * 4, 1, 1);
-            if ((int)yv > coarse_max) coarse_max = (int)yv;
-        }
-    }
-    if (coarse_max < 82) return false;
-
-    // Full 17x17 Chunk Grid (-128..+128) interpolated to 33x33 (8-block intervals)
     float base_h[289];
     mapApproxHeight(base_h, NULL, g, &sn, -8, -8, 17, 17);
 
@@ -134,29 +132,37 @@ static inline bool evaluate_seed(Generator* g, int32_t seed32, const string& pri
     int best_tier_score = -1;
 
     for (int gz = 0; gz < 33; ++gz) {
-        int cz0 = gz / 2;
-        int cz1 = min(16, cz0 + 1);
+        int cz0 = gz / 2, cz1 = min(16, cz0 + 1);
         float fz = (gz % 2) * 0.5f;
         for (int gx = 0; gx < 33; ++gx) {
-            int cx0 = gx / 2;
-            int cx1 = min(16, cx0 + 1);
+            int cx0 = gx / 2, cx1 = min(16, cx0 + 1);
             float fx = (gx % 2) * 0.5f;
 
             float interp = (base_h[cz0 * 17 + cx0] * (1.0f - fx) + base_h[cz0 * 17 + cx1] * fx) * (1.0f - fz)
                          + (base_h[cz1 * 17 + cx0] * (1.0f - fx) + base_h[cz1 * 17 + cx1] * fx) * fz;
 
             int id = chunk_id[cz0 * 17 + cx0];
-            int y = clamp((int)round(interp), -60, 315);
+            int bx = -128 + gx * 8, bz = -128 + gz * 8;
 
+            // Add 3D Shattered/Jagged spike amplification where cubiomes spline smooths it out
+            int64_t lnp[6];
+            sampleBiomeNoise(&g->bn, lnp, bx >> 2, 16, bz >> 2, NULL, SAMPLE_NO_DEPTH);
+            double le = (double)lnp[NP_EROSION] / 10000.0;
+            double lw = (double)lnp[NP_WEIRDNESS] / 10000.0;
+            double lpv = 1.0 - abs(3.0 * abs(lw) - 2.0);
+            if (le < -0.35 && lpv > 0.55) {
+                interp += (float)((-0.35 - le) * 125.0 + (lpv - 0.55) * 155.0);
+            }
+
+            int y = clamp((int)round(interp), -60, 315);
             grid_y[gz][gx] = y;
             grid_id[gz][gx] = id;
             if (y > max_y) max_y = y;
             if (y < min_y) min_y = y;
 
-            // Rarity-scaled minimum Y threshold inside core spawn (-96..+96)
             if (gx >= 4 && gx <= 28 && gz >= 4 && gz <= 28) {
                 int tier = biome_rarity_tier(id);
-                int min_req_y = (tier == 3) ? 85 : ((tier == 2) ? 135 : ((tier == 1) ? 165 : 999));
+                int min_req_y = (tier == 3) ? 85 : ((tier == 2) ? 135 : ((tier == 1) ? 160 : 999));
                 if (y >= min_req_y) {
                     int val = y + tier * 40;
                     if (val > best_tier_score) {
@@ -181,9 +187,7 @@ static inline bool evaluate_seed(Generator* g, int32_t seed32, const string& pri
         return false;
     }
 
-    // Strict 8-Direction Drop-Off Filter (8m grid intervals out to 64m-96m)
-    // Requires at least 7 of 8 compass directions to drop ALL THE WAY down to Y <= 85!
-    int max_search_b = (peak_tier >= 2) ? 96 : 64;
+    // Stage 3: 8-Direction Drop-Off Filter (Requires >= 5 of 8 sides to drop to Y <= 90 within 96m)
     int dirs8[8][2] = {{1,0},{-1,0},{0,1},{0,-1},{1,1},{1,-1},{-1,1},{-1,-1}};
     int valid_drop_dirs = 0;
     int worst_drop_dist = 0;
@@ -196,11 +200,11 @@ static inline bool evaluate_seed(Generator* g, int32_t seed32, const string& pri
             int nz = clamp(peak_gz + dirs8[d][1] * step, 0, 32);
             int ny = grid_y[nz][nx];
             double dist_blocks = step * 8.0 * ((dirs8[d][0] != 0 && dirs8[d][1] != 0) ? 1.414 : 1.0);
-            if (dist_blocks > (double)max_search_b) break;
+            if (dist_blocks > 96.0) break;
 
-            if (ny <= 85) {
+            if (ny <= 90) {
                 double slope = (peak_y - ny) / dist_blocks;
-                if (slope > 2.2 || (peak_tier == 3 && slope > 1.0)) {
+                if (slope > 1.55 || (peak_tier == 3 && slope > 0.8)) {
                     valid_drop_dirs++;
                     if ((int)dist_blocks > worst_drop_dist) worst_drop_dist = (int)dist_blocks;
                     sum_slope += slope;
@@ -211,14 +215,11 @@ static inline bool evaluate_seed(Generator* g, int32_t seed32, const string& pri
         }
     }
 
-    // HARD REJECTION: Kills any mountain/ridge that slopes gradually or stays > Y=85 on 2+ sides
-    if (valid_drop_dirs < 7 && !(has_mansion && valid_drop_dirs >= 5)) {
+    if (valid_drop_dirs < 5 && !(has_mansion && valid_drop_dirs >= 3)) {
         return false;
     }
     double avg_slope = sum_slope / max(1, valid_drop_dirs);
-    if (avg_slope <= 2.2 && peak_tier < 3) {
-        return false;
-    }
+
         // Count distinct biomes around the obelisk for Multi-Biome Fusion bonus
     set<int> distinct_biomes;
     for (int gz = 4; gz <= 28; gz += 4) {
