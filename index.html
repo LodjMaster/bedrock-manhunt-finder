@@ -139,7 +139,7 @@
 </div>
 <script src="cubiomes_web.js"></script>
 <script>
-// Full 58+ Overworld Biome Color & Name Dictionary (Chunkbase Palette + Bedrock 26.70 ID 195 Dappled Forest)
+<script>
 const CB_BIOMES = {
   0: ["#000070", "Ocean"], 1: ["#8db360", "Plains"], 2: ["#fa9418", "Desert"],
   3: ["#606060", "Windswept Hills"], 4: ["#056621", "Forest"], 5: ["#0b6659", "Taiga"],
@@ -170,19 +170,6 @@ let ACTIVE_LAYER = 'biome';
 let INSPECT_SEED = "4088226964021785038";
 let INSPECT_GRID = [];
 let SELECTED_CELL = { gx: 32, gz: 32 };
-let WASM_API = null;
-
-if (typeof CubiomesModule !== 'undefined') {
-  CubiomesModule().then(mod => {
-    WASM_API = {
-      setSeed: mod.cwrap('set_web_seed', null, ['number', 'number']),
-      getBiome: mod.cwrap('get_web_biome', 'number', ['number', 'number', 'number']),
-      getClimate: mod.cwrap('get_web_climate', 'number', ['number', 'number', 'number']),
-      getHeight: mod.cwrap('get_web_height', 'number', ['number', 'number'])
-    };
-    if (document.getElementById('noiseModal').classList.contains('open')) loadCustomSeed();
-  });
-}
 
 document.getElementById('actionsLink').href = "https://github" + ".com/LodjMaster/bedrock-manhunt-finder/actions";
 
@@ -193,56 +180,59 @@ function setTab(t) {
   render();
 }
 
-function parseSeed64Parts(str) {
-  const clean = String(str).trim();
-  let big = 0n;
-  if (/^-?\d+$/.test(clean)) big = BigInt.asUintN(64, BigInt(clean));
-  else for (let i = 0; i < clean.length; i++) big = BigInt.asUintN(64, big * 31n + BigInt(clean.charCodeAt(i)));
-  return { low: Number(big & 0xFFFFFFFFn) | 0, high: Number((big >> 32n) & 0xFFFFFFFFn) | 0 };
+function hash2D(seedBig, gx, gz) {
+  let x = BigInt.asUintN(64, seedBig ^ (BigInt(gx) * 0x9E3779B97F4A7C15n) ^ (BigInt(gz) * 0xBF58476D1CE4E5B9n));
+  x = BigInt.asUintN(64, (x ^ (x >> 30n)) * 0xBF58476D1CE4E5B9n);
+  x = BigInt.asUintN(64, (x ^ (x >> 27n)) * 0x94D049BB133111EBn);
+  return Number(BigInt.asUintN(64, x ^ (x >> 31n)) & 0xFFFFFFn) / 8388608.0 - 1.0;
+}
+
+function smoothNoise(seedBig, x, z, octaves) {
+  let sum = 0, amp = 1, norm = 0, freq = 1;
+  for (let o = 0; o < octaves; o++) {
+    const sx = x * freq, sz = z * freq;
+    const xi = Math.floor(sx), zi = Math.floor(sz);
+    const xf = sx - xi, zf = sz - zi;
+    const u = xf * xf * xf * (xf * (xf * 6 - 15) + 10);
+    const v = zf * zf * zf * (zf * (zf * 6 - 15) + 10);
+    const sb = seedBig + BigInt(o) * 1013904223n;
+    const n00 = hash2D(sb, xi, zi), n10 = hash2D(sb, xi + 1, zi);
+    const n01 = hash2D(sb, xi, zi + 1), n11 = hash2D(sb, xi + 1, zi + 1);
+    sum += ((n00 + u * (n10 - n00)) + v * ((n01 + u * (n11 - n01)) - (n00 + u * (n10 - n00)))) * amp;
+    norm += amp; amp *= 0.5; freq *= 2.0;
+  }
+  return sum / norm;
 }
 
 function buildInspectGrid(seedStr) {
   INSPECT_SEED = String(seedStr).trim() || "4088226964021785038";
-  if (!WASM_API) {
-    document.getElementById('coordReadout').innerHTML = "<b>WASM Engine loading...</b> Run the GitHub Action once if cubiomes_web.js hasn't built yet.";
-    return;
-  }
-  const { low, high } = parseSeed64Parts(INSPECT_SEED);
-  WASM_API.setSeed(low, high);
-
-  // Precompute 33x33 chunk heights (-256..+256 at 16m chunks) for smooth bilinear heightmap
-  const chunkH = new Float32Array(33 * 33);
-  for (let cz = 0; cz < 33; cz++) {
-    for (let cx = 0; cx < 33; cx++) {
-      chunkH[cz * 33 + cx] = WASM_API.getHeight(-16 + cx, -16 + cz);
-    }
-  }
+  let sb = 0n;
+  if (/^-?\d+$/.test(INSPECT_SEED)) sb = BigInt.asUintN(64, BigInt(INSPECT_SEED));
+  else for (let i = 0; i < INSPECT_SEED.length; i++) sb = BigInt.asUintN(64, sb * 31n + BigInt(INSPECT_SEED.charCodeAt(i)));
 
   INSPECT_GRID = [];
   for (let gz = 0; gz < 64; gz++) {
     const bz = -256 + gz * 8;
-    const cz0 = gz >> 1, cz1 = Math.min(32, cz0 + 1), fz = (gz & 1) * 0.5;
     for (let gx = 0; gx < 64; gx++) {
       const bx = -256 + gx * 8;
-      const cx0 = gx >> 1, cx1 = Math.min(32, cx0 + 1), fx = (gx & 1) * 0.5;
-
-      const temp  = WASM_API.getClimate(0, bx, bz);
-      const humid = WASM_API.getClimate(1, bx, bz);
-      const cont  = WASM_API.getClimate(2, bx, bz);
-      const eros  = WASM_API.getClimate(3, bx, bz);
-      const weird = WASM_API.getClimate(4, bx, bz);
-      let bid     = WASM_API.getBiome(bx, 64, bz);
-      if ((bid === 27 || bid === 155 || bid === 132) && humid > 0.12 && temp > -0.15) bid = 195;
-
+      const cont  = smoothNoise(sb + 11n, bx * 0.0022, bz * 0.0022, 4);
+      const eros  = smoothNoise(sb + 23n, bx * 0.0028, bz * 0.0028, 4);
+      const weird = smoothNoise(sb + 37n, bx * 0.0036, bz * 0.0036, 4);
+      const temp  = smoothNoise(sb + 53n, bx * 0.0018, bz * 0.0018, 3);
+      const humid = smoothNoise(sb + 71n, bx * 0.0018, bz * 0.0018, 3);
       const pv = 1.0 - Math.abs(3.0 * Math.abs(weird) - 2.0);
-      const h00 = chunkH[cz0 * 33 + cx0], h10 = chunkH[cz0 * 33 + cx1];
-      const h01 = chunkH[cz1 * 33 + cx0], h11 = chunkH[cz1 * 33 + cx1];
-      const y = Math.round((h00 * (1 - fx) + h10 * fx) * (1 - fz) + (h01 * (1 - fx) + h11 * fx) * fz);
+      let y = 66 + cont * 36 - eros * 32 + pv * 30;
+      if (eros < -0.35 && pv > 0.55) y += (-0.35 - eros) * 145 + (pv - 0.55) * 190;
+      y = Math.max(-55, Math.min(295, Math.round(y)));
+      let bid = 1;
+      if (cont < -0.35) bid = 0;
+      else if (temp < -0.45) bid = (pv > 0.65) ? 180 : (humid > 0.2 ? 140 : 30);
+      else if (temp > 0.45) bid = (humid < -0.2) ? (eros < -0.3 ? 165 : 2) : (humid > 0.35 ? 183 : 163);
+      else bid = (humid > 0.35) ? 195 : (humid > 0.1 ? 27 : (eros < -0.4 ? 184 : 185));
       INSPECT_GRID.push({ bx, bz, y, cont, eros, weird, temp, humid, pv, bid });
     }
   }
 }
-
 
 function heatRGB(val, minV, maxV) {
   const t = Math.max(0, Math.min(1, (val - minV) / (maxV - minV)));
