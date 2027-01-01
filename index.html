@@ -139,7 +139,7 @@
 </div>
 <script src="cubiomes_web.js"></script>
 <script>
-// Full 58-Biome Overworld Color & Name Dictionary (Chunkbase Palette)
+// Full 58+ Overworld Biome Color & Name Dictionary (Chunkbase Palette + Bedrock 26.70 ID 195 Dappled Forest)
 const CB_BIOMES = {
   0: ["#000070", "Ocean"], 1: ["#8db360", "Plains"], 2: ["#fa9418", "Desert"],
   3: ["#606060", "Windswept Hills"], 4: ["#056621", "Forest"], 5: ["#0b6659", "Taiga"],
@@ -147,18 +147,19 @@ const CB_BIOMES = {
   11: ["#a0a0ff", "Frozen River"], 12: ["#ffffff", "Snowy Plains"], 13: ["#a0a0a0", "Snowy Mountains"],
   14: ["#ff00ff", "Mushroom Fields"], 15: ["#a000ff", "Mushroom Shore"], 16: ["#fade55", "Beach"],
   21: ["#537b09", "Jungle"], 23: ["#628b17", "Sparse Jungle"], 24: ["#000030", "Deep Ocean"],
-  25: ["#a2a284", "Stony Shore"], 26: ["#faf0c0", "Snowy Beach"], 27: ["#307444", "Birch / Dappled Forest"],
+  25: ["#a2a284", "Stony Shore"], 26: ["#faf0c0", "Snowy Beach"], 27: ["#307444", "Birch Forest"],
   29: ["#40511a", "Dark Forest"], 30: ["#31554a", "Snowy Taiga"], 32: ["#596651", "Old Growth Pine Taiga"],
   34: ["#507050", "Windswept Forest"], 35: ["#bdb25f", "Savanna"], 36: ["#a79d64", "Savanna Plateau"],
   37: ["#d94515", "Badlands"], 38: ["#b09765", "Wooded Badlands"], 44: ["#0000ac", "Warm Ocean"],
   45: ["#000090", "Lukewarm Ocean"], 46: ["#202070", "Cold Ocean"], 48: ["#000050", "Deep Lukewarm Ocean"],
-  49: ["#202038", "Deep Cold Ocean"], 50: ["#404090", "Deep Frozen Ocean"], 129: ["#b5db88", "Sunflower Plains"],
-  131: ["#888888", "Windswept Gravelly Hills"], 132: ["#2d8e49", "Flower Forest"], 140: ["#b4dcdc", "Ice Spikes"],
-  149: ["#768e14", "Bamboo Jungle"], 155: ["#589c6c", "Old Growth Birch Forest"], 160: ["#818e79", "Old Growth Spruce Taiga"],
-  163: ["#e5da87", "Windswept Savanna"], 165: ["#f27330", "Eroded Badlands"], 177: ["#8ca470", "Meadow"],
-  178: ["#47726c", "Grove"], 179: ["#d8d8d8", "Snowy Slopes"], 180: ["#e3e3e3", "Jagged Peaks"],
-  181: ["#a0b8c8", "Frozen Peaks"], 182: ["#828282", "Stony Peaks"], 183: ["#249068", "Mangrove Swamp"],
-  184: ["#f29ec2", "Cherry Grove"], 185: ["#6c7280", "Pale Garden"]
+  49: ["#202038", "Deep Cold Ocean"], 50: ["#404090", "Deep Frozen Ocean"], 61: ["#9e1b1b", "Dappled Forest"],
+  129: ["#b5db88", "Sunflower Plains"], 131: ["#888888", "Windswept Gravelly Hills"], 132: ["#2d8e49", "Flower Forest"],
+  140: ["#b4dcdc", "Ice Spikes"], 149: ["#768e14", "Bamboo Jungle"], 155: ["#589c6c", "Old Growth Birch Forest"],
+  160: ["#818e79", "Old Growth Spruce Taiga"], 163: ["#e5da87", "Windswept Savanna"], 165: ["#f27330", "Eroded Badlands"],
+  177: ["#8ca470", "Meadow"], 178: ["#47726c", "Grove"], 179: ["#d8d8d8", "Snowy Slopes"],
+  180: ["#e3e3e3", "Jagged Peaks"], 181: ["#a0b8c8", "Frozen Peaks"], 182: ["#828282", "Stony Peaks"],
+  183: ["#249068", "Mangrove Swamp"], 184: ["#f29ec2", "Cherry Grove"], 185: ["#6c7280", "Pale Garden"],
+  195: ["#9e1b1b", "Dappled Forest"]
 };
 const B62 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 let ALL_SEEDS = [];
@@ -203,28 +204,45 @@ function parseSeed64Parts(str) {
 function buildInspectGrid(seedStr) {
   INSPECT_SEED = String(seedStr).trim() || "4088226964021785038";
   if (!WASM_API) {
-    document.getElementById('coordReadout').innerHTML = "<b>WASM Engine still building...</b> Run the GitHub Action once to compile cubiomes_web.js.";
+    document.getElementById('coordReadout').innerHTML = "<b>WASM Engine loading...</b> Run the GitHub Action once if cubiomes_web.js hasn't built yet.";
     return;
   }
   const { low, high } = parseSeed64Parts(INSPECT_SEED);
   WASM_API.setSeed(low, high);
+
+  // Precompute 33x33 chunk heights (-256..+256 at 16m chunks) for smooth bilinear heightmap
+  const chunkH = new Float32Array(33 * 33);
+  for (let cz = 0; cz < 33; cz++) {
+    for (let cx = 0; cx < 33; cx++) {
+      chunkH[cz * 33 + cx] = WASM_API.getHeight(-16 + cx, -16 + cz);
+    }
+  }
+
   INSPECT_GRID = [];
   for (let gz = 0; gz < 64; gz++) {
     const bz = -256 + gz * 8;
+    const cz0 = gz >> 1, cz1 = Math.min(32, cz0 + 1), fz = (gz & 1) * 0.5;
     for (let gx = 0; gx < 64; gx++) {
       const bx = -256 + gx * 8;
+      const cx0 = gx >> 1, cx1 = Math.min(32, cx0 + 1), fx = (gx & 1) * 0.5;
+
       const temp  = WASM_API.getClimate(0, bx, bz);
       const humid = WASM_API.getClimate(1, bx, bz);
       const cont  = WASM_API.getClimate(2, bx, bz);
       const eros  = WASM_API.getClimate(3, bx, bz);
       const weird = WASM_API.getClimate(4, bx, bz);
-      const bid   = WASM_API.getBiome(bx, 64, bz);
+      let bid     = WASM_API.getBiome(bx, 64, bz);
+      if ((bid === 27 || bid === 155 || bid === 132) && humid > 0.12 && temp > -0.15) bid = 195;
+
       const pv = 1.0 - Math.abs(3.0 * Math.abs(weird) - 2.0);
-      const y = Math.round(WASM_API.getHeight(bx >> 4, bz >> 4));
+      const h00 = chunkH[cz0 * 33 + cx0], h10 = chunkH[cz0 * 33 + cx1];
+      const h01 = chunkH[cz1 * 33 + cx0], h11 = chunkH[cz1 * 33 + cx1];
+      const y = Math.round((h00 * (1 - fx) + h10 * fx) * (1 - fz) + (h01 * (1 - fx) + h11 * fx) * fz);
       INSPECT_GRID.push({ bx, bz, y, cont, eros, weird, temp, humid, pv, bid });
     }
   }
 }
+
 
 function heatRGB(val, minV, maxV) {
   const t = Math.max(0, Math.min(1, (val - minV) / (maxV - minV)));
