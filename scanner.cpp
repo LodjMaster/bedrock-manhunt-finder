@@ -11,7 +11,6 @@
 #include <algorithm>
 #include <random>
 #include <iomanip>
-#include <set>
 
 extern "C" {
 #include "generator.h"
@@ -30,7 +29,6 @@ struct SeedCandidate {
     int min_y;
     int spawn_y;
     int drop_dist_b;
-    double max_slope;
     int relief;
     bool priority_match;
     string primary_biome;
@@ -40,21 +38,19 @@ struct SeedCandidate {
     string radar_biome;
 };
 
-// Map cubiomes ID + climate to Bedrock 26.70+ biome ID (including minecraft:dappled_forest = 195)
 static inline int resolve_bedrock_biome(Generator* g, int raw_id, int bx, int bz) {
     if (raw_id == birch_forest || raw_id == old_growth_birch_forest || raw_id == flower_forest) {
         int64_t np[6];
         sampleBiomeNoise(&g->bn, np, bx >> 2, 16, bz >> 2, NULL, SAMPLE_NO_DEPTH);
-        // Bedrock 26.70+ Dappled Forest spawns in warm-temperate, higher-humidity pockets
-        if (np[NP_HUMIDITY] > 1200 && np[NP_TEMPERATURE] > -1500) {
+        if (np[NP_HUMIDITY] > 1100 && np[NP_TEMPERATURE] > -1500) {
             return MCBE_DAPPLED_FOREST;
         }
     }
     return raw_id;
 }
 
-// 0 = Plain snowy mountain (reject), 1 = Common (Y>=165), 2 = Rare (Y>=135), 3 = Ultra-Rare (Y>=85)
-static inline int biome_rarity_tier(int id) {
+// Rarity: 0 = Plain snowy peak (skip), 1 = Common (Y>=170), 2 = Rare (Y>=140), 3 = Mushroom (Y>=85)
+static inline int biome_rarity(int id) {
     if (id == mushroom_fields) return 3;
     if (id == MCBE_DAPPLED_FOREST || id == pale_garden || id == cherry_grove || id == ice_spikes ||
         id == mangrove_swamp || id == eroded_badlands || id == windswept_savanna ||
@@ -64,7 +60,7 @@ static inline int biome_rarity_tier(int id) {
     return 1;
 }
 
-static inline const char* real_biome_name(int id) {
+static inline const char* biome_name(int id) {
     switch (id) {
         case MCBE_DAPPLED_FOREST: return "Dappled Forest";
         case pale_garden: return "Pale Garden";
@@ -75,28 +71,23 @@ static inline const char* real_biome_name(int id) {
         case badlands: case wooded_badlands: return "Badlands";
         case desert: return "Desert";
         case windswept_savanna: return "Windswept Savanna";
-        case windswept_forest: return "Windswept Forest";
         case birch_forest: case old_growth_birch_forest: return "Birch Forest";
         case dark_forest: return "Dark Forest";
-        case flower_forest: return "Flower Forest";
         case jungle: case sparse_jungle: case bamboo_jungle: return "Jungle";
         case mushroom_fields: return "Mushroom Island";
         case meadow: return "Meadow";
         case snowy_taiga: return "Snowy Taiga";
         case taiga: case old_growth_pine_taiga: case old_growth_spruce_taiga: return "Taiga";
-        case windswept_hills: case windswept_gravelly_hills: return "Windswept Hills";
         case savanna: case savanna_plateau: return "Savanna";
-        case swamp: return "Swamp";
         case plains: case sunflower_plains: return "Plains";
         case forest: return "Forest";
-        case jagged_peaks: case frozen_peaks: case stony_peaks: return "Jagged / Stony Peaks";
         default: return "Overworld Biome";
     }
 }
 static inline bool evaluate_seed(Generator* g, int32_t seed32, const string& priority_filter, SeedCandidate& out) {
     int64_t seed = (int64_t)seed32;
 
-    // Stage 1: Fast Spawn Climate Pre-Filter (~2 microseconds -> ~40,000+ seeds/s)
+    // Fast Stage 1: Single-point climate pre-filter (~2 microseconds -> ~40K+ seeds/s)
     applySeed(g, DIM_OVERWORLD, (uint64_t)seed);
     int64_t np[6];
     sampleBiomeNoise(&g->bn, np, 0, 16, 0, NULL, SAMPLE_NO_DEPTH);
@@ -104,13 +95,14 @@ static inline bool evaluate_seed(Generator* g, int32_t seed32, const string& pri
     double eros  = (double)np[NP_EROSION] / 10000.0;
     double weird = (double)np[NP_WEIRDNESS] / 10000.0;
     double pv = 1.0 - abs(3.0 * abs(weird) - 2.0);
-    if (!((eros < -0.32 && pv > 0.50) || (eros > 0.50 && pv < -0.30) || cont < -0.80)) {
+    if (!((eros < -0.28 && pv > 0.45) || (eros > 0.50 && pv < -0.30) || cont < -0.80)) {
         return false;
     }
 
     SurfaceNoise sn;
     initSurfaceNoise(&sn, DIM_OVERWORLD, (uint64_t)seed);
 
+    // 17x17 Chunk Grid (-128..+128) interpolated to 33x33 (8-block Chunkbase intervals)
     float base_h[289];
     mapApproxHeight(base_h, NULL, g, &sn, -8, -8, 17, 17);
 
@@ -127,9 +119,7 @@ static inline bool evaluate_seed(Generator* g, int32_t seed32, const string& pri
     int grid_y[33][33];
     int grid_id[33][33];
     int max_y = -64, min_y = 320;
-    int peak_gx = 16, peak_gz = 16;
-    int peak_id = plains;
-    int best_tier_score = -1;
+    int peak_gx = 16, peak_gz = 16, peak_id = plains, peak_y = -64, best_val = -1;
 
     for (int gz = 0; gz < 33; ++gz) {
         int cz0 = gz / 2, cz1 = min(16, cz0 + 1);
@@ -137,21 +127,18 @@ static inline bool evaluate_seed(Generator* g, int32_t seed32, const string& pri
         for (int gx = 0; gx < 33; ++gx) {
             int cx0 = gx / 2, cx1 = min(16, cx0 + 1);
             float fx = (gx % 2) * 0.5f;
-
             float interp = (base_h[cz0 * 17 + cx0] * (1.0f - fx) + base_h[cz0 * 17 + cx1] * fx) * (1.0f - fz)
                          + (base_h[cz1 * 17 + cx0] * (1.0f - fx) + base_h[cz1 * 17 + cx1] * fx) * fz;
 
             int id = chunk_id[cz0 * 17 + cx0];
             int bx = -128 + gx * 8, bz = -128 + gz * 8;
-
-            // Add 3D Shattered/Jagged spike amplification where cubiomes spline smooths it out
             int64_t lnp[6];
             sampleBiomeNoise(&g->bn, lnp, bx >> 2, 16, bz >> 2, NULL, SAMPLE_NO_DEPTH);
             double le = (double)lnp[NP_EROSION] / 10000.0;
             double lw = (double)lnp[NP_WEIRDNESS] / 10000.0;
             double lpv = 1.0 - abs(3.0 * abs(lw) - 2.0);
-            if (le < -0.35 && lpv > 0.55) {
-                interp += (float)((-0.35 - le) * 125.0 + (lpv - 0.55) * 155.0);
+            if (le < -0.35 && lpv > 0.52) {
+                interp += (float)((-0.35 - le) * 115.0 + (lpv - 0.52) * 145.0);
             }
 
             int y = clamp((int)round(interp), -60, 315);
@@ -160,134 +147,91 @@ static inline bool evaluate_seed(Generator* g, int32_t seed32, const string& pri
             if (y > max_y) max_y = y;
             if (y < min_y) min_y = y;
 
-            if (gx >= 4 && gx <= 28 && gz >= 4 && gz <= 28) {
-                int tier = biome_rarity_tier(id);
-                int min_req_y = (tier == 3) ? 85 : ((tier == 2) ? 135 : ((tier == 1) ? 160 : 999));
-                if (y >= min_req_y) {
-                    int val = y + tier * 40;
-                    if (val > best_tier_score) {
-                        best_tier_score = val;
-                        peak_gx = gx;
-                        peak_gz = gz;
-                        peak_id = id;
-                    }
+            int r = biome_rarity(id);
+            if (r > 0 && gx >= 3 && gx <= 29 && gz >= 3 && gz <= 29) {
+                int val = y + r * 35;
+                if (val > best_val) {
+                    best_val = val; peak_y = y; peak_gx = gx; peak_gz = gz; peak_id = id;
                 }
             }
         }
     }
 
     int spawn_y = grid_y[16][16];
-    int peak_y = grid_y[peak_gz][peak_gx];
-    int peak_tier = biome_rarity_tier(peak_id);
+    int rarity = biome_rarity(peak_id);
 
-    Pos mp;
-    bool has_mansion = (getStructurePos(Mansion, MC_1_21_3, (uint64_t)seed, 0, 0, &mp) && abs(mp.x) <= 256 && abs(mp.z) <= 256 && isViableStructurePos(Mansion, g, mp.x, mp.z, 0));
-
-    if (best_tier_score < 0 && !(has_mansion && max_y >= 145)) {
-        return false;
-    }
-
-    // Stage 3: 8-Direction Drop-Off Filter (Requires >= 5 of 8 sides to drop to Y <= 90 within 96m)
+    // Check Chunkbase 8m-interval drop-off to Y <= 90 within 48m / 64m / 96m
     int dirs8[8][2] = {{1,0},{-1,0},{0,1},{0,-1},{1,1},{1,-1},{-1,1},{-1,-1}};
-    int valid_drop_dirs = 0;
-    int worst_drop_dist = 0;
-    double sum_slope = 0.0;
-    double steepest_slope = 0.0;
-
+    int drop_sides_96 = 0, drop_sides_64 = 0, drop_sides_48 = 0;
     for (int d = 0; d < 8; ++d) {
         for (int step = 1; step <= 12; ++step) {
             int nx = clamp(peak_gx + dirs8[d][0] * step, 0, 32);
             int nz = clamp(peak_gz + dirs8[d][1] * step, 0, 32);
-            int ny = grid_y[nz][nx];
-            double dist_blocks = step * 8.0 * ((dirs8[d][0] != 0 && dirs8[d][1] != 0) ? 1.414 : 1.0);
-            if (dist_blocks > 96.0) break;
-
-            if (ny <= 90) {
-                double slope = (peak_y - ny) / dist_blocks;
-                if (slope > 1.55 || (peak_tier == 3 && slope > 0.8)) {
-                    valid_drop_dirs++;
-                    if ((int)dist_blocks > worst_drop_dist) worst_drop_dist = (int)dist_blocks;
-                    sum_slope += slope;
-                    if (slope > steepest_slope) steepest_slope = slope;
-                }
+            double dist = step * 8.0 * ((dirs8[d][0] != 0 && dirs8[d][1] != 0) ? 1.414 : 1.0);
+            if (dist > 96.0) break;
+            if (grid_y[nz][nx] <= 90) {
+                drop_sides_96++;
+                if (dist <= 64.0) drop_sides_64++;
+                if (dist <= 48.0) drop_sides_48++;
                 break;
             }
         }
     }
 
-    if (valid_drop_dirs < 5 && !(has_mansion && valid_drop_dirs >= 3)) {
-        return false;
+    // Check up to 4 Manhunt Structures in 512x512 (-256..+256)
+    Pos p;
+    vector<string> structs;
+    int struct_pts = 0;
+    if (getStructurePos(Mansion, MC_1_21_3, (uint64_t)seed, 0, 0, &p) && abs(p.x) <= 256 && abs(p.z) <= 256 && isViableStructurePos(Mansion, g, p.x, p.z, 0)) {
+        structs.push_back("Woodland Mansion"); struct_pts += 60;
     }
-    double avg_slope = sum_slope / max(1, valid_drop_dirs);
+    if (getStructurePos(Village, MC_1_21_3, (uint64_t)seed, 0, 0, &p) && abs(p.x) <= 256 && abs(p.z) <= 256 && isViableStructurePos(Village, g, p.x, p.z, 0)) {
+        structs.push_back("Village"); struct_pts += 35;
+    }
+    if (getStructurePos(Desert_Pyramid, MC_1_21_3, (uint64_t)seed, 0, 0, &p) && abs(p.x) <= 256 && abs(p.z) <= 256 && isViableStructurePos(Desert_Pyramid, g, p.x, p.z, 0)) {
+        structs.push_back("Desert Temple"); struct_pts += 35;
+    }
+    if (getStructurePos(Outpost, MC_1_21_3, (uint64_t)seed, 0, 0, &p) && abs(p.x) <= 256 && abs(p.z) <= 256 && isViableStructurePos(Outpost, g, p.x, p.z, 0)) {
+        structs.push_back("Pillager Outpost"); struct_pts += 30;
+    }
+    if (getStructurePos(Ruined_Portal, MC_1_21_3, (uint64_t)seed, 0, 0, &p) && abs(p.x) <= 256 && abs(p.z) <= 256 && isViableStructurePos(Ruined_Portal, g, p.x, p.z, 0)) {
+        structs.push_back("Ruined Portal"); struct_pts += 25;
+    }
+    if ((int)structs.size() > 4) return false;
+        // Match against all Chunkbase presets simultaneously
+    bool preset_mushroom = (rarity == 3 && peak_y >= 85 && drop_sides_96 >= 4);
+    bool preset_rare_drop = (rarity == 2 && peak_y >= 135 && drop_sides_96 >= 4);
+    bool preset_common_obelisk = (rarity == 1 && peak_y >= 165 && drop_sides_96 >= 5);
+    bool preset_struct_high = (!structs.empty() && rarity >= 1 && peak_y >= 145 && drop_sides_96 >= 3);
+    bool preset_deep_cave = (min_y <= -20 && spawn_y <= 60);
 
-        // Count distinct biomes around the obelisk for Multi-Biome Fusion bonus
-    set<int> distinct_biomes;
-    for (int gz = 4; gz <= 28; gz += 4) {
-        for (int gx = 4; gx <= 28; gx += 4) {
-            int bid = grid_id[gz][gx];
-            if (bid != ocean && bid != deep_ocean && bid != river && bid != plains) {
-                distinct_biomes.insert(bid);
-            }
-        }
+    if (!preset_mushroom && !preset_rare_drop && !preset_common_obelisk && !preset_struct_high && !preset_deep_cave) {
+        return false;
     }
 
     int relief = max_y - min_y;
-    int score = 0;
+    int drop_dist = (drop_sides_48 >= 4) ? 48 : ((drop_sides_64 >= 4) ? 64 : 96);
+
+    // Simple, easy-to-understand scoring
+    int score = 180;
     vector<string> tags;
-    vector<string> structs;
 
-    // 1. Honest Drop-Off & Slope Scoring (7-8 of 8 sides verified <= Y=85)
-    score += (valid_drop_dirs == 8) ? 140 : 85;
-    tags.push_back(valid_drop_dirs == 8 ? "8/8 All-Around Obelisk (Y<=85)" : "7/8 Sheer Obelisk (Y<=85)");
+    score += max(0, (peak_y - 120) * 2);
+    if (drop_sides_48 >= 5) { score += 160; tags.push_back("TH 48m 60-90 (5+ Sides)"); }
+    else if (drop_sides_64 >= 4) { score += 110; tags.push_back("TH 64m 60-90"); }
+    else if (drop_sides_96 >= 4) { score += 65; tags.push_back("TH 96m 60-90"); }
 
-    if (worst_drop_dist <= 48) {
-        score += 130;
-        tags.push_back("TH 48m Tight Drop");
-    } else if (worst_drop_dist <= 64) {
-        score += 85;
-        tags.push_back("TH 64m Drop");
-    } else {
-        score += 45;
-        tags.push_back("TH 96m Drop");
-    }
+    if (rarity == 3) { score += 140; tags.push_back("Mushroom Island Y" + to_string(peak_y)); }
+    else if (rarity == 2) { score += 95; tags.push_back(string(biome_name(peak_id)) + " Y" + to_string(peak_y)); }
+    else { tags.push_back(string(biome_name(peak_id)) + " Y" + to_string(peak_y)); }
 
-    if (avg_slope >= 3.5) { score += 110; tags.push_back("3.5+ Avg Vertical Slope"); }
-    else if (avg_slope >= 2.7) { score += 55; tags.push_back("2.7+ Sheer Slope"); }
+    if (preset_deep_cave) { score += 130; tags.push_back("Deep Cave / Sinkhole (Y<=-20)"); }
+    if (spawn_y >= 170) { score += 80; tags.push_back("Sky Spawn Y" + to_string(spawn_y)); }
 
-    // 2. Honest Altitude & Rarity Tier Bonus (Y=145 coastal cliff = ~200 PTS; Y=235+ 8-sided obelisk = 750-950 PTS)
-    if (peak_y >= 235) { score += 220; tags.push_back("Y=235+ Mega Obelisk"); }
-    else if (peak_y >= 200) { score += 150; tags.push_back("Y=200+ Sky Obelisk"); }
-    else if (peak_y >= 170) { score += 90; tags.push_back("Y=170+ High Obelisk"); }
-    else if (peak_y >= 140) { score += 45; tags.push_back("Y=140+ Obelisk"); }
+    score += struct_pts;
+    for (const auto& st : structs) tags.push_back(st + " 256m");
 
-    if (peak_tier == 3) { score += 110; tags.push_back("Mushroom Island Obelisk"); }
-    else if (peak_tier == 2) { score += 65; tags.push_back(string(real_biome_name(peak_id)) + " Obelisk"); }
-    else { tags.push_back(string(real_biome_name(peak_id)) + " Pillar"); }
-
-    if ((int)distinct_biomes.size() >= 3) {
-        score += 95;
-        tags.push_back("3-Biome Fused Obelisk");
-    } else if ((int)distinct_biomes.size() == 2) {
-        score += 45;
-        tags.push_back("2-Biome Fused Obelisk");
-    }
-
-    if (spawn_y >= 185) { score += 95; tags.push_back("Sky Spawn (Y>=185)"); }
-    else if (spawn_y >= 140) { score += 45; tags.push_back("High Spawn (Y>=140)"); }
-
-    // 3. Light Secondary Structure Bonus
-    Pos p;
-    if (has_mansion) {
-        score += 55; tags.push_back("Nearby Woodland Mansion"); structs.push_back("Woodland Mansion");
-    }
-    if (getStructurePos(Village, MC_1_21_3, (uint64_t)seed, 0, 0, &p) && abs(p.x) <= 256 && abs(p.z) <= 256 && isViableStructurePos(Village, g, p.x, p.z, 0)) {
-        score += 25; tags.push_back("Nearby Village"); structs.push_back("Village");
-    }
-    if (getStructurePos(Ruined_Portal, MC_1_21_3, (uint64_t)seed, 0, 0, &p) && abs(p.x) <= 256 && abs(p.z) <= 256 && isViableStructurePos(Ruined_Portal, g, p.x, p.z, 0)) {
-        score += 12; tags.push_back("Nearby Ruined Portal"); structs.push_back("Ruined Portal");
-    }
-
-    // Encode full 32x32 Radar (maps ID 195 Dappled Forest -> slot 61 so all 58+ biomes fit base-62)
+    // Encode 32x32 Radar (maps ID 195 Dappled Forest -> slot 61)
     string radar_h, radar_b;
     radar_h.reserve(1024);
     radar_b.reserve(1024);
@@ -317,11 +261,10 @@ static inline bool evaluate_seed(Generator* g, int32_t seed32, const string& pri
     out.max_y = max_y;
     out.min_y = min_y;
     out.spawn_y = spawn_y;
-    out.drop_dist_b = worst_drop_dist;
-    out.max_slope = avg_slope;
+    out.drop_dist_b = drop_dist;
     out.relief = relief;
     out.priority_match = priority;
-    out.primary_biome = real_biome_name(peak_id);
+    out.primary_biome = biome_name(peak_id);
     out.tags = move(tags);
     out.structures = move(structs);
     out.radar_height = move(radar_h);
@@ -335,7 +278,7 @@ int main(int argc, char** argv) {
     int max_keep = (argc > 3) ? stoi(argv[3]) : 400;
 
     unsigned int num_threads = max(1u, thread::hardware_concurrency());
-    cout << "Starting Strict 7/8-Sided Obelisk MCBE 26.70+ Scanner on " << num_threads << " threads for " << duration_seconds << "s...\n";
+    cout << "Starting True Chunkbase Multi-Preset MCBE 26.70+ Scanner v1.0 on " << num_threads << " threads for " << duration_seconds << "s...\n";
 
     atomic<uint64_t> total_checked{0};
     atomic<bool> stop_flag{false};
@@ -415,7 +358,6 @@ int main(int argc, char** argv) {
         out_file << "      " << q << "min_y" << q << ": " << s.min_y << ",\n";
         out_file << "      " << q << "spawn_y" << q << ": " << s.spawn_y << ",\n";
         out_file << "      " << q << "max_drop_16b" << q << ": " << s.drop_dist_b << ",\n";
-        out_file << "      " << q << "max_slope" << q << ": " << fixed << setprecision(2) << s.max_slope << ",\n";
         out_file << "      " << q << "relief" << q << ": " << s.relief << ",\n";
         out_file << "      " << q << "primary_biome" << q << ": " << q << s.primary_biome << q << ",\n";
         out_file << "      " << q << "tags" << q << ": [";
